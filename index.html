@@ -86,16 +86,37 @@
       color: #dc2626;
       line-height: 1.5;
     }
+
+    #sessionPanel {
+      display: none;
+      text-align: center;
+    }
+
+    #sessionPanel h3 {
+      color: #12345a;
+    }
+
+    #sessionPanel p {
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    #logoutButton {
+      background: #dc2626;
+    }
   </style>
 </head>
 
 <body>
 
   <div class="login-card">
+
     <div class="brand">LANURVISTA</div>
     <div class="subtitle">AC PREVENTIVE MAINTENANCE SYSTEM</div>
 
     <form id="loginForm">
+
       <label for="companyCode">Company Code</label>
       <input id="companyCode" type="text" required>
 
@@ -106,9 +127,17 @@
       <input id="password" type="password" required>
 
       <button id="loginButton" type="submit">LOGIN</button>
+
     </form>
 
     <div id="message"></div>
+
+    <div id="sessionPanel">
+      <h3>Login Berhasil</h3>
+      <p id="userInfo"></p>
+      <button id="logoutButton" type="button">LOGOUT</button>
+    </div>
+
   </div>
 
   <script>
@@ -118,7 +147,85 @@
     const form = document.getElementById("loginForm");
     const button = document.getElementById("loginButton");
     const message = document.getElementById("message");
+    const sessionPanel = document.getElementById("sessionPanel");
+    const userInfo = document.getElementById("userInfo");
+    const logoutButton = document.getElementById("logoutButton");
 
+    // Memanggil API backend
+    async function callAPI(data) {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(data)
+      });
+
+      if (!response.ok) {
+        throw new Error("Server memberikan respons HTTP " + response.status);
+      }
+
+      return await response.json();
+    }
+
+    // Menampilkan informasi pengguna
+    function showSession(user) {
+      form.style.display = "none";
+      message.textContent = "";
+      sessionPanel.style.display = "block";
+
+      userInfo.textContent =
+        "Selamat datang, " + user.full_name +
+        "\nRole: " + user.role;
+    }
+
+    // Menghapus sesi lokal
+    function clearSession() {
+      sessionStorage.removeItem("lvpm_token");
+      sessionStorage.removeItem("lvpm_user");
+
+      form.style.display = "block";
+      sessionPanel.style.display = "none";
+    }
+
+    // Memeriksa sesi ketika halaman dibuka
+    async function checkSession() {
+      const token = sessionStorage.getItem("lvpm_token");
+
+      if (!token) {
+        return;
+      }
+
+      message.style.color = "#64748b";
+      message.textContent = "Memeriksa sesi pengguna...";
+
+      try {
+        const result = await callAPI({
+          action: "getSession",
+          token: token
+        });
+
+        if (result.success) {
+          sessionStorage.setItem(
+            "lvpm_user",
+            JSON.stringify(result.user)
+          );
+
+          showSession(result.user);
+        } else {
+          clearSession();
+          message.textContent =
+            "Sesi berakhir. Silakan login kembali.";
+        }
+
+      } catch (error) {
+        message.style.color = "#dc2626";
+        message.textContent =
+          "Tidak dapat memeriksa sesi: " + error.message;
+      }
+    }
+
+    // Proses login
     form.addEventListener("submit", async function(event) {
       event.preventDefault();
 
@@ -134,15 +241,7 @@
       };
 
       try {
-        const response = await fetch(API_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
-          body: JSON.stringify(requestData)
-        });
-
-        const result = await response.json();
+        const result = await callAPI(requestData);
 
         if (!result.success) {
           throw new Error(result.message || "Login gagal.");
@@ -154,21 +253,49 @@
           JSON.stringify(result.user)
         );
 
-        message.style.color = "#15803d";
-        message.textContent =
-          "Login berhasil. Selamat datang, " +
-          result.user.full_name + ".";
+        showSession(result.user);
 
-        // Halaman dashboard akan dibuat pada tahap berikutnya.
       } catch (error) {
         message.style.color = "#dc2626";
-        message.textContent =
-          "Gagal menghubungi server: " + error.message;
+        message.textContent = error.message;
       } finally {
         button.disabled = false;
         button.textContent = "LOGIN";
       }
     });
+
+    // Proses logout
+    logoutButton.addEventListener("click", async function() {
+      const token = sessionStorage.getItem("lvpm_token");
+
+      logoutButton.disabled = true;
+      logoutButton.textContent = "MEMPROSES...";
+
+      try {
+        const result = await callAPI({
+          action: "logout",
+          token: token
+        });
+
+        if (!result.success) {
+          throw new Error(result.message || "Logout gagal.");
+        }
+
+        clearSession();
+        message.style.color = "#15803d";
+        message.textContent = "Logout berhasil.";
+
+      } catch (error) {
+        message.style.color = "#dc2626";
+        message.textContent = error.message;
+      } finally {
+        logoutButton.disabled = false;
+        logoutButton.textContent = "LOGOUT";
+      }
+    });
+
+    // Jalankan pemeriksaan otomatis
+    checkSession();
   </script>
 
 </body>
