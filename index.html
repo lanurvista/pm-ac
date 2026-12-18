@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a">
+  <title>LANURVISTA AC PM</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #243447;
+      min-height: 100vh;
+    }
+
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      padding: 36px;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(16, 36, 58, .10);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .brand h1 {
+      color: #10243a;
+      font-size: 25px;
+      letter-spacing: 1px;
+    }
+
+    .brand p {
+      color: #718096;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #dce3ec;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #159bb5;
+      box-shadow: 0 0 0 3px rgba(21,155,181,.10);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: #102f4b;
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #17486a;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      color: #94a3b8;
+      font-size: 11px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="login-wrapper">
+    <section class="login-card">
+      <div class="brand">
+        <h1>LANURVISTA</h1>
+        <p>AC PREVENTIVE MAINTENANCE SYSTEM</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="companyCode">Company Code</label>
+          <input id="companyCode" type="text"
+                 placeholder="Masukkan kode perusahaan" required>
+        </div>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" type="text"
+                 placeholder="Masukkan username" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password"
+                 placeholder="Masukkan password" required>
+        </div>
+
+        <button type="submit">LOGIN</button>
+      </form>
+
+      <div class="footer">
+        © 2026 LANURVISTA ABADI
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Tampilan login berhasil dibuat. Integrasi backend akan dilakukan berikutnya.");
+    });
+  </script>
+</body>
+</html>
