@@ -4,147 +4,172 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10243a">
   <title>LANURVISTA AC PM</title>
+
   <style>
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+      font-family: Arial, sans-serif;
     }
 
     body {
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
-      color: #243447;
-      min-height: 100vh;
-    }
-
-    .login-wrapper {
+      margin: 0;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      background: #f1f5f9;
+      padding: 20px;
     }
 
     .login-card {
       width: 100%;
-      max-width: 420px;
-      background: #fff;
-      padding: 36px;
-      border-radius: 16px;
-      box-shadow: 0 12px 40px rgba(16, 36, 58, .10);
+      max-width: 390px;
+      background: white;
+      padding: 35px;
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
     }
 
     .brand {
       text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .brand h1 {
-      color: #10243a;
+      color: #12345a;
       font-size: 25px;
-      letter-spacing: 1px;
+      font-weight: bold;
+      margin-bottom: 8px;
     }
 
-    .brand p {
-      color: #718096;
-      margin-top: 8px;
-      font-size: 13px;
-    }
-
-    .field {
-      margin-bottom: 18px;
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      font-size: 12px;
+      margin-bottom: 30px;
     }
 
     label {
       display: block;
-      margin-bottom: 8px;
       font-size: 13px;
-      font-weight: 600;
+      color: #334155;
+      margin: 15px 0 7px;
     }
 
     input {
       width: 100%;
-      padding: 13px;
-      border: 1px solid #dce3ec;
-      border-radius: 8px;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
       font-size: 14px;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: #159bb5;
-      box-shadow: 0 0 0 3px rgba(21,155,181,.10);
     }
 
     button {
       width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 8px;
-      background: #102f4b;
+      margin-top: 24px;
+      padding: 13px;
+      border: 0;
+      border-radius: 7px;
+      background: #123f70;
       color: white;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 15px;
+      font-weight: bold;
       cursor: pointer;
     }
 
-    button:hover {
-      background: #17486a;
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
     }
 
-    .footer {
+    #message {
+      margin-top: 16px;
+      font-size: 13px;
       text-align: center;
-      margin-top: 28px;
-      color: #94a3b8;
-      font-size: 11px;
+      color: #dc2626;
+      line-height: 1.5;
     }
   </style>
 </head>
 
 <body>
-  <main class="login-wrapper">
-    <section class="login-card">
-      <div class="brand">
-        <h1>LANURVISTA</h1>
-        <p>AC PREVENTIVE MAINTENANCE SYSTEM</p>
-      </div>
 
-      <form id="loginForm">
-        <div class="field">
-          <label for="companyCode">Company Code</label>
-          <input id="companyCode" type="text"
-                 placeholder="Masukkan kode perusahaan" required>
-        </div>
+  <div class="login-card">
+    <div class="brand">LANURVISTA</div>
+    <div class="subtitle">AC PREVENTIVE MAINTENANCE SYSTEM</div>
 
-        <div class="field">
-          <label for="username">Username</label>
-          <input id="username" type="text"
-                 placeholder="Masukkan username" required>
-        </div>
+    <form id="loginForm">
+      <label for="companyCode">Company Code</label>
+      <input id="companyCode" type="text" required>
 
-        <div class="field">
-          <label for="password">Password</label>
-          <input id="password" type="password"
-                 placeholder="Masukkan password" required>
-        </div>
+      <label for="username">Username</label>
+      <input id="username" type="text" required>
 
-        <button type="submit">LOGIN</button>
-      </form>
+      <label for="password">Password</label>
+      <input id="password" type="password" required>
 
-      <div class="footer">
-        © 2026 LANURVISTA ABADI
-      </div>
-    </section>
-  </main>
+      <button id="loginButton" type="submit">LOGIN</button>
+    </form>
+
+    <div id="message"></div>
+  </div>
 
   <script>
-    document.getElementById("loginForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      alert("Tampilan login berhasil dibuat. Integrasi backend akan dilakukan berikutnya.");
+    const API_URL =
+      "https://script.google.com/macros/s/AKfycbxGwQkhjhMnvIdDX3NKUwi6f6cAW6bizfoF75EYjCg7w3pSGS8N2IYCzAez2_-GyaQU/exec";
+
+    const form = document.getElementById("loginForm");
+    const button = document.getElementById("loginButton");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      button.disabled = true;
+      button.textContent = "MEMERIKSA...";
+      message.textContent = "";
+
+      const requestData = {
+        action: "login",
+        companyCode: document.getElementById("companyCode").value.trim(),
+        username: document.getElementById("username").value.trim(),
+        password: document.getElementById("password").value
+      };
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(requestData)
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+          throw new Error(result.message || "Login gagal.");
+        }
+
+        sessionStorage.setItem("lvpm_token", result.token);
+        sessionStorage.setItem(
+          "lvpm_user",
+          JSON.stringify(result.user)
+        );
+
+        message.style.color = "#15803d";
+        message.textContent =
+          "Login berhasil. Selamat datang, " +
+          result.user.full_name + ".";
+
+        // Halaman dashboard akan dibuat pada tahap berikutnya.
+      } catch (error) {
+        message.style.color = "#dc2626";
+        message.textContent =
+          "Gagal menghubungi server: " + error.message;
+      } finally {
+        button.disabled = false;
+        button.textContent = "LOGIN";
+      }
     });
   </script>
+
 </body>
 </html>
