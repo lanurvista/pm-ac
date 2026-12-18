@@ -2,301 +2,680 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LANURVISTA AC PM</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LANURVISTA AC PM</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f1f5f9;color:#1e293b;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f1f5f9;
-      padding: 20px;
-    }
+/* LOGIN */
+.login-screen{
+  min-height:100vh;display:flex;align-items:center;
+  justify-content:center;padding:20px
+}
+.login-card{
+  width:100%;max-width:390px;background:#fff;
+  padding:35px;border-radius:16px;
+  box-shadow:0 8px 30px rgba(0,0,0,.08)
+}
+.brand{text-align:center;color:#12345a;font-size:27px;font-weight:bold}
+.subtitle{text-align:center;color:#64748b;font-size:12px;margin:8px 0 28px}
+label{display:block;font-size:13px;color:#334155;margin:15px 0 7px}
+input,select{
+  width:100%;padding:12px;border:1px solid #cbd5e1;
+  border-radius:8px;background:#fff;font-size:14px
+}
+.primary-btn{
+  border:0;border-radius:8px;padding:12px 18px;
+  background:#087f8c;color:white;font-weight:bold
+}
+.login-card .primary-btn{width:100%;margin-top:24px}
+button:disabled{opacity:.6;cursor:wait}
+.message{font-size:13px;margin-top:14px;line-height:1.5}
+.error{color:#dc2626}
+.success{color:#15803d}
 
-    .login-card {
-      width: 100%;
-      max-width: 390px;
-      background: white;
-      padding: 35px;
-      border-radius: 14px;
-      box-shadow: 0 8px 30px rgba(0,0,0,.08);
-    }
+/* APPLICATION */
+#appScreen{min-height:100vh;display:flex}
+.sidebar{
+  width:245px;background:#102b49;color:#fff;
+  min-height:100vh;display:flex;flex-direction:column;
+  padding:22px 14px;flex-shrink:0
+}
+.side-brand{font-size:21px;font-weight:bold;padding:5px 12px}
+.side-subtitle{font-size:10px;color:#a9bfd3;padding:5px 12px 25px}
+.menu-label{
+  color:#8fa9c2;font-size:10px;font-weight:bold;
+  padding:14px 12px 8px;letter-spacing:1px
+}
+.menu-item{
+  display:block;width:100%;border:0;background:transparent;
+  color:#d8e4ef;text-align:left;padding:12px;
+  border-radius:8px;margin:2px 0;font-size:13px
+}
+.menu-item:hover,.menu-item.active{background:#1c456b;color:#fff}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #31506d;padding-top:15px}
+.user-name{font-size:13px;font-weight:bold;padding:5px 10px}
+.user-role{font-size:11px;color:#a9bfd3;padding:0 10px 12px}
+.logout-btn{
+  width:100%;padding:11px;border:1px solid #52708d;
+  background:transparent;color:#fff;border-radius:8px
+}
 
-    .brand {
-      text-align: center;
-      color: #12345a;
-      font-size: 25px;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
+.main-area{flex:1;min-width:0}
+.topbar{
+  min-height:72px;background:#fff;border-bottom:1px solid #e2e8f0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:15px 28px;gap:15px
+}
+.top-title{font-size:17px;font-weight:bold;color:#12345a}
+.top-company{font-size:12px;color:#64748b;margin-top:4px}
+.content{padding:28px;max-width:1500px;margin:auto}
+.page-heading{margin-bottom:22px}
+.page-heading h2{margin:0;color:#12345a;font-size:22px}
+.page-heading p{margin:7px 0 0;color:#64748b;font-size:13px}
 
-    .subtitle {
-      text-align: center;
-      color: #64748b;
-      font-size: 12px;
-      margin-bottom: 30px;
-    }
+.company-picker{
+  background:#fff;border:1px solid #e2e8f0;
+  border-radius:12px;padding:18px;margin-bottom:22px;
+  max-width:520px
+}
+.company-picker label{margin-top:0;font-weight:bold}
+.company-picker select{margin-top:8px}
 
-    label {
-      display: block;
-      font-size: 13px;
-      color: #334155;
-      margin: 15px 0 7px;
-    }
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px
+}
+.stat-card{
+  background:#fff;border:1px solid #e2e8f0;
+  border-radius:12px;padding:20px;
+  box-shadow:0 2px 7px rgba(15,23,42,.03)
+}
+.stat-label{font-size:12px;color:#64748b;margin-bottom:12px}
+.stat-value{font-size:29px;font-weight:bold;color:#12345a}
+.stat-note{font-size:11px;color:#94a3b8;margin-top:7px}
+.section-title{font-size:16px;color:#12345a;margin:28px 0 15px}
+.status-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px
+}
+.status-card{
+  background:#fff;border:1px solid #e2e8f0;
+  border-radius:12px;padding:20px
+}
+.status-card .stat-value{font-size:27px}
+.status-input{border-left:4px solid #94a3b8}
+.status-progress{border-left:4px solid #0ea5a4}
+.status-close{border-left:4px solid #16a34a}
+.progress-panel{
+  background:#fff;border:1px solid #e2e8f0;
+  border-radius:12px;padding:20px;margin-top:18px
+}
+.progress-header{display:flex;justify-content:space-between;gap:10px}
+.progress-track{
+  height:11px;background:#e2e8f0;border-radius:20px;
+  overflow:hidden;margin-top:15px
+}
+.progress-fill{height:100%;width:0;background:#0d9488;border-radius:20px}
+.notice{
+  padding:15px;background:#fff;border:1px solid #e2e8f0;
+  border-radius:10px;color:#64748b;font-size:13px;line-height:1.5
+}
+.loading{color:#64748b;font-size:13px;padding:15px 0}
+.footer-note{font-size:11px;color:#94a3b8;margin-top:30px}
 
-    input {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 7px;
-      font-size: 14px;
-    }
-
-    button {
-      width: 100%;
-      margin-top: 24px;
-      padding: 13px;
-      border: 0;
-      border-radius: 7px;
-      background: #123f70;
-      color: white;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: .6;
-      cursor: wait;
-    }
-
-    #message {
-      margin-top: 16px;
-      font-size: 13px;
-      text-align: center;
-      color: #dc2626;
-      line-height: 1.5;
-    }
-
-    #sessionPanel {
-      display: none;
-      text-align: center;
-    }
-
-    #sessionPanel h3 {
-      color: #12345a;
-    }
-
-    #sessionPanel p {
-      color: #475569;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    #logoutButton {
-      background: #dc2626;
-    }
-  </style>
+@media(max-width:1000px){
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  #appScreen{display:block}
+  .sidebar{width:100%;min-height:auto;padding:12px}
+  .side-subtitle{padding-bottom:10px}
+  .menu-label{padding-top:8px}
+  .sidebar nav{display:flex;overflow-x:auto;gap:5px}
+  .menu-item{white-space:nowrap;width:auto}
+  .sidebar-bottom{display:flex;align-items:center;justify-content:space-between}
+  .user-role{padding-bottom:0}
+  .logout-btn{width:auto}
+  .topbar{padding:14px 18px}
+  .content{padding:18px}
+  .status-grid{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  .stats-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .stat-card{padding:14px}
+  .stat-value{font-size:23px}
+}
+</style>
 </head>
 
 <body>
 
+<!-- HALAMAN LOGIN -->
+<div id="loginScreen" class="login-screen">
   <div class="login-card">
-
     <div class="brand">LANURVISTA</div>
     <div class="subtitle">AC PREVENTIVE MAINTENANCE SYSTEM</div>
 
     <form id="loginForm">
-
       <label for="companyCode">Company Code</label>
-      <input id="companyCode" type="text" required>
+      <input id="companyCode" type="text" required autocomplete="organization">
 
       <label for="username">Username</label>
-      <input id="username" type="text" required>
+      <input id="username" type="text" required autocomplete="username">
 
       <label for="password">Password</label>
-      <input id="password" type="password" required>
+      <input id="password" type="password" required autocomplete="current-password">
 
-      <button id="loginButton" type="submit">LOGIN</button>
-
+      <button id="loginButton" class="primary-btn" type="submit">LOGIN</button>
     </form>
 
-    <div id="message"></div>
-
-    <div id="sessionPanel">
-      <h3>Login Berhasil</h3>
-      <p id="userInfo"></p>
-      <button id="logoutButton" type="button">LOGOUT</button>
-    </div>
-
+    <div id="loginMessage" class="message"></div>
   </div>
+</div>
 
-  <script>
-    const API_URL =
-      "https://script.google.com/macros/s/AKfycbxGwQkhjhMnvIdDX3NKUwi6f6cAW6bizfoF75EYjCg7w3pSGS8N2IYCzAez2_-GyaQU/exec";
+<!-- APLIKASI UTAMA -->
+<div id="appScreen" class="hidden">
 
-    const form = document.getElementById("loginForm");
-    const button = document.getElementById("loginButton");
-    const message = document.getElementById("message");
-    const sessionPanel = document.getElementById("sessionPanel");
-    const userInfo = document.getElementById("userInfo");
-    const logoutButton = document.getElementById("logoutButton");
+  <aside class="sidebar">
+    <div class="side-brand">LANURVISTA</div>
+    <div class="side-subtitle">AC PREVENTIVE MAINTENANCE</div>
 
-    // Memanggil API backend
-    async function callAPI(data) {
-      const response = await fetch(API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8"
-        },
-        body: JSON.stringify(data)
-      });
+    <nav id="sidebarMenu"></nav>
 
-      if (!response.ok) {
-        throw new Error("Server memberikan respons HTTP " + response.status);
-      }
+    <div class="sidebar-bottom">
+      <div>
+        <div class="user-name" id="sidebarUser">Pengguna</div>
+        <div class="user-role" id="sidebarRole">ROLE</div>
+      </div>
+      <button id="logoutButton" class="logout-btn">LOGOUT</button>
+    </div>
+  </aside>
 
-      return await response.json();
-    }
+  <main class="main-area">
+    <header class="topbar">
+      <div>
+        <div class="top-title" id="topTitle">Dashboard</div>
+        <div class="top-company" id="topCompany">LANURVISTA</div>
+      </div>
+    </header>
 
-    // Menampilkan informasi pengguna
-    function showSession(user) {
-      form.style.display = "none";
-      message.textContent = "";
-      sessionPanel.style.display = "block";
+    <section class="content">
+      <div class="page-heading">
+        <h2>Dashboard</h2>
+        <p>Ringkasan Preventive Maintenance AC</p>
+      </div>
 
-      userInfo.textContent =
-        "Selamat datang, " + user.full_name +
-        "\nRole: " + user.role;
-    }
+      <!-- PILIH PERUSAHAAN TEKNISI -->
+      <div id="companyPicker" class="company-picker hidden">
+        <label for="companySelect">Pilih Perusahaan</label>
+        <select id="companySelect">
+          <option value="">Memuat daftar perusahaan...</option>
+        </select>
+        <div id="companyMessage" class="message"></div>
+      </div>
 
-    // Menghapus sesi lokal
-    function clearSession() {
-      sessionStorage.removeItem("lvpm_token");
-      sessionStorage.removeItem("lvpm_user");
+      <div id="dashboardLoading" class="loading hidden">
+        Memuat data dashboard...
+      </div>
 
-      form.style.display = "block";
-      sessionPanel.style.display = "none";
-    }
+      <div id="dashboardContent" class="hidden">
 
-    // Memeriksa sesi ketika halaman dibuka
-    async function checkSession() {
-      const token = sessionStorage.getItem("lvpm_token");
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Perusahaan</div>
+            <div class="stat-value" id="totalCompanies">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Unit AC Aktif</div>
+            <div class="stat-value" id="totalAC">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Kontrak Aktif</div>
+            <div class="stat-value" id="activeContracts">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Periode PM Aktif</div>
+            <div class="stat-value" id="activePeriods">0</div>
+          </div>
+        </div>
 
-      if (!token) {
-        return;
-      }
+        <h3 class="section-title">Monitoring Target PM</h3>
 
-      message.style.color = "#64748b";
-      message.textContent = "Memeriksa sesi pengguna...";
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Target PM</div>
+            <div class="stat-value" id="totalTargets">0</div>
+          </div>
+        </div>
 
-      try {
-        const result = await callAPI({
-          action: "getSession",
-          token: token
-        });
+        <div class="status-grid" style="margin-top:16px">
+          <div class="status-card status-input">
+            <div class="stat-label">INPUT</div>
+            <div class="stat-value" id="totalInput">0</div>
+            <div class="stat-note">Belum dikerjakan</div>
+          </div>
+          <div class="status-card status-progress">
+            <div class="stat-label">PROGRESS</div>
+            <div class="stat-value" id="totalProgress">0</div>
+            <div class="stat-note">Sedang dikerjakan</div>
+          </div>
+          <div class="status-card status-close">
+            <div class="stat-label">CLOSE</div>
+            <div class="stat-value" id="totalClose">0</div>
+            <div class="stat-note">PM selesai</div>
+          </div>
+        </div>
 
-        if (result.success) {
-          sessionStorage.setItem(
-            "lvpm_user",
-            JSON.stringify(result.user)
-          );
+        <div class="progress-panel">
+          <div class="progress-header">
+            <strong>Persentase Penyelesaian PM</strong>
+            <strong id="completionText">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="completionBar"></div>
+          </div>
+        </div>
 
-          showSession(result.user);
-        } else {
-          clearSession();
-          message.textContent =
-            "Sesi berakhir. Silakan login kembali.";
-        }
+      </div>
 
-      } catch (error) {
-        message.style.color = "#dc2626";
-        message.textContent =
-          "Tidak dapat memeriksa sesi: " + error.message;
-      }
-    }
+      <div id="dashboardNotice" class="notice hidden"></div>
 
-    // Proses login
-    form.addEventListener("submit", async function(event) {
-      event.preventDefault();
+      <div class="footer-note">
+        LANURVISTA AC PREVENTIVE MAINTENANCE SYSTEM
+      </div>
+    </section>
+  </main>
+</div>
 
-      button.disabled = true;
-      button.textContent = "MEMERIKSA...";
-      message.textContent = "";
+<script>
+const API_URL =
+  "https://script.google.com/macros/s/AKfycbxGwQkhjhMnvIdDX3NKUwi6f6cAW6bizfoF75EYjCg7w3pSGS8N2IYCzAez2_-GyaQU/exec";
 
-      const requestData = {
-        action: "login",
-        companyCode: document.getElementById("companyCode").value.trim(),
-        username: document.getElementById("username").value.trim(),
-        password: document.getElementById("password").value
-      };
+const $ = id => document.getElementById(id);
 
-      try {
-        const result = await callAPI(requestData);
+let currentUser = null;
+let companies = [];
+let selectedCompanyId = "";
 
-        if (!result.success) {
-          throw new Error(result.message || "Login gagal.");
-        }
+async function callAPI(data) {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify(data)
+  });
 
-        sessionStorage.setItem("lvpm_token", result.token);
-        sessionStorage.setItem(
-          "lvpm_user",
-          JSON.stringify(result.user)
-        );
+  if (!response.ok) {
+    throw new Error("Server memberikan respons HTTP " + response.status);
+  }
 
-        showSession(result.user);
+  return await response.json();
+}
 
-      } catch (error) {
-        message.style.color = "#dc2626";
-        message.textContent = error.message;
-      } finally {
-        button.disabled = false;
-        button.textContent = "LOGIN";
+function getToken() {
+  return sessionStorage.getItem("lvpm_token");
+}
+
+function getRole() {
+  return String(currentUser?.role || "").toUpperCase();
+}
+
+function formatNumber(value) {
+  return Number(value || 0).toLocaleString("id-ID");
+}
+
+function showLoginMessage(message, type = "error") {
+  $("loginMessage").className = "message " + type;
+  $("loginMessage").textContent = message;
+}
+
+function showDashboardNotice(message) {
+  $("dashboardNotice").textContent = message;
+  $("dashboardNotice").classList.remove("hidden");
+}
+
+function hideDashboardNotice() {
+  $("dashboardNotice").classList.add("hidden");
+  $("dashboardNotice").textContent = "";
+}
+
+function showApplication(user) {
+  currentUser = user;
+
+  $("loginScreen").classList.add("hidden");
+  $("appScreen").classList.remove("hidden");
+
+  $("sidebarUser").textContent = user.full_name || user.username || "Pengguna";
+  $("sidebarRole").textContent = getRole();
+
+  $("topTitle").textContent = "Dashboard";
+  $("topCompany").textContent =
+    getRole() === "FACTORY_USER"
+      ? (user.company_name || "Perusahaan")
+      : "LANURVISTA";
+
+  buildMenu();
+
+  if (getRole() === "TECHNICIAN") {
+    $("companyPicker").classList.remove("hidden");
+    loadCompanies();
+  } else {
+    $("companyPicker").classList.add("hidden");
+    selectedCompanyId = user.company_id || "";
+    loadDashboard();
+  }
+}
+
+function buildMenu() {
+  const role = getRole();
+  let menus = [];
+
+  if (role === "SUPER_ADMIN") {
+    menus = [
+      "Dashboard", "Data Perusahaan", "Manajemen User",
+      "Data Master AC", "Kontrak / PO", "Periode PM",
+      "Master Checklist", "Monitoring PM", "Rekomendasi",
+      "Help Desk", "Laporan PM", "Log Aktivitas",
+      "Pengaturan Sistem", "Profile"
+    ];
+  } else if (role === "TECHNICIAN") {
+    menus = [
+      "Dashboard", "Pengecekan PM", "Monitoring PM",
+      "Rekomendasi", "Help Desk", "Profile"
+    ];
+  } else {
+    menus = [
+      "Dashboard", "Data Unit AC", "Kontrak / PO",
+      "Riwayat PM", "Rekomendasi", "Help Desk",
+      "Download Data PM", "Profile"
+    ];
+  }
+
+  const nav = $("sidebarMenu");
+  nav.innerHTML = "";
+
+  const label = document.createElement("div");
+  label.className = "menu-label";
+  label.textContent = "MENU UTAMA";
+  nav.appendChild(label);
+
+  menus.forEach(name => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "menu-item" + (name === "Dashboard" ? " active" : "");
+    button.textContent = name;
+
+    button.addEventListener("click", () => {
+      if (name !== "Dashboard") {
+        alert("Menu " + name + " akan diaktifkan pada tahap pengembangan berikutnya.");
       }
     });
 
-    // Proses logout
-    logoutButton.addEventListener("click", async function() {
-      const token = sessionStorage.getItem("lvpm_token");
+    nav.appendChild(button);
+  });
+}
 
-      logoutButton.disabled = true;
-      logoutButton.textContent = "MEMPROSES...";
+async function loadCompanies() {
+  const select = $("companySelect");
+  const message = $("companyMessage");
 
-      try {
-        const result = await callAPI({
-          action: "logout",
-          token: token
-        });
+  select.disabled = true;
+  select.innerHTML = '<option value="">Memuat perusahaan...</option>';
+  message.textContent = "";
 
-        if (!result.success) {
-          throw new Error(result.message || "Logout gagal.");
-        }
-
-        clearSession();
-        message.style.color = "#15803d";
-        message.textContent = "Logout berhasil.";
-
-      } catch (error) {
-        message.style.color = "#dc2626";
-        message.textContent = error.message;
-      } finally {
-        logoutButton.disabled = false;
-        logoutButton.textContent = "LOGOUT";
-      }
+  try {
+    const result = await callAPI({
+      action: "listCompanies",
+      token: getToken()
     });
 
-    // Jalankan pemeriksaan otomatis
-    checkSession();
-  </script>
+    if (!result.success) {
+      throw new Error(result.message || "Gagal mengambil daftar perusahaan.");
+    }
+
+    companies = Array.isArray(result.data) ? result.data : [];
+
+    // Hanya perusahaan aktif yang dapat dipilih untuk pekerjaan PM.
+    companies = companies.filter(company =>
+      String(company.status || "").toUpperCase() === "ACTIVE"
+    );
+
+    select.innerHTML = "";
+
+    if (companies.length === 0) {
+      select.innerHTML = '<option value="">Tidak ada perusahaan aktif</option>';
+      showDashboardNotice("Belum ada perusahaan aktif yang dapat dipilih.");
+      return;
+    }
+
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "-- Pilih Perusahaan --";
+    select.appendChild(placeholder);
+
+    companies.forEach(company => {
+      const option = document.createElement("option");
+      option.value = company.company_id;
+      option.textContent =
+        company.company_name +
+        (company.factory_name ? " - " + company.factory_name : "");
+      select.appendChild(option);
+    });
+
+    const savedCompanyId = sessionStorage.getItem("lvpm_selected_company");
+    const savedCompanyExists = companies.some(
+      company => company.company_id === savedCompanyId
+    );
+
+    if (savedCompanyExists) {
+      select.value = savedCompanyId;
+      selectedCompanyId = savedCompanyId;
+      await loadDashboard();
+    } else {
+      selectedCompanyId = "";
+      sessionStorage.removeItem("lvpm_selected_company");
+      $("dashboardContent").classList.add("hidden");
+      showDashboardNotice("Silakan pilih perusahaan terlebih dahulu untuk melihat dashboard.");
+    }
+
+  } catch (error) {
+    select.innerHTML = '<option value="">Gagal memuat perusahaan</option>';
+    message.className = "message error";
+    message.textContent = error.message;
+  } finally {
+    select.disabled = false;
+  }
+}
+
+$("companySelect").addEventListener("change", async function() {
+  selectedCompanyId = this.value;
+
+  if (!selectedCompanyId) {
+    sessionStorage.removeItem("lvpm_selected_company");
+    $("dashboardContent").classList.add("hidden");
+    showDashboardNotice("Silakan pilih perusahaan terlebih dahulu.");
+    $("topCompany").textContent = "LANURVISTA";
+    return;
+  }
+
+  sessionStorage.setItem("lvpm_selected_company", selectedCompanyId);
+
+  const selected = companies.find(
+    company => company.company_id === selectedCompanyId
+  );
+
+  $("topCompany").textContent = selected
+    ? selected.company_name
+    : "Perusahaan terpilih";
+
+  await loadDashboard();
+});
+
+async function loadDashboard() {
+  hideDashboardNotice();
+
+  $("dashboardContent").classList.add("hidden");
+  $("dashboardLoading").classList.remove("hidden");
+
+  try {
+    const request = {
+      action: "getDashboardSummary",
+      token: getToken()
+    };
+
+    if (getRole() === "TECHNICIAN") {
+      if (!selectedCompanyId) {
+        throw new Error("Pilih perusahaan terlebih dahulu.");
+      }
+      request.companyId = selectedCompanyId;
+    }
+
+    const result = await callAPI(request);
+
+    if (!result.success) {
+      throw new Error(result.message || "Gagal memuat dashboard.");
+    }
+
+    const data = result.data || {};
+
+    $("totalCompanies").textContent = formatNumber(data.total_companies);
+    $("totalAC").textContent = formatNumber(data.total_ac_units);
+    $("activeContracts").textContent = formatNumber(data.active_contracts);
+    $("activePeriods").textContent = formatNumber(data.active_periods);
+
+    $("totalTargets").textContent = formatNumber(data.total_pm_targets);
+    $("totalInput").textContent = formatNumber(data.input);
+    $("totalProgress").textContent = formatNumber(data.progress);
+    $("totalClose").textContent = formatNumber(data.close);
+
+    const percentage = Math.max(
+      0,
+      Math.min(100, Number(data.completion_percentage || 0))
+    );
+
+    $("completionText").textContent = percentage + "%";
+    $("completionBar").style.width = percentage + "%";
+
+    $("dashboardContent").classList.remove("hidden");
+
+  } catch (error) {
+    showDashboardNotice(error.message);
+  } finally {
+    $("dashboardLoading").classList.add("hidden");
+  }
+}
+
+function clearLocalSession() {
+  sessionStorage.removeItem("lvpm_token");
+  sessionStorage.removeItem("lvpm_user");
+  sessionStorage.removeItem("lvpm_selected_company");
+
+  currentUser = null;
+  selectedCompanyId = "";
+  companies = [];
+
+  $("appScreen").classList.add("hidden");
+  $("loginScreen").classList.remove("hidden");
+  $("loginForm").reset();
+  $("dashboardContent").classList.add("hidden");
+}
+
+async function checkSession() {
+  const token = getToken();
+  if (!token) return;
+
+  showLoginMessage("Memeriksa sesi pengguna...", "success");
+
+  try {
+    const result = await callAPI({
+      action: "getSession",
+      token: token
+    });
+
+    if (!result.success) {
+      clearLocalSession();
+      showLoginMessage("Sesi berakhir. Silakan login kembali.");
+      return;
+    }
+
+    sessionStorage.setItem("lvpm_user", JSON.stringify(result.user));
+    showApplication(result.user);
+
+  } catch (error) {
+    showLoginMessage("Tidak dapat memeriksa sesi: " + error.message);
+  }
+}
+
+$("loginForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const button = $("loginButton");
+  button.disabled = true;
+  button.textContent = "MEMERIKSA...";
+  showLoginMessage("");
+
+  try {
+    const result = await callAPI({
+      action: "login",
+      companyCode: $("companyCode").value.trim(),
+      username: $("username").value.trim(),
+      password: $("password").value
+    });
+
+    if (!result.success) {
+      throw new Error(result.message || "Login gagal.");
+    }
+
+    sessionStorage.setItem("lvpm_token", result.token);
+    sessionStorage.setItem("lvpm_user", JSON.stringify(result.user));
+    sessionStorage.removeItem("lvpm_selected_company");
+
+    showApplication(result.user);
+
+  } catch (error) {
+    showLoginMessage(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "LOGIN";
+  }
+});
+
+$("logoutButton").addEventListener("click", async function() {
+  const button = $("logoutButton");
+  button.disabled = true;
+  button.textContent = "MEMPROSES...";
+
+  try {
+    const result = await callAPI({
+      action: "logout",
+      token: getToken()
+    });
+
+    if (!result.success) {
+      throw new Error(result.message || "Logout gagal.");
+    }
+
+    clearLocalSession();
+    showLoginMessage("Logout berhasil.", "success");
+
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "LOGOUT";
+  }
+});
+
+// Jalankan pemeriksaan sesi saat halaman dibuka.
+checkSession();
+</script>
 
 </body>
 </html>
