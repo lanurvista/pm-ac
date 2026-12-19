@@ -351,6 +351,103 @@ input:focus,select:focus{
   .stats-grid{grid-template-columns:1fr}
 }
 
+
+/* =========================================================
+   PREMIUM ENTERPRISE DASHBOARD — visual enhancement only
+   Data IDs, API endpoints and application logic remain intact.
+   ========================================================= */
+:root{
+  --premium-blue:#246fba;--premium-cyan:#25b6c6;--premium-navy:#142a43;
+  --premium-soft:#eef5fc;--premium-border:#e5edf5;
+}
+.content{max-width:1660px;padding:34px 40px 48px}
+.page-heading{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:116px;padding:24px 28px;margin:0 0 24px;
+  display:flex;flex-direction:column;justify-content:center;
+  border:1px solid #e4edf6;border-radius:18px;
+  background:linear-gradient(105deg,#fff 0%,#f7fbff 58%,#eaf5fc 100%);
+  box-shadow:0 8px 26px rgba(25,55,85,.045)
+}
+.page-heading:after{
+  content:"";position:absolute;z-index:-1;width:230px;height:230px;
+  right:6%;top:-128px;border:1px solid rgba(36,111,186,.12);
+  border-radius:50%;box-shadow:0 0 0 28px rgba(36,111,186,.025),0 0 0 58px rgba(36,111,186,.02)
+}
+.page-heading h2{font-size:27px;letter-spacing:-.7px}
+.page-heading p{font-size:13px;margin-top:8px}
+.stats-grid{gap:19px}
+.stat-card{
+  min-height:145px;padding:23px 23px 20px 82px;
+  border-radius:16px;border:1px solid var(--premium-border);
+  box-shadow:0 7px 22px rgba(28,53,79,.045);
+  background:linear-gradient(145deg,#fff 0%,#fff 72%,#f8fbff 100%)
+}
+.stat-card:before{
+  content:"";position:absolute;left:22px;top:25px;width:43px;height:43px;
+  display:grid;place-items:center;border-radius:13px;
+  background:linear-gradient(145deg,#e9f3fd,#dceeff);
+  color:#246fba;font-size:20px;font-weight:700
+}
+.stats-grid:first-of-type .stat-card:nth-child(1):before{content:"▦"}
+.stats-grid:first-of-type .stat-card:nth-child(2):before{content:"❄"}
+.stats-grid:first-of-type .stat-card:nth-child(3):before{content:"▤"}
+.stats-grid:first-of-type .stat-card:nth-child(4):before{content:"◷"}
+.stat-card:after{width:112px;height:112px;right:-54px;top:-60px;background:rgba(36,111,186,.045)}
+.stat-label{font-size:11px;letter-spacing:.2px;margin-bottom:14px}
+.stat-value{font-size:34px;letter-spacing:-1px}
+.section-title{margin:31px 0 16px;font-size:16px}
+/* Target count gets a distinct summary treatment without inventing metrics. */
+#dashboardContent>.stats-grid:nth-of-type(2) .stat-card{
+  min-height:122px;padding:20px 22px 18px 78px;
+  background:linear-gradient(110deg,#eaf4ff,#f8fbff 76%);
+  border-color:#dceaf8
+}
+#dashboardContent>.stats-grid:nth-of-type(2) .stat-card:before{
+  content:"◎";background:#dcecff;color:#246fba
+}
+#dashboardContent>.stats-grid:nth-of-type(2) .stat-value{font-size:31px;color:#246fba}
+.status-grid{gap:19px}
+.status-card{
+  min-height:150px;padding:23px 24px;border-radius:16px;
+  position:relative;overflow:hidden;background:#fff;
+  box-shadow:0 7px 22px rgba(28,53,79,.04)
+}
+.status-card:after{
+  content:"";position:absolute;width:100px;height:100px;right:-40px;bottom:-52px;
+  border-radius:50%;background:currentColor;opacity:.045
+}
+.status-input{color:#667b92;border-left:4px solid #8296ad}
+.status-progress{color:#c17a18;border-left:4px solid #e3a13b}
+.status-close{color:#159b72;border-left:4px solid #20a47d}
+.status-card .stat-label{font-size:10px;letter-spacing:1.2px;margin-bottom:16px}
+.status-card .stat-value{font-size:34px}
+.status-card .stat-note{font-size:11px;margin-top:10px}
+.progress-panel{
+  margin-top:20px;padding:24px 26px;border-radius:16px;
+  box-shadow:0 7px 22px rgba(28,53,79,.04)
+}
+.progress-header{font-size:13px}
+#completionText{font-size:20px;font-weight:800}
+.progress-track{height:12px;border-radius:30px;background:#edf2f7}
+.progress-fill{border-radius:30px}
+.notice{box-shadow:0 6px 18px rgba(28,53,79,.035)}
+.footer-note{margin-top:42px}
+@media(max-width:1100px){.content{padding:28px 24px 38px}.stat-card{padding-left:76px}}
+@media(max-width:700px){
+  .content{padding:20px 16px 30px}
+  .page-heading{min-height:100px;padding:20px;border-radius:14px}
+  .page-heading h2{font-size:23px}
+  .stats-grid{gap:12px}
+  .stat-card{min-height:126px;padding:17px 12px 15px 62px;border-radius:13px}
+  .stat-card:before{left:12px;top:19px;width:38px;height:38px;border-radius:11px;font-size:17px}
+  .stat-value{font-size:27px}
+  .status-grid{gap:12px}
+  .status-card{min-height:126px;padding:18px;border-radius:13px}
+  .status-card .stat-value{font-size:30px}
+  .progress-panel{padding:19px;border-radius:13px}
+}
+
 </style>
 </head>
 
