@@ -459,6 +459,13 @@ input:focus,select:focus{
 .section-heading{display:flex;align-items:flex-end;justify-content:space-between;margin:0 0 15px}.section-heading h3,.status-panel-heading h3{margin:5px 0 0;font-size:17px;letter-spacing:-.3px;color:#1a3049}.section-context,.status-total-label{font-size:10px;color:#8796a8;background:#f0f5fa;padding:7px 11px;border-radius:20px}
 .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.stat-card{min-height:130px;display:flex;align-items:center;gap:16px;padding:22px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(25,48,73,.035)}.stat-card:before,.stat-card:after{display:none}.stat-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;font-size:22px;background:#eaf3fd;color:#2878c7}.stat-ac .stat-icon{background:#e7f8f7;color:#159c91}.stat-contract .stat-icon{background:#fff4e6;color:#d18b27}.stat-period .stat-icon{background:#f1edfc;color:#8065c6}.stat-meta{min-width:0}.stat-label{font-size:10px;font-weight:700;letter-spacing:.35px;color:#8090a3;margin:0 0 9px}.stat-value{font-size:30px;line-height:1;font-weight:750;letter-spacing:-1px;color:#172d46}.stat-note{font-size:10px;color:#9aa7b6;margin-top:8px}
 .pm-heading{margin-top:34px}.pm-layout{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(500px,1.55fr);gap:17px;align-items:stretch}.pm-main-panel,.pm-status-panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px rgba(25,48,73,.035)}.pm-main-panel{padding:23px}.target-summary{display:flex;align-items:center;gap:16px;padding-bottom:22px;border-bottom:1px solid #edf1f5}.target-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#eaf4ff;color:#2678c7;font-size:27px}.target-number{font-size:35px;font-weight:800;line-height:1.1;color:#183550;letter-spacing:-1px}.target-hint{display:block;margin-top:5px;font-size:10px;color:#9aa7b6}.progress-panel{margin:20px 0 0;padding:0;border:0;box-shadow:none;background:transparent}.progress-header{display:flex;align-items:center;justify-content:space-between;gap:10px}.progress-header strong:first-child{display:block;margin-top:5px;font-size:12px;color:#30455d}.progress-header #completionText{font-size:23px;color:#2678c7}.progress-track{height:10px;margin-top:15px;background:#edf2f7;border-radius:20px;overflow:hidden}.progress-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#2878c7,#35c0bb)}.progress-foot{display:flex;justify-content:space-between;margin-top:12px;font-size:9px;color:#8998a9}.progress-foot span{display:flex;align-items:center;gap:6px}.legend-dot{width:7px;height:7px;border-radius:50%;display:inline-block}.legend-dot.done{background:#28b6a0}.legend-dot.remaining{background:#dce5ee}
+/* Status distribution chart */
+.status-chart-wrap{display:flex;align-items:center;gap:24px;margin-top:20px;padding-top:18px;border-top:1px solid #edf1f5}
+.status-donut{width:148px;height:148px;flex:0 0 148px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#94a3b8 0deg 120deg,#e3a13b 120deg 240deg,#20a47d 240deg 360deg);position:relative}
+.status-donut:before{content:"";position:absolute;inset:17px;border-radius:50%;background:#fff}
+.status-donut-center{position:relative;text-align:center;z-index:1}.status-donut-center strong{display:block;font-size:27px;color:#183550}.status-donut-center span{font-size:9px;color:#8998a9;letter-spacing:.7px}
+.chart-legend{display:grid;gap:13px;flex:1}.chart-legend-row{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:9px;font-size:11px;color:#64748b}.chart-legend-row strong{font-size:14px;color:#233b54}.chart-dot{width:9px;height:9px;border-radius:50%}.chart-dot.input{background:#94a3b8}.chart-dot.progress{background:#e3a13b}.chart-dot.close{background:#20a47d}
+@media(max-width:700px){.status-chart-wrap{gap:15px}.status-donut{width:122px;height:122px;flex-basis:122px}.status-donut:before{inset:14px}}
 .pm-status-panel{padding:22px}.status-panel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.status-grid{display:grid;grid-template-columns:1fr;gap:10px}.status-card{min-height:84px;display:flex;align-items:center;gap:15px;padding:14px 16px;border:1px solid #edf1f5;border-left:0;border-radius:12px;box-shadow:none;position:relative}.status-card:after{display:none}.status-symbol{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;font-size:19px;background:#eff3f7;color:#72869d}.status-progress .status-symbol{background:#fff5e8;color:#d18a24}.status-close .status-symbol{background:#e8f7f1;color:#159b72}.status-copy{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;flex:1}.status-copy .stat-label{grid-column:1;margin:0 0 3px;font-size:9px;letter-spacing:1px}.status-copy .stat-value{grid-column:2;grid-row:1/3;font-size:26px;color:#5d728a}.status-progress .stat-value{color:#c17a18}.status-close .stat-value{color:#159b72}.status-copy .stat-note{grid-column:1;margin:0;font-size:10px}
 .notice{margin-top:18px}.footer-note{margin-top:35px}
 @media(max-width:1100px){.content{padding:25px 22px 38px}.pm-layout{grid-template-columns:1fr}.status-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.status-card{min-height:120px;align-items:flex-start;flex-direction:column}.status-copy{width:100%}.hero-art{right:-55px;opacity:.65}}
@@ -551,14 +558,24 @@ input:focus,select:focus{
           <div class="stat-card stat-period"><div class="stat-icon">◷</div><div class="stat-meta"><div class="stat-label">Periode PM Aktif</div><div class="stat-value" id="activePeriods">0</div><div class="stat-note">Periode pemeliharaan</div></div></div>
         </div>
 
-        <div class="section-heading pm-heading"><div><span class="section-kicker">PREVENTIVE MAINTENANCE</span><h3>Monitoring Target PM</h3></div></div>
+        <div class="section-heading pm-heading"><div><span class="section-kicker">PREVENTIVE MAINTENANCE</span><h3>Monitoring Pelaksanaan PM</h3></div></div>
         <div class="pm-layout">
           <div class="pm-main-panel">
-            <div class="target-summary"><div class="target-icon">◎</div><div><span class="stat-label">TOTAL TARGET PM</span><div class="target-number" id="totalTargets">0</div><span class="target-hint">Unit yang masuk target pemeliharaan</span></div></div>
+            <div class="target-summary"><div class="target-icon">◎</div><div><span class="stat-label">TOTAL UNIT DALAM PERIODE</span><div class="target-number" id="totalTargets">0</div><span class="target-hint">Unit AC aktif yang tercakup pada periode PM</span></div></div>
             <div class="progress-panel">
               <div class="progress-header"><div><span class="section-kicker">COMPLETION RATE</span><strong>Persentase Penyelesaian PM</strong></div><strong id="completionText">0%</strong></div>
               <div class="progress-track"><div class="progress-fill" id="completionBar"></div></div>
               <div class="progress-foot"><span><i class="legend-dot done"></i> PM selesai</span><span><i class="legend-dot remaining"></i> Belum selesai</span></div>
+            </div>
+            <div class="status-chart-wrap">
+              <div class="status-donut" id="statusDonut" role="img" aria-label="Grafik komposisi status PM">
+                <div class="status-donut-center"><strong id="chartTotal">0</strong><span>UNIT PM</span></div>
+              </div>
+              <div class="chart-legend">
+                <div class="chart-legend-row"><i class="chart-dot input"></i><span>INPUT</span><strong id="chartInput">0</strong></div>
+                <div class="chart-legend-row"><i class="chart-dot progress"></i><span>PROGRESS</span><strong id="chartProgress">0</strong></div>
+                <div class="chart-legend-row"><i class="chart-dot close"></i><span>CLOSE</span><strong id="chartClose">0</strong></div>
+              </div>
             </div>
           </div>
           <div class="pm-status-panel">
@@ -847,6 +864,23 @@ async function loadDashboard() {
       0,
       Math.min(100, Number(data.completion_percentage || 0))
     );
+
+    const inputCount = Math.max(0, Number(data.input || 0));
+    const progressCount = Math.max(0, Number(data.progress || 0));
+    const closeCount = Math.max(0, Number(data.close || 0));
+    const statusTotal = inputCount + progressCount + closeCount;
+    const inputDeg = statusTotal ? inputCount / statusTotal * 360 : 0;
+    const progressDeg = statusTotal ? progressCount / statusTotal * 360 : 0;
+    const closeDeg = statusTotal ? closeCount / statusTotal * 360 : 0;
+    const inputEnd = inputDeg;
+    const progressEnd = inputDeg + progressDeg;
+    $("statusDonut").style.background = statusTotal
+      ? `conic-gradient(#94a3b8 0deg ${inputEnd}deg, #e3a13b ${inputEnd}deg ${progressEnd}deg, #20a47d ${progressEnd}deg 360deg)`
+      : "conic-gradient(#e7edf3 0deg 360deg)";
+    $("chartTotal").textContent = formatNumber(statusTotal);
+    $("chartInput").textContent = formatNumber(inputCount);
+    $("chartProgress").textContent = formatNumber(progressCount);
+    $("chartClose").textContent = formatNumber(closeCount);
 
     $("completionText").textContent = percentage + "%";
     $("completionBar").style.width = percentage + "%";
