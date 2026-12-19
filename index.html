@@ -448,6 +448,22 @@ input:focus,select:focus{
   .progress-panel{padding:19px;border-radius:13px}
 }
 
+
+/* REAL DASHBOARD REDESIGN — layout and hierarchy */
+:root{--ink:#172b43;--muted:#718198;--line:#e7edf4;--blue:#2678c7;--cyan:#28b7c7}
+.content{max-width:1740px;padding:30px 38px 48px}
+.dashboard-hero{min-height:190px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:30px 38px;margin-bottom:30px;border-radius:22px;background:linear-gradient(112deg,#102b49 0%,#174b72 58%,#237e9c 100%);box-shadow:0 15px 35px rgba(20,55,85,.15);color:#fff}
+.hero-copy{position:relative;z-index:2}.eyebrow,.section-kicker{font-size:9px;font-weight:800;letter-spacing:1.7px;color:#8ea8c2}.eyebrow{display:flex;align-items:center;gap:9px;color:#a9d5e9}.live-dot{width:7px;height:7px;border-radius:50%;background:#45d3b5;box-shadow:0 0 0 4px rgba(69,211,181,.13)}
+.dashboard-hero h2{font-size:32px;letter-spacing:-1px;margin:13px 0 7px;color:#fff}.dashboard-hero p{font-size:13px;color:#c4d8e8;margin:0}.hero-caption{margin-top:22px;font-size:9px;letter-spacing:1.5px;color:#91b4cc}.hero-caption span{padding:0 8px;color:#4dc4d1}
+.hero-art{position:absolute;right:5%;top:0;width:390px;height:100%;opacity:.95}.hero-orbit{position:absolute;border:1px solid rgba(176,226,244,.18);border-radius:50%;transform:rotate(-24deg)}.orbit-one{width:330px;height:160px;right:0;top:14px}.orbit-two{width:270px;height:120px;right:28px;top:36px}.hero-ac{position:absolute;right:78px;top:48px;width:180px;height:55px;border-radius:12px 12px 19px 19px;background:linear-gradient(180deg,#fff,#dceaf2);box-shadow:0 13px 28px rgba(5,25,45,.22);transform:perspective(400px) rotateY(-12deg)}.ac-top{height:7px;margin:0 13px;border-bottom:1px solid #d1e0e9}.ac-vent{position:absolute;left:18px;right:18px;bottom:9px;height:9px;border-radius:0 0 9px 9px;background:repeating-linear-gradient(90deg,#b6cbd8 0 3px,#e6f0f5 3px 6px)}.ac-light{position:absolute;right:18px;top:17px;width:5px;height:5px;border-radius:50%;background:#41c9bc;box-shadow:0 0 8px #41c9bc}.air-flow{position:absolute;height:35px;width:125px;border-bottom:2px solid rgba(153,226,244,.5);border-radius:50%;transform:rotate(12deg)}.flow-one{right:30px;top:118px}.flow-two{right:65px;top:136px;width:150px}.flow-three{right:15px;top:153px;width:105px}
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;margin:0 0 15px}.section-heading h3,.status-panel-heading h3{margin:5px 0 0;font-size:17px;letter-spacing:-.3px;color:#1a3049}.section-context,.status-total-label{font-size:10px;color:#8796a8;background:#f0f5fa;padding:7px 11px;border-radius:20px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.stat-card{min-height:130px;display:flex;align-items:center;gap:16px;padding:22px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(25,48,73,.035)}.stat-card:before,.stat-card:after{display:none}.stat-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;font-size:22px;background:#eaf3fd;color:#2878c7}.stat-ac .stat-icon{background:#e7f8f7;color:#159c91}.stat-contract .stat-icon{background:#fff4e6;color:#d18b27}.stat-period .stat-icon{background:#f1edfc;color:#8065c6}.stat-meta{min-width:0}.stat-label{font-size:10px;font-weight:700;letter-spacing:.35px;color:#8090a3;margin:0 0 9px}.stat-value{font-size:30px;line-height:1;font-weight:750;letter-spacing:-1px;color:#172d46}.stat-note{font-size:10px;color:#9aa7b6;margin-top:8px}
+.pm-heading{margin-top:34px}.pm-layout{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(500px,1.55fr);gap:17px;align-items:stretch}.pm-main-panel,.pm-status-panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px rgba(25,48,73,.035)}.pm-main-panel{padding:23px}.target-summary{display:flex;align-items:center;gap:16px;padding-bottom:22px;border-bottom:1px solid #edf1f5}.target-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#eaf4ff;color:#2678c7;font-size:27px}.target-number{font-size:35px;font-weight:800;line-height:1.1;color:#183550;letter-spacing:-1px}.target-hint{display:block;margin-top:5px;font-size:10px;color:#9aa7b6}.progress-panel{margin:20px 0 0;padding:0;border:0;box-shadow:none;background:transparent}.progress-header{display:flex;align-items:center;justify-content:space-between;gap:10px}.progress-header strong:first-child{display:block;margin-top:5px;font-size:12px;color:#30455d}.progress-header #completionText{font-size:23px;color:#2678c7}.progress-track{height:10px;margin-top:15px;background:#edf2f7;border-radius:20px;overflow:hidden}.progress-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#2878c7,#35c0bb)}.progress-foot{display:flex;justify-content:space-between;margin-top:12px;font-size:9px;color:#8998a9}.progress-foot span{display:flex;align-items:center;gap:6px}.legend-dot{width:7px;height:7px;border-radius:50%;display:inline-block}.legend-dot.done{background:#28b6a0}.legend-dot.remaining{background:#dce5ee}
+.pm-status-panel{padding:22px}.status-panel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.status-grid{display:grid;grid-template-columns:1fr;gap:10px}.status-card{min-height:84px;display:flex;align-items:center;gap:15px;padding:14px 16px;border:1px solid #edf1f5;border-left:0;border-radius:12px;box-shadow:none;position:relative}.status-card:after{display:none}.status-symbol{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;font-size:19px;background:#eff3f7;color:#72869d}.status-progress .status-symbol{background:#fff5e8;color:#d18a24}.status-close .status-symbol{background:#e8f7f1;color:#159b72}.status-copy{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;flex:1}.status-copy .stat-label{grid-column:1;margin:0 0 3px;font-size:9px;letter-spacing:1px}.status-copy .stat-value{grid-column:2;grid-row:1/3;font-size:26px;color:#5d728a}.status-progress .stat-value{color:#c17a18}.status-close .stat-value{color:#159b72}.status-copy .stat-note{grid-column:1;margin:0;font-size:10px}
+.notice{margin-top:18px}.footer-note{margin-top:35px}
+@media(max-width:1100px){.content{padding:25px 22px 38px}.pm-layout{grid-template-columns:1fr}.status-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.status-card{min-height:120px;align-items:flex-start;flex-direction:column}.status-copy{width:100%}.hero-art{right:-55px;opacity:.65}}
+@media(max-width:700px){.content{padding:18px 14px 30px}.dashboard-hero{min-height:160px;padding:23px 20px;border-radius:16px}.dashboard-hero h2{font-size:26px}.hero-art{right:-175px;opacity:.42}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat-card{min-height:112px;padding:14px;gap:10px;align-items:flex-start;flex-direction:column}.stat-icon{width:35px;height:35px;flex-basis:35px;border-radius:11px;font-size:17px}.stat-value{font-size:25px}.stat-note{font-size:9px}.pm-layout{grid-template-columns:1fr}.status-grid{grid-template-columns:1fr}.status-card{min-height:78px;flex-direction:row;align-items:center}.status-copy{width:auto}.section-heading h3,.status-panel-heading h3{font-size:15px}}
+
 </style>
 </head>
 
@@ -503,82 +519,57 @@ input:focus,select:focus{
     </header>
 
     <section class="content">
-      <div class="page-heading">
-        <h2>Dashboard</h2>
-        <p>Ringkasan Preventive Maintenance AC</p>
+      <div class="dashboard-hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> MAINTENANCE OVERVIEW</div>
+          <h2>Dashboard</h2>
+          <p>Ringkasan operasional preventive maintenance AC</p>
+          <div class="hero-caption">LANURVISTA <span>/</span> AC PREVENTIVE MAINTENANCE</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          <div class="hero-ac"><div class="ac-top"></div><div class="ac-vent"></div><div class="ac-light"></div></div>
+          <div class="air-flow flow-one"></div><div class="air-flow flow-two"></div><div class="air-flow flow-three"></div>
+        </div>
       </div>
 
       <!-- PILIH PERUSAHAAN TEKNISI -->
       <div id="companyPicker" class="company-picker hidden">
         <label for="companySelect">Pilih Perusahaan</label>
-        <select id="companySelect">
-          <option value="">Memuat daftar perusahaan...</option>
-        </select>
+        <select id="companySelect"><option value="">Memuat daftar perusahaan...</option></select>
         <div id="companyMessage" class="message"></div>
       </div>
 
-      <div id="dashboardLoading" class="loading hidden">
-        Memuat data dashboard...
-      </div>
+      <div id="dashboardLoading" class="loading hidden">Memuat data dashboard...</div>
 
       <div id="dashboardContent" class="hidden">
-
+        <div class="section-heading"><div><span class="section-kicker">OVERVIEW</span><h3>Ringkasan Sistem</h3></div><span class="section-context">Data terkini</span></div>
         <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-label">Total Perusahaan</div>
-            <div class="stat-value" id="totalCompanies">0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Total Unit AC Aktif</div>
-            <div class="stat-value" id="totalAC">0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Kontrak Aktif</div>
-            <div class="stat-value" id="activeContracts">0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Periode PM Aktif</div>
-            <div class="stat-value" id="activePeriods">0</div>
-          </div>
+          <div class="stat-card stat-company"><div class="stat-icon">▦</div><div class="stat-meta"><div class="stat-label">Total Perusahaan</div><div class="stat-value" id="totalCompanies">0</div><div class="stat-note">Perusahaan terdaftar</div></div></div>
+          <div class="stat-card stat-ac"><div class="stat-icon">❄</div><div class="stat-meta"><div class="stat-label">Total Unit AC Aktif</div><div class="stat-value" id="totalAC">0</div><div class="stat-note">Unit dalam database</div></div></div>
+          <div class="stat-card stat-contract"><div class="stat-icon">▤</div><div class="stat-meta"><div class="stat-label">Kontrak Aktif</div><div class="stat-value" id="activeContracts">0</div><div class="stat-note">Kontrak berjalan</div></div></div>
+          <div class="stat-card stat-period"><div class="stat-icon">◷</div><div class="stat-meta"><div class="stat-label">Periode PM Aktif</div><div class="stat-value" id="activePeriods">0</div><div class="stat-note">Periode pemeliharaan</div></div></div>
         </div>
 
-        <h3 class="section-title">Monitoring Target PM</h3>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-label">Total Target PM</div>
-            <div class="stat-value" id="totalTargets">0</div>
+        <div class="section-heading pm-heading"><div><span class="section-kicker">PREVENTIVE MAINTENANCE</span><h3>Monitoring Target PM</h3></div></div>
+        <div class="pm-layout">
+          <div class="pm-main-panel">
+            <div class="target-summary"><div class="target-icon">◎</div><div><span class="stat-label">TOTAL TARGET PM</span><div class="target-number" id="totalTargets">0</div><span class="target-hint">Unit yang masuk target pemeliharaan</span></div></div>
+            <div class="progress-panel">
+              <div class="progress-header"><div><span class="section-kicker">COMPLETION RATE</span><strong>Persentase Penyelesaian PM</strong></div><strong id="completionText">0%</strong></div>
+              <div class="progress-track"><div class="progress-fill" id="completionBar"></div></div>
+              <div class="progress-foot"><span><i class="legend-dot done"></i> PM selesai</span><span><i class="legend-dot remaining"></i> Belum selesai</span></div>
+            </div>
+          </div>
+          <div class="pm-status-panel">
+            <div class="status-panel-heading"><div><span class="section-kicker">WORK STATUS</span><h3>Status Pekerjaan</h3></div><span class="status-total-label">3 STATUS</span></div>
+            <div class="status-grid">
+              <div class="status-card status-input"><div class="status-symbol">○</div><div class="status-copy"><div class="stat-label">INPUT</div><div class="stat-value" id="totalInput">0</div><div class="stat-note">Belum dikerjakan</div></div></div>
+              <div class="status-card status-progress"><div class="status-symbol">◷</div><div class="status-copy"><div class="stat-label">PROGRESS</div><div class="stat-value" id="totalProgress">0</div><div class="stat-note">Sedang dikerjakan</div></div></div>
+              <div class="status-card status-close"><div class="status-symbol">✓</div><div class="status-copy"><div class="stat-label">CLOSE</div><div class="stat-value" id="totalClose">0</div><div class="stat-note">PM selesai</div></div></div>
+            </div>
           </div>
         </div>
-
-        <div class="status-grid" style="margin-top:16px">
-          <div class="status-card status-input">
-            <div class="stat-label">INPUT</div>
-            <div class="stat-value" id="totalInput">0</div>
-            <div class="stat-note">Belum dikerjakan</div>
-          </div>
-          <div class="status-card status-progress">
-            <div class="stat-label">PROGRESS</div>
-            <div class="stat-value" id="totalProgress">0</div>
-            <div class="stat-note">Sedang dikerjakan</div>
-          </div>
-          <div class="status-card status-close">
-            <div class="stat-label">CLOSE</div>
-            <div class="stat-value" id="totalClose">0</div>
-            <div class="stat-note">PM selesai</div>
-          </div>
-        </div>
-
-        <div class="progress-panel">
-          <div class="progress-header">
-            <strong>Persentase Penyelesaian PM</strong>
-            <strong id="completionText">0%</strong>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="completionBar"></div>
-          </div>
-        </div>
-
       </div>
 
       <div id="dashboardNotice" class="notice hidden"></div>
