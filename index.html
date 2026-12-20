@@ -1,1003 +1,581 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142b45">
 <title>LANURVISTA AC PM</title>
-
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f1f5f9;color:#1e293b;min-height:100vh}
+:root{
+  --navy:#17324f;--navy-dark:#10263d;--blue:#2878b9;--cyan:#27aeb5;
+  --ink:#203247;--muted:#7b8a9b;--line:#e7edf2;--bg:#f5f7fa;
+  --white:#fff;--green:#169b73;--amber:#d99532;--slate:#8293a6;
+  --shadow:0 5px 20px rgba(24,48,73,.045);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-
-/* LOGIN */
-.login-screen{
-  min-height:100vh;display:flex;align-items:center;
-  justify-content:center;padding:20px
-}
-.login-card{
-  width:100%;max-width:390px;background:#fff;
-  padding:35px;border-radius:16px;
-  box-shadow:0 8px 30px rgba(0,0,0,.08)
-}
-.brand{text-align:center;color:#12345a;font-size:27px;font-weight:bold}
-.subtitle{text-align:center;color:#64748b;font-size:12px;margin:8px 0 28px}
-label{display:block;font-size:13px;color:#334155;margin:15px 0 7px}
-input,select{
-  width:100%;padding:12px;border:1px solid #cbd5e1;
-  border-radius:8px;background:#fff;font-size:14px
-}
-.primary-btn{
-  border:0;border-radius:8px;padding:12px 18px;
-  background:#087f8c;color:white;font-weight:bold
-}
-.login-card .primary-btn{width:100%;margin-top:24px}
-button:disabled{opacity:.6;cursor:wait}
-.message{font-size:13px;margin-top:14px;line-height:1.5}
-.error{color:#dc2626}
-.success{color:#15803d}
-
-/* APPLICATION */
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 15%,#e4f1f8 0,transparent 32%),radial-gradient(circle at 90% 85%,#e4f5f2 0,transparent 30%),#f5f7fa}
+.login-card{width:100%;max-width:420px;padding:40px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 60px rgba(20,43,68,.09)}
+.brand{text-align:center;color:var(--navy);font-size:27px;font-weight:800;letter-spacing:2px}
+.subtitle{text-align:center;color:#8b99a8;font-size:10px;letter-spacing:1.5px;margin:9px 0 30px}
+.field-label{display:block;margin:17px 0 7px;color:#45576b;font-size:12px;font-weight:650}
+input,select{width:100%;padding:12px 13px;border:1px solid #dce4eb;border-radius:9px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:#75a9d0;box-shadow:0 0 0 3px rgba(40,120,185,.1)}
+.primary-btn{width:100%;margin-top:24px;padding:13px;border:0;border-radius:9px;background:linear-gradient(110deg,#246da9,#2b8caa);color:#fff;font-weight:700;letter-spacing:.5px}
+.primary-btn:disabled{opacity:.6;cursor:wait}
+.message{min-height:18px;margin-top:13px;font-size:12px;line-height:1.5}
+.error{color:#c83d45}.success{color:#16835f}
 #appScreen{min-height:100vh;display:flex}
-.sidebar{
-  width:245px;background:#102b49;color:#fff;
-  min-height:100vh;display:flex;flex-direction:column;
-  padding:22px 14px;flex-shrink:0
-}
-.side-brand{font-size:21px;font-weight:bold;padding:5px 12px}
-.side-subtitle{font-size:10px;color:#a9bfd3;padding:5px 12px 25px}
-.menu-label{
-  color:#8fa9c2;font-size:10px;font-weight:bold;
-  padding:14px 12px 8px;letter-spacing:1px
-}
-.menu-item{
-  display:block;width:100%;border:0;background:transparent;
-  color:#d8e4ef;text-align:left;padding:12px;
-  border-radius:8px;margin:2px 0;font-size:13px
-}
-.menu-item:hover,.menu-item.active{background:#1c456b;color:#fff}
-.sidebar-bottom{margin-top:auto;border-top:1px solid #31506d;padding-top:15px}
-.user-name{font-size:13px;font-weight:bold;padding:5px 10px}
-.user-role{font-size:11px;color:#a9bfd3;padding:0 10px 12px}
-.logout-btn{
-  width:100%;padding:11px;border:1px solid #52708d;
-  background:transparent;color:#fff;border-radius:8px
-}
-
-.main-area{flex:1;min-width:0}
-.topbar{
-  min-height:72px;background:#fff;border-bottom:1px solid #e2e8f0;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:15px 28px;gap:15px
-}
-.top-title{font-size:17px;font-weight:bold;color:#12345a}
-.top-company{font-size:12px;color:#64748b;margin-top:4px}
-.content{padding:28px;max-width:1500px;margin:auto}
-.page-heading{margin-bottom:22px}
-.page-heading h2{margin:0;color:#12345a;font-size:22px}
-.page-heading p{margin:7px 0 0;color:#64748b;font-size:13px}
-
-.company-picker{
-  background:#fff;border:1px solid #e2e8f0;
-  border-radius:12px;padding:18px;margin-bottom:22px;
-  max-width:520px
-}
-.company-picker label{margin-top:0;font-weight:bold}
-.company-picker select{margin-top:8px}
-
-.stats-grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:16px
-}
-.stat-card{
-  background:#fff;border:1px solid #e2e8f0;
-  border-radius:12px;padding:20px;
-  box-shadow:0 2px 7px rgba(15,23,42,.03)
-}
-.stat-label{font-size:12px;color:#64748b;margin-bottom:12px}
-.stat-value{font-size:29px;font-weight:bold;color:#12345a}
-.stat-note{font-size:11px;color:#94a3b8;margin-top:7px}
-.section-title{font-size:16px;color:#12345a;margin:28px 0 15px}
-.status-grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px
-}
-.status-card{
-  background:#fff;border:1px solid #e2e8f0;
-  border-radius:12px;padding:20px
-}
-.status-card .stat-value{font-size:27px}
-.status-input{border-left:4px solid #94a3b8}
-.status-progress{border-left:4px solid #0ea5a4}
-.status-close{border-left:4px solid #16a34a}
-.progress-panel{
-  background:#fff;border:1px solid #e2e8f0;
-  border-radius:12px;padding:20px;margin-top:18px
-}
-.progress-header{display:flex;justify-content:space-between;gap:10px}
-.progress-track{
-  height:11px;background:#e2e8f0;border-radius:20px;
-  overflow:hidden;margin-top:15px
-}
-.progress-fill{height:100%;width:0;background:#0d9488;border-radius:20px}
-.notice{
-  padding:15px;background:#fff;border:1px solid #e2e8f0;
-  border-radius:10px;color:#64748b;font-size:13px;line-height:1.5
-}
-.loading{color:#64748b;font-size:13px;padding:15px 0}
-.footer-note{font-size:11px;color:#94a3b8;margin-top:30px}
-
-@media(max-width:1000px){
-  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+.sidebar{width:252px;flex:0 0 252px;min-height:100vh;display:flex;flex-direction:column;padding:23px 14px 17px;background:linear-gradient(180deg,var(--navy-dark),var(--navy));color:#fff}
+.side-brand{padding:4px 12px;font-size:19px;font-weight:800;letter-spacing:1.5px}
+.side-subtitle{padding:5px 12px 26px;color:#9db1c4;font-size:9px;letter-spacing:1.1px}
+.menu-label{padding:9px 12px;color:#7892aa;font-size:9px;font-weight:700;letter-spacing:1.5px}
+.sidebar nav{display:flex;flex-direction:column;gap:3px}
+.menu-item{width:100%;display:flex;align-items:center;gap:11px;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:#c9d5e1;text-align:left;font-size:12px;transition:.16s}
+.menu-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.menu-item.active{background:rgba(54,139,190,.23);color:#fff;box-shadow:inset 3px 0 #54b8d2}
+.menu-symbol{width:18px;text-align:center;color:#91abc2;font-size:14px}
+.sidebar-bottom{margin-top:auto;padding:16px 6px 0;border-top:1px solid rgba(210,226,240,.14)}
+.user-name{padding:3px 7px;color:#fff;font-size:12px;font-weight:700}
+.user-role{padding:3px 7px 13px;color:#9eb1c4;font-size:9px;letter-spacing:.7px}
+.logout-btn{width:100%;padding:10px;border:1px solid rgba(210,226,240,.22);border-radius:8px;background:rgba(255,255,255,.035);color:#d4dfeb;font-size:11px;text-align:left}
+.logout-btn:hover{background:rgba(255,255,255,.09)}
+.main-area{min-width:0;flex:1}
+.topbar{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 32px;background:#fff;border-bottom:1px solid var(--line)}
+.top-title{font-size:15px;font-weight:750;color:var(--navy)}
+.top-company{margin-top:4px;color:var(--muted);font-size:10px}
+.top-picker{display:flex;align-items:center;gap:9px;min-width:230px}
+.top-picker label{color:var(--muted);font-size:10px;white-space:nowrap}
+.top-picker select{min-width:180px;padding:9px 11px;font-size:11px}
+.content{width:100%;max-width:1600px;margin:auto;padding:29px 32px 42px}
+.dashboard-hero{position:relative;overflow:hidden;display:flex;align-items:center;min-height:145px;margin-bottom:24px;padding:25px 30px;border-radius:17px;background:linear-gradient(110deg,#142e4a,#1b5275 67%,#247f91);color:#fff}
+.hero-copy{position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:8px;color:#b9dce8;font-size:9px;font-weight:700;letter-spacing:1.5px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#4dd0ae}
+.dashboard-hero h1{margin:12px 0 6px;font-size:27px;letter-spacing:-.5px}
+.dashboard-hero p{margin:0;color:#c6d8e5;font-size:11px}
+.hero-decoration{position:absolute;right:8%;top:-75px;width:270px;height:270px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02)}
+.hero-decoration:after{content:"";position:absolute;right:40px;top:110px;width:120px;height:42px;border-radius:8px 8px 15px 15px;background:linear-gradient(#fff,#dce9f0);box-shadow:0 12px 24px rgba(0,0,0,.15)}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 13px}
+.section-heading h2{margin:4px 0 0;color:var(--navy);font-size:16px}
+.section-kicker{color:#8a9aaa;font-size:9px;font-weight:750;letter-spacing:1.3px}
+.section-context{color:#8795a5;font-size:10px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat-card{min-width:0;min-height:118px;display:flex;align-items:center;gap:14px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}
+.stat-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:#eaf3fb;color:#2878b9;font-size:18px}
+.stat-card.ac .stat-icon{background:#e8f7f5;color:#159b91}
+.stat-card.contract .stat-icon{background:#fff4e7;color:#ca8727}
+.stat-card.period .stat-icon{background:#f1edfb;color:#8067bd}
+.stat-meta{min-width:0}
+.stat-label{margin-bottom:8px;color:#7c8c9d;font-size:10px;font-weight:650;line-height:1.4}
+.stat-value{color:var(--navy);font-size:27px;font-weight:780;line-height:1.1;letter-spacing:-.7px}
+.stat-note{margin-top:6px;color:#9aa7b5;font-size:9px;line-height:1.4}
+.company-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.summary-card{min-height:118px;padding:17px 18px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}
+.summary-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.summary-icon{width:33px;height:33px;display:grid;place-items:center;border-radius:10px;background:#eef4f9;color:#527c9e}
+.summary-title{margin-top:12px;color:#7b8b9b;font-size:10px;font-weight:650}
+.summary-value{margin-top:5px;color:var(--navy);font-size:24px;font-weight:750}
+.summary-note{margin-top:4px;color:#9aa7b5;font-size:9px;line-height:1.4}
+.pm-layout{display:grid;grid-template-columns:minmax(250px,.9fr) minmax(340px,1.25fr);gap:14px}
+.panel{padding:20px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.panel-title{margin:0;color:var(--navy);font-size:14px;font-weight:750}
+.panel-subtitle{margin-top:5px;color:#8b99a8;font-size:10px}
+.target-summary{display:flex;align-items:center;gap:13px;padding-bottom:18px;border-bottom:1px solid #edf1f5}
+.target-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;background:#eaf3fb;color:#2878b9;font-size:22px}
+.target-number{color:var(--navy);font-size:31px;font-weight:800}
+.target-hint{display:block;margin-top:3px;color:#96a3b0;font-size:9px}
+.progress-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+.progress-head span{color:#64788d;font-size:11px;font-weight:650}
+.progress-head strong{color:var(--blue);font-size:18px}
+.progress-track{height:9px;margin-top:11px;overflow:hidden;border-radius:20px;background:#edf2f6}
+.progress-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#2878b9,#28b9b0);transition:width .25s}
+.progress-foot{display:flex;justify-content:space-between;margin-top:9px;color:#91a0ae;font-size:9px}
+.status-chart-wrap{display:flex;align-items:center;gap:22px;margin-top:18px;padding-top:17px;border-top:1px solid #edf1f5}
+.status-donut{width:138px;height:138px;flex:0 0 138px;display:grid;place-items:center;position:relative;border-radius:50%;background:#e9eef3}
+.status-donut:before{content:"";position:absolute;inset:16px;border-radius:50%;background:#fff}
+.donut-center{position:relative;z-index:1;text-align:center}
+.donut-center strong{display:block;color:var(--navy);font-size:25px}
+.donut-center span{color:#92a0ad;font-size:8px;letter-spacing:1px}
+.chart-legend{display:grid;gap:12px;flex:1}
+.legend-row{display:grid;grid-template-columns:9px 1fr auto;align-items:center;gap:8px;color:#738397;font-size:10px}
+.legend-row strong{color:#30475f;font-size:13px}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+.legend-dot.input{background:#94a3b8}.legend-dot.progress{background:#e3a13b}.legend-dot.close{background:#20a47d}
+.status-list{display:grid;gap:9px;margin-top:16px}
+.status-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #edf1f5;border-radius:10px}
+.status-bullet{width:33px;height:33px;display:grid;place-items:center;border-radius:10px;background:#eff3f7;color:#74879a}
+.status-item.progress .status-bullet{background:#fff5e8;color:#c48729}
+.status-item.close .status-bullet{background:#e8f7f1;color:#159b72}
+.status-copy{flex:1}
+.status-name{color:#75869a;font-size:9px;font-weight:750;letter-spacing:1px}
+.status-desc{margin-top:3px;color:#9aa7b5;font-size:9px}
+.status-count{color:var(--navy);font-size:21px;font-weight:750}
+.notice{margin-top:16px;padding:13px 15px;border:1px solid #dce8f1;border-left:3px solid #4d91c1;border-radius:9px;background:#fbfdff;color:#64788c;font-size:11px;line-height:1.5}
+.loading{padding:18px 0;color:#75869a;font-size:11px}
+.empty-state{padding:25px;text-align:center;border:1px dashed #d7e0e8;border-radius:12px;color:#8998a8;font-size:11px;line-height:1.6;background:rgba(255,255,255,.55)}
+.footer-note{margin-top:30px;padding-top:15px;border-top:1px solid var(--line);color:#a0acb8;font-size:9px;letter-spacing:1px}
+@media(max-width:1100px){.sidebar{width:225px;flex-basis:225px}.content{padding:24px}.stats-grid,.company-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pm-layout{grid-template-columns:1fr}}
 @media(max-width:700px){
-  #appScreen{display:block}
-  .sidebar{width:100%;min-height:auto;padding:12px}
-  .side-subtitle{padding-bottom:10px}
-  .menu-label{padding-top:8px}
-  .sidebar nav{display:flex;overflow-x:auto;gap:5px}
-  .menu-item{white-space:nowrap;width:auto}
-  .sidebar-bottom{display:flex;align-items:center;justify-content:space-between}
-  .user-role{padding-bottom:0}
-  .logout-btn{width:auto}
-  .topbar{padding:14px 18px}
-  .content{padding:18px}
-  .status-grid{grid-template-columns:1fr}
+  #appScreen{display:block}.sidebar{width:100%;min-height:auto;padding:13px 12px}
+  .side-brand{font-size:17px}.side-subtitle{padding:4px 12px 12px}
+  .menu-label{display:none}.sidebar nav{flex-direction:row;overflow-x:auto;gap:4px;padding:3px 0 8px}
+  .menu-item{width:auto;flex:0 0 auto;white-space:nowrap;padding:9px 10px;font-size:10px}
+  .menu-symbol{display:none}.sidebar-bottom{display:flex;align-items:center;justify-content:space-between;padding:10px 4px 0}
+  .user-role{padding-bottom:0}.logout-btn{width:auto;padding:8px 12px}
+  .topbar{padding:12px 16px;align-items:flex-start;flex-direction:column}
+  .top-picker{width:100%;min-width:0}.top-picker select{flex:1;min-width:0}
+  .content{padding:17px 14px 28px}.dashboard-hero{min-height:125px;padding:20px;border-radius:14px}
+  .dashboard-hero h1{font-size:23px}.hero-decoration{right:-130px;opacity:.6}
+  .stats-grid,.company-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .stat-card{min-height:100px;padding:12px;gap:9px;align-items:flex-start;flex-direction:column}
+  .stat-icon{width:33px;height:33px;flex-basis:33px;border-radius:10px;font-size:15px}
+  .stat-value{font-size:23px}.stat-label{margin-bottom:5px;font-size:9px}
+  .summary-card{min-height:108px;padding:13px}.summary-value{font-size:21px}
+  .panel{padding:16px}.status-chart-wrap{gap:13px}.status-donut{width:112px;height:112px;flex-basis:112px}
+  .status-donut:before{inset:13px}.chart-legend{gap:9px}
 }
-@media(max-width:420px){
-  .stats-grid{grid-template-columns:1fr 1fr;gap:10px}
-  .stat-card{padding:14px}
-  .stat-value{font-size:23px}
-}
-
-/* =========================================================
-   LANURVISTA AC PM — PROFESSIONAL ENTERPRISE UI
-   Visual layer only: existing IDs, API calls and JS preserved.
-   ========================================================= */
-:root{
-  --navy:#14243a;
-  --navy-2:#1b3552;
-  --blue:#2878c7;
-  --cyan:#20b8c9;
-  --ink:#1d2b3d;
-  --muted:#718096;
-  --line:#e6ebf1;
-  --surface:#ffffff;
-  --canvas:#f4f7fb;
-  --green:#169b72;
-  --amber:#d99025;
-}
-*{font-family:Inter,"Segoe UI",Arial,sans-serif}
-body{
-  background:var(--canvas);
-  color:var(--ink);
-  letter-spacing:.05px;
-}
-button,input,select{font-family:inherit}
-.login-screen{
-  position:relative;
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse at 15% 15%,rgba(32,184,201,.13),transparent 34%),
-    radial-gradient(ellipse at 88% 82%,rgba(40,120,199,.12),transparent 32%),
-    #f3f6fa;
-}
-.login-screen:before{
-  content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(40,120,199,.09);
-  border-radius:50%;top:-240px;right:-120px;pointer-events:none
-}
-.login-card{
-  position:relative;z-index:1;max-width:430px;padding:42px 40px 36px;
-  border:1px solid rgba(226,232,240,.9);border-radius:20px;
-  box-shadow:0 24px 70px rgba(20,36,58,.10)
-}
-.brand{font-size:29px;letter-spacing:1.8px;color:var(--navy)}
-.subtitle{font-size:11px;letter-spacing:1.25px;color:#8290a1;margin:10px 0 30px}
-label{font-weight:600;color:#425168}
-input,select{
-  border:1px solid #dce4ed;border-radius:9px;padding:13px 14px;
-  color:var(--ink);outline:none;transition:border-color .18s,box-shadow .18s
-}
-input:focus,select:focus{
-  border-color:#6ca6dc;box-shadow:0 0 0 3px rgba(40,120,199,.11)
-}
-.primary-btn{
-  background:linear-gradient(135deg,#236eae,#2878c7);
-  border-radius:9px;box-shadow:0 7px 16px rgba(40,120,199,.18);
-  letter-spacing:.6px;transition:transform .18s,box-shadow .18s
-}
-.primary-btn:hover{transform:translateY(-1px);box-shadow:0 10px 20px rgba(40,120,199,.22)}
-#appScreen{background:var(--canvas)}
-.sidebar{
-  width:258px;min-height:100vh;padding:25px 15px 18px;
-  background:linear-gradient(180deg,#14243a 0%,#172c45 100%);
-  box-shadow:5px 0 24px rgba(18,35,56,.07)
-}
-.side-brand{font-size:20px;letter-spacing:1.35px;padding:7px 14px;color:#fff}
-.side-subtitle{
-  font-size:9px;letter-spacing:1.05px;color:#91a6bd;
-  padding:5px 14px 29px
-}
-.menu-label{
-  padding:13px 14px 9px;color:#7890aa;font-size:9px;
-  letter-spacing:1.35px
-}
-.menu-item{
-  display:flex;align-items:center;gap:11px;padding:11px 13px;margin:3px 0;
-  border-radius:9px;color:#c5d2e0;font-size:12.5px;
-  transition:background .18s,color .18s,transform .18s
-}
-.menu-item:before{
-  content:"";width:6px;height:6px;flex:0 0 6px;border-radius:2px;
-  background:#66809b;opacity:.85
-}
-.menu-item:hover{background:rgba(255,255,255,.07);color:#fff;transform:translateX(2px)}
-.menu-item.active{
-  color:#fff;background:linear-gradient(90deg,rgba(40,120,199,.32),rgba(40,120,199,.12));
-  box-shadow:inset 3px 0 #42a5e8
-}
-.menu-item.active:before{background:#55b8ed;box-shadow:0 0 9px rgba(85,184,237,.6)}
-.sidebar-bottom{border-top:1px solid rgba(177,198,220,.15);padding:17px 5px 2px}
-.user-name{font-size:12px;color:#fff;padding:5px 9px}
-.user-role{font-size:10px;color:#8fa6bf;padding:2px 9px 12px;letter-spacing:.5px}
-.logout-btn{
-  border:1px solid rgba(178,199,220,.25);border-radius:8px;
-  color:#c7d5e4;padding:10px;background:rgba(255,255,255,.035);
-  font-size:11px;letter-spacing:.5px
-}
-.logout-btn:hover{background:rgba(255,255,255,.09);color:#fff}
-.main-area{min-height:100vh}
-.topbar{
-  min-height:76px;padding:14px 34px;background:rgba(255,255,255,.96);
-  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5
-}
-.top-title{font-size:16px;font-weight:700;color:var(--navy);letter-spacing:.1px}
-.top-company{font-size:11px;color:#8996a6;margin-top:5px}
-.content{padding:32px 34px 40px;max-width:1540px}
-.page-heading{margin-bottom:25px}
-.page-heading h2{font-size:25px;letter-spacing:-.45px;color:var(--navy)}
-.page-heading p{font-size:12.5px;color:#8592a2;margin-top:8px}
-.company-picker{
-  max-width:560px;padding:19px 21px;margin-bottom:23px;
-  border:1px solid var(--line);border-radius:13px;
-  box-shadow:0 4px 14px rgba(26,46,70,.025)
-}
-.company-picker label{font-size:12px}
-.company-picker select{margin-top:9px;background:#fbfcfe}
-.stats-grid{gap:17px}
-.stat-card{
-  position:relative;overflow:hidden;min-height:132px;padding:22px 22px 19px;
-  border:1px solid #e8edf3;border-radius:13px;
-  box-shadow:0 5px 18px rgba(25,45,70,.035);
-  transition:transform .18s,box-shadow .18s
-}
-.stat-card:hover,.status-card:hover{
-  transform:translateY(-2px);box-shadow:0 10px 24px rgba(25,45,70,.07)
-}
-.stat-card:after{
-  content:"";position:absolute;width:76px;height:76px;right:-27px;top:-29px;
-  border-radius:50%;background:rgba(40,120,199,.055)
-}
-.stat-label{font-size:11px;font-weight:600;color:#77869a;margin-bottom:16px}
-.stat-value{font-size:31px;line-height:1.1;color:var(--navy);font-weight:700;letter-spacing:-.7px}
-.stat-note{font-size:10.5px;color:#96a1af;margin-top:9px}
-.section-title{
-  display:flex;align-items:center;gap:10px;margin:30px 0 15px;
-  color:var(--navy);font-size:15px;font-weight:700
-}
-.section-title:before{content:"";width:4px;height:17px;border-radius:5px;background:var(--blue)}
-.status-grid{gap:17px}
-.status-card{
-  border:1px solid #e8edf3;border-radius:13px;padding:20px 22px;
-  box-shadow:0 4px 15px rgba(25,45,70,.025);
-  transition:transform .18s,box-shadow .18s
-}
-.status-card .stat-label{font-size:10px;letter-spacing:1px;margin-bottom:13px}
-.status-card .stat-value{font-size:28px}
-.status-input{border-left:4px solid #8194aa}
-.status-input .stat-value{color:#526b86}
-.status-progress{border-left:4px solid var(--amber)}
-.status-progress .stat-value{color:#c17a18}
-.status-close{border-left:4px solid var(--green)}
-.status-close .stat-value{color:var(--green)}
-.progress-panel{
-  border:1px solid #e8edf3;border-radius:13px;padding:23px 24px;
-  margin-top:19px;box-shadow:0 4px 15px rgba(25,45,70,.025)
-}
-.progress-header{align-items:center;color:var(--navy);font-size:12px}
-#completionText{font-size:17px;color:var(--blue)}
-.progress-track{height:9px;background:#edf1f6;margin-top:17px}
-.progress-fill{background:linear-gradient(90deg,#2878c7,#20b8c9);transition:width .35s ease}
-.notice{
-  border:1px solid #dce8f4;border-left:4px solid #438ac7;
-  border-radius:10px;background:#fafdff;color:#52677e;padding:15px 17px
-}
-.loading{font-size:12px;color:#74849a;padding:18px 2px}
-.footer-note{
-  border-top:1px solid #e8edf3;padding-top:17px;margin-top:35px;
-  color:#a0aaba;font-size:9px;letter-spacing:.8px
-}
-@media(max-width:1100px){
-  .sidebar{width:230px}
-  .content{padding:27px 24px}
-  .topbar{padding:14px 24px}
-}
-@media(max-width:700px){
-  #appScreen{display:block}
-  .sidebar{width:100%;min-height:auto;padding:13px 12px}
-  .side-brand{font-size:18px}
-  .side-subtitle{padding:4px 14px 13px}
-  .menu-label{display:none}
-  .sidebar nav{display:flex;overflow-x:auto;gap:5px;padding:4px 2px 8px}
-  .menu-item{white-space:nowrap;width:auto;flex:0 0 auto;padding:9px 11px;font-size:11px}
-  .menu-item:before{display:none}
-  .sidebar-bottom{display:flex;align-items:center;justify-content:space-between;padding:11px 4px 0}
-  .user-role{padding-bottom:0}
-  .logout-btn{width:auto;padding:8px 13px}
-  .topbar{position:static;min-height:64px;padding:13px 18px}
-  .content{padding:22px 17px 30px}
-  .page-heading h2{font-size:22px}
-  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-  .stat-card{min-height:116px;padding:16px}
-  .stat-label{font-size:10px;margin-bottom:13px}
-  .stat-value{font-size:25px}
-  .status-grid{grid-template-columns:1fr;gap:11px}
-  .status-card{padding:17px 18px}
-  .progress-panel{padding:19px}
-}
-@media(max-width:390px){
-  .stats-grid{grid-template-columns:1fr}
-}
-
-
-/* =========================================================
-   PREMIUM ENTERPRISE DASHBOARD — visual enhancement only
-   Data IDs, API endpoints and application logic remain intact.
-   ========================================================= */
-:root{
-  --premium-blue:#246fba;--premium-cyan:#25b6c6;--premium-navy:#142a43;
-  --premium-soft:#eef5fc;--premium-border:#e5edf5;
-}
-.content{max-width:1660px;padding:34px 40px 48px}
-.page-heading{
-  position:relative;isolation:isolate;overflow:hidden;
-  min-height:116px;padding:24px 28px;margin:0 0 24px;
-  display:flex;flex-direction:column;justify-content:center;
-  border:1px solid #e4edf6;border-radius:18px;
-  background:linear-gradient(105deg,#fff 0%,#f7fbff 58%,#eaf5fc 100%);
-  box-shadow:0 8px 26px rgba(25,55,85,.045)
-}
-.page-heading:after{
-  content:"";position:absolute;z-index:-1;width:230px;height:230px;
-  right:6%;top:-128px;border:1px solid rgba(36,111,186,.12);
-  border-radius:50%;box-shadow:0 0 0 28px rgba(36,111,186,.025),0 0 0 58px rgba(36,111,186,.02)
-}
-.page-heading h2{font-size:27px;letter-spacing:-.7px}
-.page-heading p{font-size:13px;margin-top:8px}
-.stats-grid{gap:19px}
-.stat-card{
-  min-height:145px;padding:23px 23px 20px 82px;
-  border-radius:16px;border:1px solid var(--premium-border);
-  box-shadow:0 7px 22px rgba(28,53,79,.045);
-  background:linear-gradient(145deg,#fff 0%,#fff 72%,#f8fbff 100%)
-}
-.stat-card:before{
-  content:"";position:absolute;left:22px;top:25px;width:43px;height:43px;
-  display:grid;place-items:center;border-radius:13px;
-  background:linear-gradient(145deg,#e9f3fd,#dceeff);
-  color:#246fba;font-size:20px;font-weight:700
-}
-.stats-grid:first-of-type .stat-card:nth-child(1):before{content:"▦"}
-.stats-grid:first-of-type .stat-card:nth-child(2):before{content:"❄"}
-.stats-grid:first-of-type .stat-card:nth-child(3):before{content:"▤"}
-.stats-grid:first-of-type .stat-card:nth-child(4):before{content:"◷"}
-.stat-card:after{width:112px;height:112px;right:-54px;top:-60px;background:rgba(36,111,186,.045)}
-.stat-label{font-size:11px;letter-spacing:.2px;margin-bottom:14px}
-.stat-value{font-size:34px;letter-spacing:-1px}
-.section-title{margin:31px 0 16px;font-size:16px}
-/* Target count gets a distinct summary treatment without inventing metrics. */
-#dashboardContent>.stats-grid:nth-of-type(2) .stat-card{
-  min-height:122px;padding:20px 22px 18px 78px;
-  background:linear-gradient(110deg,#eaf4ff,#f8fbff 76%);
-  border-color:#dceaf8
-}
-#dashboardContent>.stats-grid:nth-of-type(2) .stat-card:before{
-  content:"◎";background:#dcecff;color:#246fba
-}
-#dashboardContent>.stats-grid:nth-of-type(2) .stat-value{font-size:31px;color:#246fba}
-.status-grid{gap:19px}
-.status-card{
-  min-height:150px;padding:23px 24px;border-radius:16px;
-  position:relative;overflow:hidden;background:#fff;
-  box-shadow:0 7px 22px rgba(28,53,79,.04)
-}
-.status-card:after{
-  content:"";position:absolute;width:100px;height:100px;right:-40px;bottom:-52px;
-  border-radius:50%;background:currentColor;opacity:.045
-}
-.status-input{color:#667b92;border-left:4px solid #8296ad}
-.status-progress{color:#c17a18;border-left:4px solid #e3a13b}
-.status-close{color:#159b72;border-left:4px solid #20a47d}
-.status-card .stat-label{font-size:10px;letter-spacing:1.2px;margin-bottom:16px}
-.status-card .stat-value{font-size:34px}
-.status-card .stat-note{font-size:11px;margin-top:10px}
-.progress-panel{
-  margin-top:20px;padding:24px 26px;border-radius:16px;
-  box-shadow:0 7px 22px rgba(28,53,79,.04)
-}
-.progress-header{font-size:13px}
-#completionText{font-size:20px;font-weight:800}
-.progress-track{height:12px;border-radius:30px;background:#edf2f7}
-.progress-fill{border-radius:30px}
-.notice{box-shadow:0 6px 18px rgba(28,53,79,.035)}
-.footer-note{margin-top:42px}
-@media(max-width:1100px){.content{padding:28px 24px 38px}.stat-card{padding-left:76px}}
-@media(max-width:700px){
-  .content{padding:20px 16px 30px}
-  .page-heading{min-height:100px;padding:20px;border-radius:14px}
-  .page-heading h2{font-size:23px}
-  .stats-grid{gap:12px}
-  .stat-card{min-height:126px;padding:17px 12px 15px 62px;border-radius:13px}
-  .stat-card:before{left:12px;top:19px;width:38px;height:38px;border-radius:11px;font-size:17px}
-  .stat-value{font-size:27px}
-  .status-grid{gap:12px}
-  .status-card{min-height:126px;padding:18px;border-radius:13px}
-  .status-card .stat-value{font-size:30px}
-  .progress-panel{padding:19px;border-radius:13px}
-}
-
-
-/* REAL DASHBOARD REDESIGN — layout and hierarchy */
-:root{--ink:#172b43;--muted:#718198;--line:#e7edf4;--blue:#2678c7;--cyan:#28b7c7}
-.content{max-width:1740px;padding:30px 38px 48px}
-.dashboard-hero{min-height:190px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:30px 38px;margin-bottom:30px;border-radius:22px;background:linear-gradient(112deg,#102b49 0%,#174b72 58%,#237e9c 100%);box-shadow:0 15px 35px rgba(20,55,85,.15);color:#fff}
-.hero-copy{position:relative;z-index:2}.eyebrow,.section-kicker{font-size:9px;font-weight:800;letter-spacing:1.7px;color:#8ea8c2}.eyebrow{display:flex;align-items:center;gap:9px;color:#a9d5e9}.live-dot{width:7px;height:7px;border-radius:50%;background:#45d3b5;box-shadow:0 0 0 4px rgba(69,211,181,.13)}
-.dashboard-hero h2{font-size:32px;letter-spacing:-1px;margin:13px 0 7px;color:#fff}.dashboard-hero p{font-size:13px;color:#c4d8e8;margin:0}.hero-caption{margin-top:22px;font-size:9px;letter-spacing:1.5px;color:#91b4cc}.hero-caption span{padding:0 8px;color:#4dc4d1}
-.hero-art{position:absolute;right:5%;top:0;width:390px;height:100%;opacity:.95}.hero-orbit{position:absolute;border:1px solid rgba(176,226,244,.18);border-radius:50%;transform:rotate(-24deg)}.orbit-one{width:330px;height:160px;right:0;top:14px}.orbit-two{width:270px;height:120px;right:28px;top:36px}.hero-ac{position:absolute;right:78px;top:48px;width:180px;height:55px;border-radius:12px 12px 19px 19px;background:linear-gradient(180deg,#fff,#dceaf2);box-shadow:0 13px 28px rgba(5,25,45,.22);transform:perspective(400px) rotateY(-12deg)}.ac-top{height:7px;margin:0 13px;border-bottom:1px solid #d1e0e9}.ac-vent{position:absolute;left:18px;right:18px;bottom:9px;height:9px;border-radius:0 0 9px 9px;background:repeating-linear-gradient(90deg,#b6cbd8 0 3px,#e6f0f5 3px 6px)}.ac-light{position:absolute;right:18px;top:17px;width:5px;height:5px;border-radius:50%;background:#41c9bc;box-shadow:0 0 8px #41c9bc}.air-flow{position:absolute;height:35px;width:125px;border-bottom:2px solid rgba(153,226,244,.5);border-radius:50%;transform:rotate(12deg)}.flow-one{right:30px;top:118px}.flow-two{right:65px;top:136px;width:150px}.flow-three{right:15px;top:153px;width:105px}
-.section-heading{display:flex;align-items:flex-end;justify-content:space-between;margin:0 0 15px}.section-heading h3,.status-panel-heading h3{margin:5px 0 0;font-size:17px;letter-spacing:-.3px;color:#1a3049}.section-context,.status-total-label{font-size:10px;color:#8796a8;background:#f0f5fa;padding:7px 11px;border-radius:20px}
-.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.stat-card{min-height:130px;display:flex;align-items:center;gap:16px;padding:22px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(25,48,73,.035)}.stat-card:before,.stat-card:after{display:none}.stat-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;font-size:22px;background:#eaf3fd;color:#2878c7}.stat-ac .stat-icon{background:#e7f8f7;color:#159c91}.stat-contract .stat-icon{background:#fff4e6;color:#d18b27}.stat-period .stat-icon{background:#f1edfc;color:#8065c6}.stat-meta{min-width:0}.stat-label{font-size:10px;font-weight:700;letter-spacing:.35px;color:#8090a3;margin:0 0 9px}.stat-value{font-size:30px;line-height:1;font-weight:750;letter-spacing:-1px;color:#172d46}.stat-note{font-size:10px;color:#9aa7b6;margin-top:8px}
-.pm-heading{margin-top:34px}.pm-layout{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(500px,1.55fr);gap:17px;align-items:stretch}.pm-main-panel,.pm-status-panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px rgba(25,48,73,.035)}.pm-main-panel{padding:23px}.target-summary{display:flex;align-items:center;gap:16px;padding-bottom:22px;border-bottom:1px solid #edf1f5}.target-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#eaf4ff;color:#2678c7;font-size:27px}.target-number{font-size:35px;font-weight:800;line-height:1.1;color:#183550;letter-spacing:-1px}.target-hint{display:block;margin-top:5px;font-size:10px;color:#9aa7b6}.progress-panel{margin:20px 0 0;padding:0;border:0;box-shadow:none;background:transparent}.progress-header{display:flex;align-items:center;justify-content:space-between;gap:10px}.progress-header strong:first-child{display:block;margin-top:5px;font-size:12px;color:#30455d}.progress-header #completionText{font-size:23px;color:#2678c7}.progress-track{height:10px;margin-top:15px;background:#edf2f7;border-radius:20px;overflow:hidden}.progress-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#2878c7,#35c0bb)}.progress-foot{display:flex;justify-content:space-between;margin-top:12px;font-size:9px;color:#8998a9}.progress-foot span{display:flex;align-items:center;gap:6px}.legend-dot{width:7px;height:7px;border-radius:50%;display:inline-block}.legend-dot.done{background:#28b6a0}.legend-dot.remaining{background:#dce5ee}
-/* Status distribution chart */
-.status-chart-wrap{display:flex;align-items:center;gap:24px;margin-top:20px;padding-top:18px;border-top:1px solid #edf1f5}
-.status-donut{width:148px;height:148px;flex:0 0 148px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#94a3b8 0deg 120deg,#e3a13b 120deg 240deg,#20a47d 240deg 360deg);position:relative}
-.status-donut:before{content:"";position:absolute;inset:17px;border-radius:50%;background:#fff}
-.status-donut-center{position:relative;text-align:center;z-index:1}.status-donut-center strong{display:block;font-size:27px;color:#183550}.status-donut-center span{font-size:9px;color:#8998a9;letter-spacing:.7px}
-.chart-legend{display:grid;gap:13px;flex:1}.chart-legend-row{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:9px;font-size:11px;color:#64748b}.chart-legend-row strong{font-size:14px;color:#233b54}.chart-dot{width:9px;height:9px;border-radius:50%}.chart-dot.input{background:#94a3b8}.chart-dot.progress{background:#e3a13b}.chart-dot.close{background:#20a47d}
-@media(max-width:700px){.status-chart-wrap{gap:15px}.status-donut{width:122px;height:122px;flex-basis:122px}.status-donut:before{inset:14px}}
-.pm-status-panel{padding:22px}.status-panel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.status-grid{display:grid;grid-template-columns:1fr;gap:10px}.status-card{min-height:84px;display:flex;align-items:center;gap:15px;padding:14px 16px;border:1px solid #edf1f5;border-left:0;border-radius:12px;box-shadow:none;position:relative}.status-card:after{display:none}.status-symbol{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;font-size:19px;background:#eff3f7;color:#72869d}.status-progress .status-symbol{background:#fff5e8;color:#d18a24}.status-close .status-symbol{background:#e8f7f1;color:#159b72}.status-copy{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;flex:1}.status-copy .stat-label{grid-column:1;margin:0 0 3px;font-size:9px;letter-spacing:1px}.status-copy .stat-value{grid-column:2;grid-row:1/3;font-size:26px;color:#5d728a}.status-progress .stat-value{color:#c17a18}.status-close .stat-value{color:#159b72}.status-copy .stat-note{grid-column:1;margin:0;font-size:10px}
-.notice{margin-top:18px}.footer-note{margin-top:35px}
-@media(max-width:1100px){.content{padding:25px 22px 38px}.pm-layout{grid-template-columns:1fr}.status-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.status-card{min-height:120px;align-items:flex-start;flex-direction:column}.status-copy{width:100%}.hero-art{right:-55px;opacity:.65}}
-@media(max-width:700px){.content{padding:18px 14px 30px}.dashboard-hero{min-height:160px;padding:23px 20px;border-radius:16px}.dashboard-hero h2{font-size:26px}.hero-art{right:-175px;opacity:.42}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat-card{min-height:112px;padding:14px;gap:10px;align-items:flex-start;flex-direction:column}.stat-icon{width:35px;height:35px;flex-basis:35px;border-radius:11px;font-size:17px}.stat-value{font-size:25px}.stat-note{font-size:9px}.pm-layout{grid-template-columns:1fr}.status-grid{grid-template-columns:1fr}.status-card{min-height:78px;flex-direction:row;align-items:center}.status-copy{width:auto}.section-heading h3,.status-panel-heading h3{font-size:15px}}
-
+@media(max-width:360px){.stats-grid,.company-summary-grid{grid-template-columns:1fr}.login-card{padding:30px 23px}}
 </style>
 </head>
-
 <body>
-
-<!-- HALAMAN LOGIN -->
 <div id="loginScreen" class="login-screen">
   <div class="login-card">
     <div class="brand">LANURVISTA</div>
     <div class="subtitle">AC PREVENTIVE MAINTENANCE SYSTEM</div>
-
     <form id="loginForm">
-      <label for="companyCode">Company Code</label>
-      <input id="companyCode" type="text" required autocomplete="organization">
-
-      <label for="username">Username</label>
-      <input id="username" type="text" required autocomplete="username">
-
-      <label for="password">Password</label>
-      <input id="password" type="password" required autocomplete="current-password">
-
+      <label class="field-label" for="username">Username</label>
+      <input id="username" type="text" required autocomplete="username" placeholder="Masukkan username">
+      <label class="field-label" for="password">Password</label>
+      <input id="password" type="password" required autocomplete="current-password" placeholder="Masukkan password">
       <button id="loginButton" class="primary-btn" type="submit">LOGIN</button>
     </form>
-
     <div id="loginMessage" class="message"></div>
   </div>
 </div>
 
-<!-- APLIKASI UTAMA -->
 <div id="appScreen" class="hidden">
-
   <aside class="sidebar">
     <div class="side-brand">LANURVISTA</div>
     <div class="side-subtitle">AC PREVENTIVE MAINTENANCE</div>
-
+    <div class="menu-label">MENU UTAMA</div>
     <nav id="sidebarMenu"></nav>
-
     <div class="sidebar-bottom">
       <div>
-        <div class="user-name" id="sidebarUser">Pengguna</div>
-        <div class="user-role" id="sidebarRole">ROLE</div>
+        <div id="sidebarUser" class="user-name">Pengguna</div>
+        <div id="sidebarRole" class="user-role">ROLE</div>
       </div>
-      <button id="logoutButton" class="logout-btn">LOGOUT</button>
+      <button id="logoutButton" class="logout-btn" type="button">↪ &nbsp; Logout</button>
     </div>
   </aside>
-
   <main class="main-area">
     <header class="topbar">
       <div>
-        <div class="top-title" id="topTitle">Dashboard</div>
-        <div class="top-company" id="topCompany">LANURVISTA</div>
+        <div id="topTitle" class="top-title">Dashboard</div>
+        <div id="topCompany" class="top-company">LANURVISTA</div>
+      </div>
+      <div id="topPicker" class="top-picker hidden">
+        <label for="companySelect">Perusahaan</label>
+        <select id="companySelect"><option value="">Memuat perusahaan...</option></select>
       </div>
     </header>
-
     <section class="content">
       <div class="dashboard-hero">
         <div class="hero-copy">
           <div class="eyebrow"><span class="live-dot"></span> MAINTENANCE OVERVIEW</div>
-          <h2>Dashboard</h2>
-          <p>Ringkasan operasional preventive maintenance AC</p>
-          <div class="hero-caption">LANURVISTA <span>/</span> AC PREVENTIVE MAINTENANCE</div>
+          <h1 id="heroTitle">Dashboard</h1>
+          <p id="heroDescription">Ringkasan operasional preventive maintenance AC</p>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-          <div class="hero-ac"><div class="ac-top"></div><div class="ac-vent"></div><div class="ac-light"></div></div>
-          <div class="air-flow flow-one"></div><div class="air-flow flow-two"></div><div class="air-flow flow-three"></div>
-        </div>
-      </div>
-
-      <!-- PILIH PERUSAHAAN TEKNISI -->
-      <div id="companyPicker" class="company-picker hidden">
-        <label for="companySelect">Pilih Perusahaan</label>
-        <select id="companySelect"><option value="">Memuat daftar perusahaan...</option></select>
-        <div id="companyMessage" class="message"></div>
+        <div class="hero-decoration" aria-hidden="true"></div>
       </div>
 
       <div id="dashboardLoading" class="loading hidden">Memuat data dashboard...</div>
-
       <div id="dashboardContent" class="hidden">
-        <div class="section-heading"><div><span class="section-kicker">OVERVIEW</span><h3>Ringkasan Sistem</h3></div><span class="section-context">Data terkini</span></div>
-        <div class="stats-grid">
-          <div class="stat-card stat-company"><div class="stat-icon">▦</div><div class="stat-meta"><div class="stat-label">Total Perusahaan</div><div class="stat-value" id="totalCompanies">0</div><div class="stat-note">Perusahaan terdaftar</div></div></div>
-          <div class="stat-card stat-ac"><div class="stat-icon">❄</div><div class="stat-meta"><div class="stat-label">Total Unit AC Aktif</div><div class="stat-value" id="totalAC">0</div><div class="stat-note">Unit dalam database</div></div></div>
-          <div class="stat-card stat-contract"><div class="stat-icon">▤</div><div class="stat-meta"><div class="stat-label">Kontrak Aktif</div><div class="stat-value" id="activeContracts">0</div><div class="stat-note">Kontrak berjalan</div></div></div>
-          <div class="stat-card stat-period"><div class="stat-icon">◷</div><div class="stat-meta"><div class="stat-label">Periode PM Aktif</div><div class="stat-value" id="activePeriods">0</div><div class="stat-note">Periode pemeliharaan</div></div></div>
-        </div>
+        <section id="globalSection" class="hidden">
+          <div class="section-heading">
+            <div><span class="section-kicker">GLOBAL OVERVIEW</span><h2>Ringkasan Seluruh Perusahaan</h2></div>
+            <span class="section-context">Semua perusahaan aktif</span>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon">▦</div><div class="stat-meta"><div class="stat-label">Total Perusahaan Aktif</div><div id="totalCompanies" class="stat-value">0</div><div class="stat-note">Perusahaan terdaftar dan aktif</div></div></article>
+            <article class="stat-card ac"><div class="stat-icon">❄</div><div class="stat-meta"><div class="stat-label">Total AC Seluruh Perusahaan</div><div id="globalTotalAC" class="stat-value">0</div><div class="stat-note">Unit AC aktif</div></div></article>
+            <article class="stat-card contract"><div class="stat-icon">▤</div><div class="stat-meta"><div class="stat-label">Kontrak / PO Aktif</div><div id="activeContracts" class="stat-value">0</div><div class="stat-note">Kontrak aktif seluruh perusahaan</div></div></article>
+            <article class="stat-card period"><div class="stat-icon">◷</div><div class="stat-meta"><div class="stat-label">Periode PM Aktif</div><div id="activePeriods" class="stat-value">0</div><div class="stat-note">Periode aktif seluruh perusahaan</div></div></article>
+          </div>
+          <div class="section-heading"><div><span class="section-kicker">PREVENTIVE MAINTENANCE</span><h2>Progres PM Global</h2></div></div>
+          <div class="pm-layout">
+            <div class="panel">
+              <div class="target-summary"><div class="target-icon">◎</div><div><span class="section-kicker">TOTAL TARGET PM</span><div id="globalTargets" class="target-number">0</div><span class="target-hint">Unit AC pada periode PM aktif</span></div></div>
+              <div class="progress-head"><span>Penyelesaian PM</span><strong id="globalCompletion">0%</strong></div>
+              <div class="progress-track"><div id="globalCompletionBar" class="progress-fill"></div></div>
+              <div class="progress-foot"><span>PM selesai</span><span>Seluruh target PM</span></div>
+            </div>
+            <div class="panel">
+              <h3 class="panel-title">Komposisi Status PM</h3>
+              <div class="status-chart-wrap">
+                <div id="globalDonut" class="status-donut"><div class="donut-center"><strong id="globalChartTotal">0</strong><span>UNIT PM</span></div></div>
+                <div class="chart-legend">
+                  <div class="legend-row"><i class="legend-dot input"></i><span>INPUT</span><strong id="globalInput">0</strong></div>
+                  <div class="legend-row"><i class="legend-dot progress"></i><span>PROGRESS</span><strong id="globalProgress">0</strong></div>
+                  <div class="legend-row"><i class="legend-dot close"></i><span>CLOSE</span><strong id="globalClose">0</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        <div class="section-heading pm-heading"><div><span class="section-kicker">PREVENTIVE MAINTENANCE</span><h3>Monitoring Pelaksanaan PM</h3></div></div>
-        <div class="pm-layout">
-          <div class="pm-main-panel">
-            <div class="target-summary"><div class="target-icon">◎</div><div><span class="stat-label">TOTAL UNIT DALAM PERIODE</span><div class="target-number" id="totalTargets">0</div><span class="target-hint">Unit AC aktif yang tercakup pada periode PM</span></div></div>
-            <div class="progress-panel">
-              <div class="progress-header"><div><span class="section-kicker">COMPLETION RATE</span><strong>Persentase Penyelesaian PM</strong></div><strong id="completionText">0%</strong></div>
-              <div class="progress-track"><div class="progress-fill" id="completionBar"></div></div>
-              <div class="progress-foot"><span><i class="legend-dot done"></i> PM selesai</span><span><i class="legend-dot remaining"></i> Belum selesai</span></div>
+        <section id="companySection" class="hidden">
+          <div class="section-heading">
+            <div><span class="section-kicker">COMPANY OVERVIEW</span><h2 id="companyDashboardTitle">Ringkasan Perusahaan</h2></div>
+            <span class="section-context">Periode PM berjalan</span>
+          </div>
+          <div class="company-summary-grid">
+            <article class="summary-card"><div class="summary-top"><span class="summary-icon">◷</span><span class="section-kicker">01</span></div><div class="summary-title">Periode PM Berjalan</div><div id="companyPeriods" class="summary-value">—</div><div class="summary-note" id="periodNote">Jumlah periode PM aktif</div></article>
+            <article class="summary-card"><div class="summary-top"><span class="summary-icon">❄</span><span class="section-kicker">02</span></div><div class="summary-title">Total Unit AC</div><div id="companyAC" class="summary-value">0</div><div class="summary-note">Unit AC aktif perusahaan</div></article>
+            <article class="summary-card"><div class="summary-top"><span class="summary-icon">▤</span><span class="section-kicker">03</span></div><div class="summary-title">Rekomendasi</div><div id="companyRecommendations" class="summary-value">—</div><div class="summary-note">Ringkasan menunggu integrasi API</div></article>
+            <article class="summary-card"><div class="summary-top"><span class="summary-icon">⌑</span><span class="section-kicker">04</span></div><div class="summary-title">Help Desk</div><div id="companyHelpdesk" class="summary-value">—</div><div class="summary-note">Ringkasan tiket menunggu integrasi API</div></article>
+          </div>
+          <div class="section-heading"><div><span class="section-kicker">05 · PREVENTIVE MAINTENANCE</span><h2>Monitoring PM</h2></div><span class="section-context">Status unit pada periode aktif</span></div>
+          <div class="pm-layout">
+            <div class="panel">
+              <div class="target-summary"><div class="target-icon">◎</div><div><span class="section-kicker">TOTAL UNIT DALAM PERIODE</span><div id="companyTargets" class="target-number">0</div><span class="target-hint">Target unit AC pada periode PM aktif</span></div></div>
+              <div class="progress-head"><span>Persentase PM selesai</span><strong id="companyCompletion">0%</strong></div>
+              <div class="progress-track"><div id="companyCompletionBar" class="progress-fill"></div></div>
+              <div class="progress-foot"><span>PM selesai</span><span>Belum selesai</span></div>
             </div>
-            <div class="status-chart-wrap">
-              <div class="status-donut" id="statusDonut" role="img" aria-label="Grafik komposisi status PM">
-                <div class="status-donut-center"><strong id="chartTotal">0</strong><span>UNIT PM</span></div>
+            <div class="panel">
+              <h3 class="panel-title">Komposisi Status PM</h3>
+              <div class="status-chart-wrap">
+                <div id="companyDonut" class="status-donut"><div class="donut-center"><strong id="companyChartTotal">0</strong><span>UNIT PM</span></div></div>
+                <div class="chart-legend">
+                  <div class="legend-row"><i class="legend-dot input"></i><span>INPUT</span><strong id="companyInput">0</strong></div>
+                  <div class="legend-row"><i class="legend-dot progress"></i><span>PROGRESS</span><strong id="companyProgress">0</strong></div>
+                  <div class="legend-row"><i class="legend-dot close"></i><span>CLOSE</span><strong id="companyClose">0</strong></div>
+                </div>
               </div>
-              <div class="chart-legend">
-                <div class="chart-legend-row"><i class="chart-dot input"></i><span>INPUT</span><strong id="chartInput">0</strong></div>
-                <div class="chart-legend-row"><i class="chart-dot progress"></i><span>PROGRESS</span><strong id="chartProgress">0</strong></div>
-                <div class="chart-legend-row"><i class="chart-dot close"></i><span>CLOSE</span><strong id="chartClose">0</strong></div>
+              <div class="status-list">
+                <div class="status-item"><div class="status-bullet">○</div><div class="status-copy"><div class="status-name">INPUT</div><div class="status-desc">Belum dikerjakan</div></div><strong id="companyInputList" class="status-count">0</strong></div>
+                <div class="status-item progress"><div class="status-bullet">◷</div><div class="status-copy"><div class="status-name">PROGRESS</div><div class="status-desc">Sedang dikerjakan</div></div><strong id="companyProgressList" class="status-count">0</strong></div>
+                <div class="status-item close"><div class="status-bullet">✓</div><div class="status-copy"><div class="status-name">CLOSE</div><div class="status-desc">PM selesai</div></div><strong id="companyCloseList" class="status-count">0</strong></div>
               </div>
             </div>
           </div>
-          <div class="pm-status-panel">
-            <div class="status-panel-heading"><div><span class="section-kicker">WORK STATUS</span><h3>Status Pekerjaan</h3></div><span class="status-total-label">3 STATUS</span></div>
-            <div class="status-grid">
-              <div class="status-card status-input"><div class="status-symbol">○</div><div class="status-copy"><div class="stat-label">INPUT</div><div class="stat-value" id="totalInput">0</div><div class="stat-note">Belum dikerjakan</div></div></div>
-              <div class="status-card status-progress"><div class="status-symbol">◷</div><div class="status-copy"><div class="stat-label">PROGRESS</div><div class="stat-value" id="totalProgress">0</div><div class="stat-note">Sedang dikerjakan</div></div></div>
-              <div class="status-card status-close"><div class="status-symbol">✓</div><div class="status-copy"><div class="stat-label">CLOSE</div><div class="stat-value" id="totalClose">0</div><div class="stat-note">PM selesai</div></div></div>
-            </div>
-          </div>
-        </div>
+          <div id="dataIntegrationNote" class="notice hidden">Data periode terperinci, rekomendasi, dan Help Desk belum disediakan oleh API dashboard saat ini. Bagian tersebut akan dihubungkan setelah service backend terkait tersedia.</div>
+        </section>
       </div>
-
       <div id="dashboardNotice" class="notice hidden"></div>
-
-      <div class="footer-note">
-        LANURVISTA AC PREVENTIVE MAINTENANCE SYSTEM
-      </div>
+      <div id="modulePlaceholder" class="empty-state hidden"></div>
+      <div class="footer-note">LANURVISTA AC PREVENTIVE MAINTENANCE SYSTEM</div>
     </section>
   </main>
 </div>
 
 <script>
-const API_URL =
-  "https://script.google.com/macros/s/AKfycbxGwQkhjhMnvIdDX3NKUwi6f6cAW6bizfoF75EYjCg7w3pSGS8N2IYCzAez2_-GyaQU/exec";
-
+const API_URL = "https://script.google.com/macros/s/AKfycbxGwQkhjhMnvIdDX3NKUwi6f6cAW6bizfoF75EYjCg7w3pSGS8N2IYCzAez2_-GyaQU/exec";
 const $ = id => document.getElementById(id);
-
 let currentUser = null;
 let companies = [];
 let selectedCompanyId = "";
+let dashboardRequestId = 0;
+
+const MENU_CONFIG = {
+  SUPER_ADMIN: [
+    ["Dashboard","⌂"],["Data Perusahaan","▦"],["Management User","♙"],
+    ["Data Master AC","❄"],["Kontrak / PO","▤"],["Master Periode PM","◷"],
+    ["Master Checklist PM","☷"],["Laporan PM","⇩"],["Log Aktivitas","≡"],
+    ["Setting App","⚙"],["Profile","○"]
+  ],
+  TECHNICIAN: [
+    ["Dashboard","⌂"],["Periode","◷"],["Data AC","❄"],
+    ["Checklist / Pelaksanaan PM","☷"],["Monitoring PM","◉"],
+    ["Rekomendasi","▤"],["Help Desk","⌑"],["Laporan PM","⇩"],["Profile","○"]
+  ],
+  FACTORY_USER: [
+    ["Dashboard","⌂"],["Periode","◷"],["Data AC","❄"],
+    ["Monitoring PM","◉"],["Rekomendasi","▤"],["Help Desk","⌑"],
+    ["Laporan PM","⇩"],["Profile","○"]
+  ]
+};
 
 async function callAPI(data) {
-  const response = await fetch(API_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "text/plain;charset=utf-8"
-    },
-    body: JSON.stringify(data)
+  const response = await fetch(API_URL,{
+    method:"POST",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify(data)
   });
-
-  if (!response.ok) {
-    throw new Error("Server memberikan respons HTTP " + response.status);
-  }
-
+  if(!response.ok) throw new Error("Server memberikan respons HTTP "+response.status);
   return await response.json();
 }
-
-function getToken() {
-  return sessionStorage.getItem("lvpm_token");
+function getToken(){return sessionStorage.getItem("lvpm_token")}
+function getRole(){return String(currentUser?.role||"").toUpperCase()}
+function formatNumber(value){return Number(value||0).toLocaleString("id-ID")}
+function storageKey(){return "lvpm_last_company_"+String(currentUser?.username||currentUser?.user_id||"").toLowerCase()}
+function savedCompany(){return localStorage.getItem(storageKey())||""}
+function saveCompany(id){if(id)localStorage.setItem(storageKey(),id);else localStorage.removeItem(storageKey())}
+function showLoginMessage(message,type="error"){$("loginMessage").className="message "+type;$("loginMessage").textContent=message}
+function showDashboardNotice(message){$("dashboardNotice").textContent=message;$("dashboardNotice").classList.remove("hidden")}
+function hideDashboardNotice(){$("dashboardNotice").classList.add("hidden");$("dashboardNotice").textContent=""}
+function setTopCompany(name){$("topCompany").textContent=name||"LANURVISTA"}
+function activeCompanyName(){
+  const found=companies.find(c=>String(c.company_id)===String(selectedCompanyId));
+  return found?.company_name||currentUser?.company_name||"Perusahaan";
 }
-
-function getRole() {
-  return String(currentUser?.role || "").toUpperCase();
-}
-
-function formatNumber(value) {
-  return Number(value || 0).toLocaleString("id-ID");
-}
-
-function showLoginMessage(message, type = "error") {
-  $("loginMessage").className = "message " + type;
-  $("loginMessage").textContent = message;
-}
-
-function showDashboardNotice(message) {
-  $("dashboardNotice").textContent = message;
-  $("dashboardNotice").classList.remove("hidden");
-}
-
-function hideDashboardNotice() {
-  $("dashboardNotice").classList.add("hidden");
-  $("dashboardNotice").textContent = "";
-}
-
-function showApplication(user) {
-  currentUser = user;
-
+function showApplication(user){
+  currentUser=user;
   $("loginScreen").classList.add("hidden");
   $("appScreen").classList.remove("hidden");
-
-  $("sidebarUser").textContent = user.full_name || user.username || "Pengguna";
-  $("sidebarRole").textContent = getRole();
-
-  $("topTitle").textContent = "Dashboard";
-  $("topCompany").textContent =
-    getRole() === "FACTORY_USER"
-      ? (user.company_name || "Perusahaan")
-      : "LANURVISTA";
-
+  $("sidebarUser").textContent=user.full_name||user.username||"Pengguna";
+  $("sidebarRole").textContent=getRole().replaceAll("_"," ");
+  $("topTitle").textContent="Dashboard";
+  $("heroTitle").textContent="Dashboard";
+  $("heroDescription").textContent="Ringkasan operasional preventive maintenance AC";
   buildMenu();
-
-  if (getRole() === "TECHNICIAN") {
-    $("companyPicker").classList.remove("hidden");
-    loadCompanies();
-  } else {
-    $("companyPicker").classList.add("hidden");
-    selectedCompanyId = user.company_id || "";
+  if(getRole()==="FACTORY_USER"){
+    selectedCompanyId=user.company_id||"";
+    $("topPicker").classList.add("hidden");
+    setTopCompany(user.company_name||"Perusahaan");
     loadDashboard();
+  }else{
+    $("topPicker").classList.remove("hidden");
+    loadCompanies();
   }
 }
-
-function buildMenu() {
-  const role = getRole();
-  let menus = [];
-
-  if (role === "SUPER_ADMIN") {
-    menus = [
-      "Dashboard", "Data Perusahaan", "Manajemen User",
-      "Data Master AC", "Kontrak / PO", "Periode PM",
-      "Master Checklist", "Monitoring PM", "Rekomendasi",
-      "Help Desk", "Laporan PM", "Log Aktivitas",
-      "Pengaturan Sistem", "Profile"
-    ];
-  } else if (role === "TECHNICIAN") {
-    menus = [
-      "Dashboard", "Pengecekan PM", "Monitoring PM",
-      "Rekomendasi", "Help Desk", "Profile"
-    ];
-  } else {
-    menus = [
-      "Dashboard", "Data Unit AC", "Kontrak / PO",
-      "Riwayat PM", "Rekomendasi", "Help Desk",
-      "Download Data PM", "Profile"
-    ];
-  }
-
-  const nav = $("sidebarMenu");
-  nav.innerHTML = "";
-
-  const label = document.createElement("div");
-  label.className = "menu-label";
-  label.textContent = "MENU UTAMA";
-  nav.appendChild(label);
-
-  menus.forEach(name => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "menu-item" + (name === "Dashboard" ? " active" : "");
-    button.textContent = name;
-
-    button.addEventListener("click", () => {
-      if (name !== "Dashboard") {
-        alert("Menu " + name + " akan diaktifkan pada tahap pengembangan berikutnya.");
-      }
-    });
-
+function buildMenu(){
+  const nav=$("sidebarMenu");
+  nav.innerHTML="";
+  const menus=MENU_CONFIG[getRole()]||[];
+  menus.forEach(([name,symbol])=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="menu-item"+(name==="Dashboard"?" active":"");
+    button.dataset.menu=name;
+    button.innerHTML='<span class="menu-symbol"></span><span></span>';
+    button.querySelector(".menu-symbol").textContent=symbol;
+    button.querySelector("span:last-child").textContent=name;
+    button.addEventListener("click",()=>navigateMenu(name));
     nav.appendChild(button);
   });
 }
-
-async function loadCompanies() {
-  const select = $("companySelect");
-  const message = $("companyMessage");
-
-  select.disabled = true;
-  select.innerHTML = '<option value="">Memuat perusahaan...</option>';
-  message.textContent = "";
-
-  try {
-    const result = await callAPI({
-      action: "listCompanies",
-      token: getToken()
-    });
-
-    if (!result.success) {
-      throw new Error(result.message || "Gagal mengambil daftar perusahaan.");
+function navigateMenu(name){
+  document.querySelectorAll(".menu-item").forEach(el=>el.classList.toggle("active",el.dataset.menu===name));
+  $("topTitle").textContent=name;
+  $("heroTitle").textContent=name;
+  $("heroDescription").textContent=name==="Dashboard"?"Ringkasan operasional preventive maintenance AC":"Modul "+name+" LANURVISTA AC PM";
+  $("dashboardContent").classList.toggle("hidden",name!=="Dashboard");
+  $("modulePlaceholder").classList.toggle("hidden",name==="Dashboard");
+  hideDashboardNotice();
+  if(name==="Dashboard"){loadDashboard();return;}
+  const descriptions={
+    "Periode":"Informasi periode PM untuk perusahaan yang sedang dipilih.",
+    "Data AC":getRole()==="FACTORY_USER"?"Data unit AC perusahaan sendiri (hanya lihat).":"Data unit AC perusahaan yang dipilih.",
+    "Checklist / Pelaksanaan PM":"Input checklist Indoor dan Outdoor serta pelaksanaan pekerjaan PM.",
+    "Monitoring PM":"Pemantauan status pekerjaan PM: INPUT, PROGRESS, dan CLOSE.",
+    "Rekomendasi":"Daftar rekomendasi hasil temuan PM dan tindak lanjutnya.",
+    "Help Desk":"Daftar tiket pengaduan dan penanganan Help Desk.",
+    "Laporan PM":"Unduh laporan hasil pelaksanaan PM.",
+    "Data Perusahaan":"Pengelolaan data perusahaan.",
+    "Management User":"Pengelolaan akun dan hak akses pengguna.",
+    "Data Master AC":"Pengelolaan master unit AC.",
+    "Kontrak / PO":"Pengelolaan kontrak dan purchase order.",
+    "Master Periode PM":"Pengelolaan periode preventive maintenance.",
+    "Master Checklist PM":"Pengelolaan master item checklist PM.",
+    "Log Aktivitas":"Riwayat aktivitas pengguna aplikasi.",
+    "Setting App":"Pengaturan aplikasi.",
+    "Profile":"Informasi akun dan pengaturan password."
+  };
+  $("modulePlaceholder").textContent=(descriptions[name]||"Modul ini akan diaktifkan pada tahap pengembangan berikutnya.")+" Tampilan dan integrasi modul ini akan dikembangkan pada tahap berikutnya.";
+}
+async function loadCompanies(){
+  const select=$("companySelect");
+  select.disabled=true;
+  select.innerHTML='<option value="">Memuat perusahaan...</option>';
+  try{
+    const result=await callAPI({action:"listCompanies",token:getToken()});
+    if(!result.success)throw new Error(result.message||"Gagal mengambil daftar perusahaan.");
+    companies=(Array.isArray(result.data)?result.data:[]).filter(c=>String(c.status||"").toUpperCase()==="ACTIVE");
+    select.innerHTML="";
+    if(getRole()==="SUPER_ADMIN"){
+      const all=document.createElement("option");all.value="";all.textContent="Semua Perusahaan";select.appendChild(all);
+    }else{
+      const choose=document.createElement("option");choose.value="";choose.textContent="-- Pilih Perusahaan --";select.appendChild(choose);
     }
-
-    companies = Array.isArray(result.data) ? result.data : [];
-
-    // Hanya perusahaan aktif yang dapat dipilih untuk pekerjaan PM.
-    companies = companies.filter(company =>
-      String(company.status || "").toUpperCase() === "ACTIVE"
-    );
-
-    select.innerHTML = "";
-
-    if (companies.length === 0) {
-      select.innerHTML = '<option value="">Tidak ada perusahaan aktif</option>';
-      showDashboardNotice("Belum ada perusahaan aktif yang dapat dipilih.");
-      return;
-    }
-
-    const placeholder = document.createElement("option");
-    placeholder.value = "";
-    placeholder.textContent = "-- Pilih Perusahaan --";
-    select.appendChild(placeholder);
-
-    companies.forEach(company => {
-      const option = document.createElement("option");
-      option.value = company.company_id;
-      option.textContent =
-        company.company_name +
-        (company.factory_name ? " - " + company.factory_name : "");
+    companies.forEach(company=>{
+      const option=document.createElement("option");
+      option.value=company.company_id;
+      option.textContent=company.company_name+(company.factory_name?" - "+company.factory_name:"");
       select.appendChild(option);
     });
-
-    const savedCompanyId = sessionStorage.getItem("lvpm_selected_company");
-    const savedCompanyExists = companies.some(
-      company => company.company_id === savedCompanyId
-    );
-
-    if (savedCompanyExists) {
-      select.value = savedCompanyId;
-      selectedCompanyId = savedCompanyId;
+    if(getRole()==="SUPER_ADMIN"){
+      selectedCompanyId="";
+      select.value="";
+      setTopCompany("Semua Perusahaan");
       await loadDashboard();
-    } else {
-      selectedCompanyId = "";
-      sessionStorage.removeItem("lvpm_selected_company");
-      $("dashboardContent").classList.add("hidden");
-      showDashboardNotice("Silakan pilih perusahaan terlebih dahulu untuk melihat dashboard.");
+    }else{
+      const last=savedCompany();
+      const exists=companies.some(c=>String(c.company_id)===String(last));
+      if(exists){
+        selectedCompanyId=last;select.value=last;setTopCompany(activeCompanyName());await loadDashboard();
+      }else{
+        selectedCompanyId="";select.value="";setTopCompany("Pilih perusahaan");
+        $("dashboardContent").classList.add("hidden");
+        showDashboardNotice("Silakan pilih perusahaan untuk mulai melihat dashboard dan melakukan pekerjaan PM.");
+      }
     }
-
-  } catch (error) {
-    select.innerHTML = '<option value="">Gagal memuat perusahaan</option>';
-    message.className = "message error";
-    message.textContent = error.message;
-  } finally {
-    select.disabled = false;
-  }
+  }catch(error){
+    showDashboardNotice(error.message);
+  }finally{select.disabled=false;}
 }
-
-$("companySelect").addEventListener("change", async function() {
-  selectedCompanyId = this.value;
-
-  if (!selectedCompanyId) {
-    sessionStorage.removeItem("lvpm_selected_company");
+$("companySelect").addEventListener("change",async function(){
+  selectedCompanyId=this.value;
+  if(getRole()==="TECHNICIAN"){
+    if(selectedCompanyId)saveCompany(selectedCompanyId);else saveCompany("");
+  }
+  setTopCompany(selectedCompanyId?activeCompanyName():"Semua Perusahaan");
+  if(getRole()==="SUPER_ADMIN"&&!selectedCompanyId){
+    await loadDashboard();
+  }else if(selectedCompanyId){
+    await loadDashboard();
+  }else{
     $("dashboardContent").classList.add("hidden");
     showDashboardNotice("Silakan pilih perusahaan terlebih dahulu.");
-    $("topCompany").textContent = "LANURVISTA";
+  }
+});
+function setDonut(elementId,counts){
+  const total=counts.input+counts.progress+counts.close;
+  const a=total?counts.input/total*360:0;
+  const b=total?(counts.input+counts.progress)/total*360:0;
+  $(elementId).style.background=total
+    ?`conic-gradient(#94a3b8 0deg ${a}deg,#e3a13b ${a}deg ${b}deg,#20a47d ${b}deg 360deg)`
+    :"conic-gradient(#e8edf2 0deg 360deg)";
+}
+function updateGlobalDashboard(data){
+  $("totalCompanies").textContent=formatNumber(data.total_companies);
+  $("globalTotalAC").textContent=formatNumber(data.total_ac_units);
+  $("activeContracts").textContent=formatNumber(data.active_contracts);
+  $("activePeriods").textContent=formatNumber(data.active_periods);
+  $("globalTargets").textContent=formatNumber(data.total_pm_targets);
+  $("globalCompletion").textContent=(Number(data.completion_percentage)||0)+"%";
+  $("globalCompletionBar").style.width=Math.max(0,Math.min(100,Number(data.completion_percentage)||0))+"%";
+  const counts={input:Number(data.input)||0,progress:Number(data.progress)||0,close:Number(data.close)||0};
+  $("globalChartTotal").textContent=formatNumber(counts.input+counts.progress+counts.close);
+  $("globalInput").textContent=formatNumber(counts.input);
+  $("globalProgress").textContent=formatNumber(counts.progress);
+  $("globalClose").textContent=formatNumber(counts.close);
+  setDonut("globalDonut",counts);
+}
+function updateCompanyDashboard(data){
+  $("companyDashboardTitle").textContent="Ringkasan "+activeCompanyName();
+  $("companyPeriods").textContent=formatNumber(data.active_periods);
+  $("periodNote").textContent=Number(data.active_periods)===1?"1 periode PM aktif":"Jumlah periode PM aktif";
+  $("companyAC").textContent=formatNumber(data.total_ac_units);
+  $("companyTargets").textContent=formatNumber(data.total_pm_targets);
+  $("companyCompletion").textContent=(Number(data.completion_percentage)||0)+"%";
+  $("companyCompletionBar").style.width=Math.max(0,Math.min(100,Number(data.completion_percentage)||0))+"%";
+  const counts={input:Number(data.input)||0,progress:Number(data.progress)||0,close:Number(data.close)||0};
+  const total=counts.input+counts.progress+counts.close;
+  $("companyChartTotal").textContent=formatNumber(total);
+  $("companyInput").textContent=formatNumber(counts.input);
+  $("companyProgress").textContent=formatNumber(counts.progress);
+  $("companyClose").textContent=formatNumber(counts.close);
+  $("companyInputList").textContent=formatNumber(counts.input);
+  $("companyProgressList").textContent=formatNumber(counts.progress);
+  $("companyCloseList").textContent=formatNumber(counts.close);
+  setDonut("companyDonut",counts);
+  $("companyRecommendations").textContent="—";
+  $("companyHelpdesk").textContent="—";
+  $("dataIntegrationNote").classList.remove("hidden");
+}
+async function loadDashboard(){
+  const role=getRole();
+  if(role==="TECHNICIAN"&&!selectedCompanyId)return;
+  if(role==="FACTORY_USER"&&!selectedCompanyId){
+    showDashboardNotice("Akun Factory User belum terhubung dengan perusahaan.");
     return;
   }
-
-  sessionStorage.setItem("lvpm_selected_company", selectedCompanyId);
-
-  const selected = companies.find(
-    company => company.company_id === selectedCompanyId
-  );
-
-  $("topCompany").textContent = selected
-    ? selected.company_name
-    : "Perusahaan terpilih";
-
-  await loadDashboard();
-});
-
-async function loadDashboard() {
+  const requestId=++dashboardRequestId;
   hideDashboardNotice();
-
   $("dashboardContent").classList.add("hidden");
   $("dashboardLoading").classList.remove("hidden");
-
-  try {
-    const request = {
-      action: "getDashboardSummary",
-      token: getToken()
-    };
-
-    if (getRole() === "TECHNICIAN") {
-      if (!selectedCompanyId) {
-        throw new Error("Pilih perusahaan terlebih dahulu.");
-      }
-      request.companyId = selectedCompanyId;
+  $("globalSection").classList.add("hidden");
+  $("companySection").classList.add("hidden");
+  try{
+    const request={action:"getDashboardSummary",token:getToken()};
+    if(role==="TECHNICIAN"||role==="FACTORY_USER"||(role==="SUPER_ADMIN"&&selectedCompanyId)){
+      request.companyId=selectedCompanyId;
     }
-
-    const result = await callAPI(request);
-
-    if (!result.success) {
-      throw new Error(result.message || "Gagal memuat dashboard.");
+    const result=await callAPI(request);
+    if(requestId!==dashboardRequestId)return;
+    if(!result.success)throw new Error(result.message||"Gagal memuat dashboard.");
+    const data=result.data||{};
+    if(role==="SUPER_ADMIN"&&!selectedCompanyId){
+      updateGlobalDashboard(data);
+      $("globalSection").classList.remove("hidden");
+      $("topPicker").classList.remove("hidden");
+      setTopCompany("Semua Perusahaan");
+    }else{
+      updateCompanyDashboard(data);
+      $("companySection").classList.remove("hidden");
+      if(role==="SUPER_ADMIN")$("topPicker").classList.remove("hidden");
     }
-
-    const data = result.data || {};
-
-    $("totalCompanies").textContent = formatNumber(data.total_companies);
-    $("totalAC").textContent = formatNumber(data.total_ac_units);
-    $("activeContracts").textContent = formatNumber(data.active_contracts);
-    $("activePeriods").textContent = formatNumber(data.active_periods);
-
-    $("totalTargets").textContent = formatNumber(data.total_pm_targets);
-    $("totalInput").textContent = formatNumber(data.input);
-    $("totalProgress").textContent = formatNumber(data.progress);
-    $("totalClose").textContent = formatNumber(data.close);
-
-    const percentage = Math.max(
-      0,
-      Math.min(100, Number(data.completion_percentage || 0))
-    );
-
-    const inputCount = Math.max(0, Number(data.input || 0));
-    const progressCount = Math.max(0, Number(data.progress || 0));
-    const closeCount = Math.max(0, Number(data.close || 0));
-    const statusTotal = inputCount + progressCount + closeCount;
-    const inputDeg = statusTotal ? inputCount / statusTotal * 360 : 0;
-    const progressDeg = statusTotal ? progressCount / statusTotal * 360 : 0;
-    const closeDeg = statusTotal ? closeCount / statusTotal * 360 : 0;
-    const inputEnd = inputDeg;
-    const progressEnd = inputDeg + progressDeg;
-    $("statusDonut").style.background = statusTotal
-      ? `conic-gradient(#94a3b8 0deg ${inputEnd}deg, #e3a13b ${inputEnd}deg ${progressEnd}deg, #20a47d ${progressEnd}deg 360deg)`
-      : "conic-gradient(#e7edf3 0deg 360deg)";
-    $("chartTotal").textContent = formatNumber(statusTotal);
-    $("chartInput").textContent = formatNumber(inputCount);
-    $("chartProgress").textContent = formatNumber(progressCount);
-    $("chartClose").textContent = formatNumber(closeCount);
-
-    $("completionText").textContent = percentage + "%";
-    $("completionBar").style.width = percentage + "%";
-
     $("dashboardContent").classList.remove("hidden");
-
-  } catch (error) {
-    showDashboardNotice(error.message);
-  } finally {
-    $("dashboardLoading").classList.add("hidden");
+  }catch(error){
+    if(requestId===dashboardRequestId)showDashboardNotice(error.message);
+  }finally{
+    if(requestId===dashboardRequestId)$("dashboardLoading").classList.add("hidden");
   }
 }
-
-function clearLocalSession() {
+function clearLocalSession(){
   sessionStorage.removeItem("lvpm_token");
   sessionStorage.removeItem("lvpm_user");
-  sessionStorage.removeItem("lvpm_selected_company");
-
-  currentUser = null;
-  selectedCompanyId = "";
-  companies = [];
-
+  currentUser=null;selectedCompanyId="";companies=[];
   $("appScreen").classList.add("hidden");
   $("loginScreen").classList.remove("hidden");
   $("loginForm").reset();
   $("dashboardContent").classList.add("hidden");
+  $("topPicker").classList.add("hidden");
+  $("modulePlaceholder").classList.add("hidden");
+  hideDashboardNotice();
 }
-
-async function checkSession() {
-  const token = getToken();
-  if (!token) return;
-
-  showLoginMessage("Memeriksa sesi pengguna...", "success");
-
-  try {
-    const result = await callAPI({
-      action: "getSession",
-      token: token
-    });
-
-    if (!result.success) {
-      clearLocalSession();
-      showLoginMessage("Sesi berakhir. Silakan login kembali.");
-      return;
-    }
-
-    sessionStorage.setItem("lvpm_user", JSON.stringify(result.user));
+async function checkSession(){
+  const token=getToken();if(!token)return;
+  showLoginMessage("Memeriksa sesi pengguna...","success");
+  try{
+    const result=await callAPI({action:"getSession",token});
+    if(!result.success){clearLocalSession();showLoginMessage("Sesi berakhir. Silakan login kembali.");return;}
+    sessionStorage.setItem("lvpm_user",JSON.stringify(result.user));
     showApplication(result.user);
-
-  } catch (error) {
-    showLoginMessage("Tidak dapat memeriksa sesi: " + error.message);
-  }
+  }catch(error){showLoginMessage("Tidak dapat memeriksa sesi: "+error.message);}
 }
-
-$("loginForm").addEventListener("submit", async function(event) {
+$("loginForm").addEventListener("submit",async event=>{
   event.preventDefault();
-
-  const button = $("loginButton");
-  button.disabled = true;
-  button.textContent = "MEMERIKSA...";
+  const button=$("loginButton");button.disabled=true;button.textContent="MEMERIKSA...";
   showLoginMessage("");
-
-  try {
-    const result = await callAPI({
-      action: "login",
-      companyCode: $("companyCode").value.trim(),
-      username: $("username").value.trim(),
-      password: $("password").value
+  try{
+    const result=await callAPI({
+      action:"login",
+      username:$("username").value.trim(),
+      password:$("password").value
     });
-
-    if (!result.success) {
-      throw new Error(result.message || "Login gagal.");
-    }
-
-    sessionStorage.setItem("lvpm_token", result.token);
-    sessionStorage.setItem("lvpm_user", JSON.stringify(result.user));
-    sessionStorage.removeItem("lvpm_selected_company");
-
+    if(!result.success)throw new Error(result.message||"Login gagal.");
+    sessionStorage.setItem("lvpm_token",result.token);
+    sessionStorage.setItem("lvpm_user",JSON.stringify(result.user));
     showApplication(result.user);
-
-  } catch (error) {
-    showLoginMessage(error.message);
-  } finally {
-    button.disabled = false;
-    button.textContent = "LOGIN";
-  }
+  }catch(error){showLoginMessage(error.message);}
+  finally{button.disabled=false;button.textContent="LOGIN";}
 });
-
-$("logoutButton").addEventListener("click", async function() {
-  const button = $("logoutButton");
-  button.disabled = true;
-  button.textContent = "MEMPROSES...";
-
-  try {
-    const result = await callAPI({
-      action: "logout",
-      token: getToken()
-    });
-
-    if (!result.success) {
-      throw new Error(result.message || "Logout gagal.");
-    }
-
-    clearLocalSession();
-    showLoginMessage("Logout berhasil.", "success");
-
-  } catch (error) {
-    alert(error.message);
-  } finally {
-    button.disabled = false;
-    button.textContent = "LOGOUT";
-  }
+$("logoutButton").addEventListener("click",async()=>{
+  const button=$("logoutButton");button.disabled=true;button.textContent="Memproses...";
+  try{
+    const result=await callAPI({action:"logout",token:getToken()});
+    if(!result.success)throw new Error(result.message||"Logout gagal.");
+    clearLocalSession();showLoginMessage("Logout berhasil.","success");
+  }catch(error){showDashboardNotice(error.message);}
+  finally{button.disabled=false;button.textContent="↪  Logout";}
 });
-
-// Jalankan pemeriksaan sesi saat halaman dibuka.
 checkSession();
 </script>
-
 </body>
 </html>
