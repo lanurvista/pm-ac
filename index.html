@@ -51,7 +51,7 @@ input:focus,select:focus{border-color:#75a9d0;box-shadow:0 0 0 3px rgba(40,120,1
 .top-picker label{color:var(--muted);font-size:10px;white-space:nowrap}
 .top-picker select{min-width:180px;padding:9px 11px;font-size:11px}
 .content{width:100%;max-width:1600px;margin:auto;padding:29px 32px 42px}
-.dashboard-hero{position:relative;overflow:hidden;display:flex;align-items:center;min-height:145px;margin-bottom:24px;padding:25px 30px;border-radius:17px;background:linear-gradient(110deg,#142e4a,#1b5275 67%,#247f91);color:#fff}
+.dashboard-hero{display:none;position:relative;overflow:hidden;display:flex;align-items:center;min-height:145px;margin-bottom:24px;padding:25px 30px;border-radius:17px;background:linear-gradient(110deg,#142e4a,#1b5275 67%,#247f91);color:#fff}
 .hero-copy{position:relative;z-index:1}
 .eyebrow{display:flex;align-items:center;gap:8px;color:#b9dce8;font-size:9px;font-weight:700;letter-spacing:1.5px}
 .live-dot{width:7px;height:7px;border-radius:50%;background:#4dd0ae}
@@ -139,6 +139,39 @@ input:focus,select:focus{border-color:#75a9d0;box-shadow:0 0 0 3px rgba(40,120,1
   .status-donut:before{inset:13px}.chart-legend{gap:9px}
 }
 @media(max-width:360px){.stats-grid,.company-summary-grid{grid-template-columns:1fr}.login-card{padding:30px 23px}}
+
+.company-page{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.company-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 21px;border-bottom:1px solid var(--line)}
+.company-toolbar h2{margin:0;color:var(--navy);font-size:15px}
+.company-toolbar p{margin:5px 0 0;color:var(--muted);font-size:10px}
+.company-add-btn{border:0;border-radius:8px;padding:10px 15px;background:var(--navy);color:#fff;font-size:11px;font-weight:700;white-space:nowrap}
+.company-add-btn:hover{background:#24577e}
+.company-table-wrap{width:100%;overflow-x:auto}
+.company-table{width:100%;border-collapse:collapse;min-width:780px}
+.company-table th{padding:12px 14px;background:#f7f9fb;color:#718397;text-align:left;font-size:9px;letter-spacing:.6px;white-space:nowrap}
+.company-table td{padding:13px 14px;border-top:1px solid #edf1f5;color:#40566b;font-size:10px;vertical-align:middle}
+.company-table td strong{color:var(--navy);font-size:11px}
+.company-code{font-weight:750;color:#2878b9;letter-spacing:.4px}
+.company-status{display:inline-block;padding:5px 8px;border-radius:20px;background:#e8f7f1;color:#16835f;font-size:9px;font-weight:750}
+.company-status.inactive{background:#fff1ef;color:#bd5148}
+.company-empty{padding:28px;text-align:center;color:#8796a6;font-size:11px}
+.company-modal-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:rgba(12,29,46,.48)}
+.company-modal{width:100%;max-width:620px;max-height:90vh;overflow:auto;padding:23px;background:#fff;border-radius:15px;box-shadow:0 22px 70px rgba(0,0,0,.2)}
+.company-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.company-modal-head h3{margin:0;color:var(--navy);font-size:16px}
+.company-close{border:0;background:transparent;color:#718397;font-size:23px}
+.company-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.company-form-grid .full{grid-column:1/-1}
+.company-modal .field-label{margin-top:12px}
+.company-modal input{font-size:11px;padding:10px 11px}
+.company-modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+.company-cancel-btn,.company-save-btn{padding:10px 16px;border-radius:8px;font-size:11px;font-weight:700}
+.company-cancel-btn{border:1px solid #dce4eb;background:#fff;color:#627589}
+.company-save-btn{border:0;background:var(--navy);color:#fff}
+.company-save-btn:disabled{opacity:.6;cursor:wait}
+.company-feedback{min-height:16px;margin-top:10px;font-size:10px}
+@media(max-width:600px){.company-toolbar{align-items:flex-start;padding:15px;flex-direction:column}.company-add-btn{width:100%}.company-form-grid{grid-template-columns:1fr}.company-form-grid .full{grid-column:auto}.company-modal{padding:18px}}
+
 </style>
 </head>
 <body>
@@ -183,7 +216,15 @@ input:focus,select:focus{border-color:#75a9d0;box-shadow:0 0 0 3px rgba(40,120,1
       </div>
     </header>
     <section class="content">
-     
+      <div class="dashboard-hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> MAINTENANCE OVERVIEW</div>
+          <h1 id="heroTitle">Dashboard</h1>
+          <p id="heroDescription">Ringkasan operasional preventive maintenance AC</p>
+        </div>
+        <div class="hero-decoration" aria-hidden="true"></div>
+      </div>
+
       <div id="dashboardLoading" class="loading hidden">Memuat data dashboard...</div>
       <div id="dashboardContent" class="hidden">
         <section id="globalSection" class="hidden">
@@ -340,6 +381,8 @@ function showApplication(user){
   $("sidebarUser").textContent=user.full_name||user.username||"Pengguna";
   $("sidebarRole").textContent=getRole().replaceAll("_"," ");
   $("topTitle").textContent="Dashboard";
+  $("heroTitle").textContent="Dashboard";
+  $("heroDescription").textContent="Ringkasan operasional preventive maintenance AC";
   buildMenu();
   if(getRole()==="FACTORY_USER"){
     selectedCompanyId=user.company_id||"";
@@ -372,8 +415,17 @@ function navigateMenu(name){
   $("topTitle").textContent=name;
   $("dashboardContent").classList.toggle("hidden",name!=="Dashboard");
   $("modulePlaceholder").classList.toggle("hidden",name==="Dashboard");
+  $("modulePlaceholder").classList.add("empty-state");
   hideDashboardNotice();
-  if(name==="Dashboard"){loadDashboard();return;}
+  if(name==="Dashboard"){
+    $("modulePlaceholder").innerHTML="";
+    loadDashboard();
+    return;
+  }
+  if(name==="Data Perusahaan" && getRole()==="SUPER_ADMIN"){
+    renderCompanyManagement();
+    return;
+  }
   const descriptions={
     "Periode":"Informasi periode PM untuk perusahaan yang sedang dipilih.",
     "Data AC":getRole()==="FACTORY_USER"?"Data unit AC perusahaan sendiri (hanya lihat).":"Data unit AC perusahaan yang dipilih.",
@@ -382,7 +434,6 @@ function navigateMenu(name){
     "Rekomendasi":"Daftar rekomendasi hasil temuan PM dan tindak lanjutnya.",
     "Help Desk":"Daftar tiket pengaduan dan penanganan Help Desk.",
     "Laporan PM":"Unduh laporan hasil pelaksanaan PM.",
-    "Data Perusahaan":"Pengelolaan data perusahaan.",
     "Management User":"Pengelolaan akun dan hak akses pengguna.",
     "Data Master AC":"Pengelolaan master unit AC.",
     "Kontrak / PO":"Pengelolaan kontrak dan purchase order.",
@@ -394,6 +445,89 @@ function navigateMenu(name){
   };
   $("modulePlaceholder").textContent=(descriptions[name]||"Modul ini akan diaktifkan pada tahap pengembangan berikutnya.")+" Tampilan dan integrasi modul ini akan dikembangkan pada tahap berikutnya.";
 }
+
+function renderCompanyManagement(){
+  $("modulePlaceholder").classList.remove("empty-state");
+  $("modulePlaceholder").innerHTML=`
+    <div class="company-page">
+      <div class="company-toolbar">
+        <div><h2>Data Perusahaan</h2><p>Kelola data perusahaan yang menggunakan layanan LANURVISTA AC PM.</p></div>
+        <button type="button" class="company-add-btn" id="companyAddButton">＋ Tambah Perusahaan</button>
+      </div>
+      <div id="companyTableArea" class="company-table-wrap"><div class="company-empty">Memuat data perusahaan...</div></div>
+    </div>
+    <div id="companyModalRoot"></div>`;
+  $("companyAddButton").addEventListener("click",showCompanyForm);
+  loadCompanyTable();
+}
+
+async function loadCompanyTable(){
+  const area=$("companyTableArea");
+  if(!area)return;
+  area.innerHTML='<div class="company-empty">Memuat data perusahaan...</div>';
+  try{
+    const result=await callAPI({action:"listCompanies",token:getToken()});
+    if(!result.success)throw new Error(result.message||"Gagal mengambil data perusahaan.");
+    const rows=Array.isArray(result.data)?result.data:[];
+    if(!rows.length){area.innerHTML='<div class="company-empty">Belum ada data perusahaan. Klik “Tambah Perusahaan” untuk memulai.</div>';return;}
+    area.innerHTML=`<table class="company-table"><thead><tr><th>NO.</th><th>KODE</th><th>NAMA PERUSAHAAN</th><th>NAMA PABRIK</th><th>CONTACT PERSON</th><th>TELEPON</th><th>STATUS</th></tr></thead><tbody>${rows.map((c,i)=>`<tr><td>${i+1}</td><td><span class="company-code">${escapeCompanyText(c.company_code||"-")}</span></td><td><strong>${escapeCompanyText(c.company_name||"-")}</strong><br><span style="color:#8b99a8">${escapeCompanyText(c.email||"")}</span></td><td>${escapeCompanyText(c.factory_name||"-")}</td><td>${escapeCompanyText(c.contact_person||"-")}</td><td>${escapeCompanyText(c.phone||"-")}</td><td><span class="company-status ${String(c.status||"").toUpperCase()==="ACTIVE"?"":"inactive"}">${escapeCompanyText(c.status||"UNKNOWN")}</span></td></tr>`).join("")}</tbody></table>`;
+  }catch(error){area.innerHTML=`<div class="company-empty" style="color:#bd5148">${escapeCompanyText(error.message)}</div>`;}
+}
+
+function showCompanyForm(){
+  const root=$("companyModalRoot");
+  root.innerHTML=`<div class="company-modal-backdrop" id="companyModalBackdrop"><div class="company-modal" role="dialog" aria-modal="true" aria-labelledby="companyModalTitle"><div class="company-modal-head"><h3 id="companyModalTitle">Tambah Perusahaan</h3><button type="button" class="company-close" id="companyModalClose" aria-label="Tutup">×</button></div><form id="companyForm"><div class="company-form-grid">
+    <div><label class="field-label" for="newCompanyCode">Kode Perusahaan *</label><input id="newCompanyCode" required maxlength="20" placeholder="Contoh: ABC01"></div>
+    <div><label class="field-label" for="newCompanyName">Nama Perusahaan *</label><input id="newCompanyName" required maxlength="150" placeholder="Nama perusahaan"></div>
+    <div class="full"><label class="field-label" for="newFactoryName">Nama Pabrik</label><input id="newFactoryName" maxlength="150" placeholder="Nama pabrik / lokasi"></div>
+    <div class="full"><label class="field-label" for="newCompanyAddress">Alamat</label><input id="newCompanyAddress" maxlength="500" placeholder="Alamat perusahaan"></div>
+    <div><label class="field-label" for="newContactPerson">Contact Person</label><input id="newContactPerson" maxlength="100" placeholder="Nama PIC"></div>
+    <div><label class="field-label" for="newCompanyPhone">Nomor Telepon</label><input id="newCompanyPhone" maxlength="30" placeholder="Nomor telepon"></div>
+    <div class="full"><label class="field-label" for="newCompanyEmail">Email</label><input id="newCompanyEmail" type="email" maxlength="150" placeholder="email@perusahaan.com"></div>
+    </div><div id="companyFormFeedback" class="company-feedback"></div><div class="company-modal-actions"><button type="button" class="company-cancel-btn" id="companyCancel">Batal</button><button type="submit" class="company-save-btn" id="companySave">Simpan Perusahaan</button></div></form></div></div>`;
+  const close=()=>root.innerHTML="";
+  $("companyModalClose").addEventListener("click",close);
+  $("companyCancel").addEventListener("click",close);
+  $("companyModalBackdrop").addEventListener("click",event=>{if(event.target.id==="companyModalBackdrop")close();});
+  $("companyForm").addEventListener("submit",saveNewCompany);
+  $("newCompanyCode").focus();
+}
+
+async function saveNewCompany(event){
+  event.preventDefault();
+  const button=$("companySave"),feedback=$("companyFormFeedback");
+  button.disabled=true;button.textContent="MENYIMPAN...";feedback.textContent="";feedback.className="company-feedback";
+  const data={
+    company_code:$("newCompanyCode").value.trim().toUpperCase(),
+    company_name:$("newCompanyName").value.trim(),
+    factory_name:$("newFactoryName").value.trim(),
+    address:$("newCompanyAddress").value.trim(),
+    contact_person:$("newContactPerson").value.trim(),
+    phone:$("newCompanyPhone").value.trim(),
+    email:$("newCompanyEmail").value.trim()
+  };
+  try{
+    const result=await callAPI({action:"createCompany",token:getToken(),data});
+    if(!result.success)throw new Error(result.message||"Gagal menyimpan perusahaan.");
+    $("companyModalRoot").innerHTML="";
+    await loadCompanyTable();
+    // Tambahkan perusahaan baru ke pilihan perusahaan tanpa mengubah mode dashboard.
+    if(result.company_id){
+      const option=document.createElement("option");option.value=result.company_id;option.textContent=data.company_name+(data.factory_name?" - "+data.factory_name:"");
+      const select=$("companySelect");
+      if(select && !Array.from(select.options).some(o=>o.value===option.value))select.appendChild(option);
+      companies.push({company_id:result.company_id,company_name:data.company_name,factory_name:data.factory_name,status:"ACTIVE"});
+    }
+    showDashboardNotice("Data perusahaan berhasil ditambahkan.");
+  }catch(error){
+    feedback.textContent=error.message;feedback.classList.add("error");
+    button.disabled=false;button.textContent="Simpan Perusahaan";
+  }
+}
+function escapeCompanyText(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+
 async function loadCompanies(){
   const select=$("companySelect");
   select.disabled=true;
