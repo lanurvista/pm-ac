@@ -283,10 +283,10 @@ import {
 
 // Isi API Key dan App ID dari Firebase Console > Project settings > Your apps.
 const firebaseConfig = {
-  apiKey: "AIzaSyCW0oJhbr_VlK-VL9VzzCT0Uor81GWXPDc",
+  apiKey: "ISI_WEB_API_KEY_FIREBASE_DI_SINI",
   authDomain: "lanurvista-ac-pm.firebaseapp.com",
   projectId: "lanurvista-ac-pm",
-  appId: "1:23022288497:web:54033231bf4dab8855a5d0"
+  appId: "ISI_APP_ID_FIREBASE_DI_SINI"
 };
 
 const firebaseApp = initializeApp(firebaseConfig);
@@ -588,41 +588,65 @@ $("loginForm").addEventListener("submit",async event=>{
   button.textContent="MEMERIKSA...";
   showLoginMessage("");
 
+  const loginStart=performance.now();
+  let lookupMs=0;
+  let firebaseMs=0;
+  let tokenMs=0;
+  let gasMs=0;
+
   try{
     // 1. Ambil email internal Firebase dari username melalui GAS.
+    let stageStart=performance.now();
     const lookup=await callAPI({
       action:"getFirebaseLoginEmail",
       username
     });
+    lookupMs=performance.now()-stageStart;
+    console.info("[LOGIN TIMING] Lookup username: "+lookupMs.toFixed(0)+" ms");
     if(!lookup.success||!lookup.email){
       throw new Error(lookup.message||"Username atau password tidak sesuai.");
     }
 
     // 2. Firebase memverifikasi password. Password tidak dikirim ke GAS.
+    stageStart=performance.now();
     const credential=await signInWithEmailAndPassword(
       firebaseAuth,
       lookup.email,
       password
     );
+    firebaseMs=performance.now()-stageStart;
+    console.info("[LOGIN TIMING] Firebase password authentication: "+firebaseMs.toFixed(0)+" ms");
 
-    // 3. Kirim ID Token Firebase ke GAS untuk diverifikasi server-side.
-    const idToken=await credential.user.getIdToken(true);
+    // 3. Ambil ID Token. Tanpa force refresh agar Firebase dapat memakai
+    // token yang masih berlaku dari cache; Firebase akan refresh bila perlu.
+    stageStart=performance.now();
+    const idToken=await credential.user.getIdToken();
+    tokenMs=performance.now()-stageStart;
+    console.info("[LOGIN TIMING] Get Firebase ID Token: "+tokenMs.toFixed(0)+" ms");
+
+    // 4. GAS memverifikasi ID Token dan membuat session aplikasi.
+    stageStart=performance.now();
     const result=await callAPI({
       action:"loginWithFirebase",
       idToken
     });
+    gasMs=performance.now()-stageStart;
+    console.info("[LOGIN TIMING] GAS token verification + session: "+gasMs.toFixed(0)+" ms");
 
     if(!result.success){
       await signOut(firebaseAuth).catch(()=>{});
       throw new Error(result.message||"Login aplikasi gagal.");
     }
 
-    // 4. Simpan session aplikasi GAS seperti alur login sebelumnya.
+    // 5. Simpan session aplikasi GAS seperti alur login sebelumnya.
     sessionStorage.setItem("lvpm_token",result.token);
     sessionStorage.setItem("lvpm_user",JSON.stringify(result.user));
     showApplication(result.user);
 
+    console.info("[LOGIN TIMING] TOTAL: "+(performance.now()-loginStart).toFixed(0)+" ms");
+
   }catch(error){
+    console.error("[LOGIN TIMING] Login gagal setelah "+(performance.now()-loginStart).toFixed(0)+" ms",error);
     await signOut(firebaseAuth).catch(()=>{});
     showLoginMessage(firebaseLoginError(error));
   }finally{
