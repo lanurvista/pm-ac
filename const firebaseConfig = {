@@ -286,7 +286,7 @@ const firebaseConfig = {
   apiKey: "AIzaSyCW0oJhbr_VlK-VL9VzzCT0Uor81GWXPDc",
   authDomain: "lanurvista-ac-pm.firebaseapp.com",
   projectId: "lanurvista-ac-pm",
-  appId: "1:23022288497:web:54033231bf4dab8855a5d0",
+  appId: "1:23022288497:web:54033231bf4dab8855a5d0"
 };
 
 const firebaseApp = initializeApp(firebaseConfig);
