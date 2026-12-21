@@ -183,15 +183,7 @@ input:focus,select:focus{border-color:#75a9d0;box-shadow:0 0 0 3px rgba(40,120,1
       </div>
     </header>
     <section class="content">
-      <div class="dashboard-hero">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="live-dot"></span> MAINTENANCE OVERVIEW</div>
-          <h1 id="heroTitle">Dashboard</h1>
-          <p id="heroDescription">Ringkasan operasional preventive maintenance AC</p>
-        </div>
-        <div class="hero-decoration" aria-hidden="true"></div>
-      </div>
-
+     
       <div id="dashboardLoading" class="loading hidden">Memuat data dashboard...</div>
       <div id="dashboardContent" class="hidden">
         <section id="globalSection" class="hidden">
@@ -348,8 +340,6 @@ function showApplication(user){
   $("sidebarUser").textContent=user.full_name||user.username||"Pengguna";
   $("sidebarRole").textContent=getRole().replaceAll("_"," ");
   $("topTitle").textContent="Dashboard";
-  $("heroTitle").textContent="Dashboard";
-  $("heroDescription").textContent="Ringkasan operasional preventive maintenance AC";
   buildMenu();
   if(getRole()==="FACTORY_USER"){
     selectedCompanyId=user.company_id||"";
@@ -380,8 +370,6 @@ function buildMenu(){
 function navigateMenu(name){
   document.querySelectorAll(".menu-item").forEach(el=>el.classList.toggle("active",el.dataset.menu===name));
   $("topTitle").textContent=name;
-  $("heroTitle").textContent=name;
-  $("heroDescription").textContent=name==="Dashboard"?"Ringkasan operasional preventive maintenance AC":"Modul "+name+" LANURVISTA AC PM";
   $("dashboardContent").classList.toggle("hidden",name!=="Dashboard");
   $("modulePlaceholder").classList.toggle("hidden",name==="Dashboard");
   hideDashboardNotice();
