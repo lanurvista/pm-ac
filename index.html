@@ -273,7 +273,25 @@ input:focus,select:focus{border-color:#75a9d0;box-shadow:0 0 0 3px rgba(40,120,1
   </main>
 </div>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+// Isi API Key dan App ID dari Firebase Console > Project settings > Your apps.
+const firebaseConfig = {
+  apiKey: "AIzaSyCW0oJhbr_VlK-VL9VzzCT0Uor81GWXPDc",
+  authDomain: "lanurvista-ac-pm.firebaseapp.com",
+  projectId: "lanurvista-ac-pm",
+  appId: "1:23022288497:web:54033231bf4dab8855a5d0"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const firebaseAuth = getAuth(firebaseApp);
+
 const API_URL = "https://script.google.com/macros/s/AKfycbxGwQkhjhMnvIdDX3NKUwi6f6cAW6bizfoF75EYjCg7w3pSGS8N2IYCzAez2_-GyaQU/exec";
 const $ = id => document.getElementById(id);
 let currentUser = null;
@@ -528,6 +546,7 @@ async function loadDashboard(){
   }
 }
 function clearLocalSession(){
+  signOut(firebaseAuth).catch(error=>console.warn("Firebase sign-out:",error));
   sessionStorage.removeItem("lvpm_token");
   sessionStorage.removeItem("lvpm_user");
   currentUser=null;selectedCompanyId="";companies=[];
@@ -549,28 +568,75 @@ async function checkSession(){
     showApplication(result.user);
   }catch(error){showLoginMessage("Tidak dapat memeriksa sesi: "+error.message);}
 }
+function firebaseLoginError(error){
+  const code=String(error?.code||"");
+  if(code==="auth/invalid-credential"||code==="auth/invalid-login-credentials"||code==="auth/user-not-found"||code==="auth/wrong-password"){
+    return "Username atau password tidak sesuai.";
+  }
+  if(code==="auth/user-disabled")return "Akun tidak aktif. Hubungi administrator.";
+  if(code==="auth/too-many-requests")return "Terlalu banyak percobaan login. Coba kembali beberapa saat lagi.";
+  if(code==="auth/network-request-failed")return "Koneksi internet bermasalah. Periksa koneksi lalu coba kembali.";
+  return error?.message||"Login gagal. Silakan coba kembali.";
+}
+
 $("loginForm").addEventListener("submit",async event=>{
   event.preventDefault();
-  const button=$("loginButton");button.disabled=true;button.textContent="MEMERIKSA...";
+  const button=$("loginButton");
+  const username=$("username").value.trim();
+  const password=$("password").value;
+  button.disabled=true;
+  button.textContent="MEMERIKSA...";
   showLoginMessage("");
+
   try{
-    const result=await callAPI({
-      action:"login",
-      username:$("username").value.trim(),
-      password:$("password").value
+    // 1. Ambil email internal Firebase dari username melalui GAS.
+    const lookup=await callAPI({
+      action:"getFirebaseLoginEmail",
+      username
     });
-    if(!result.success)throw new Error(result.message||"Login gagal.");
+    if(!lookup.success||!lookup.email){
+      throw new Error(lookup.message||"Username atau password tidak sesuai.");
+    }
+
+    // 2. Firebase memverifikasi password. Password tidak dikirim ke GAS.
+    const credential=await signInWithEmailAndPassword(
+      firebaseAuth,
+      lookup.email,
+      password
+    );
+
+    // 3. Kirim ID Token Firebase ke GAS untuk diverifikasi server-side.
+    const idToken=await credential.user.getIdToken(true);
+    const result=await callAPI({
+      action:"loginWithFirebase",
+      idToken
+    });
+
+    if(!result.success){
+      await signOut(firebaseAuth).catch(()=>{});
+      throw new Error(result.message||"Login aplikasi gagal.");
+    }
+
+    // 4. Simpan session aplikasi GAS seperti alur login sebelumnya.
     sessionStorage.setItem("lvpm_token",result.token);
     sessionStorage.setItem("lvpm_user",JSON.stringify(result.user));
     showApplication(result.user);
-  }catch(error){showLoginMessage(error.message);}
-  finally{button.disabled=false;button.textContent="LOGIN";}
+
+  }catch(error){
+    await signOut(firebaseAuth).catch(()=>{});
+    showLoginMessage(firebaseLoginError(error));
+  }finally{
+    button.disabled=false;
+    button.textContent="LOGIN";
+    $("password").value="";
+  }
 });
 $("logoutButton").addEventListener("click",async()=>{
   const button=$("logoutButton");button.disabled=true;button.textContent="Memproses...";
   try{
     const result=await callAPI({action:"logout",token:getToken()});
     if(!result.success)throw new Error(result.message||"Logout gagal.");
+    await signOut(firebaseAuth).catch(error=>console.warn("Firebase sign-out:",error));
     clearLocalSession();showLoginMessage("Logout berhasil.","success");
   }catch(error){showDashboardNotice(error.message);}
   finally{button.disabled=false;button.textContent="↪  Logout";}
