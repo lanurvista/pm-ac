@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#142b45">
@@ -54,6 +51,14 @@ input:focus,select:focus{border-color:#75a9d0;box-shadow:0 0 0 3px rgba(40,120,1
 .top-picker label{color:var(--muted);font-size:10px;white-space:nowrap}
 .top-picker select{min-width:180px;padding:9px 11px;font-size:11px}
 .content{width:100%;max-width:1600px;margin:auto;padding:29px 32px 42px}
+.dashboard-hero{display:none;position:relative;overflow:hidden;display:flex;align-items:center;min-height:145px;margin-bottom:24px;padding:25px 30px;border-radius:17px;background:linear-gradient(110deg,#142e4a,#1b5275 67%,#247f91);color:#fff}
+.hero-copy{position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:8px;color:#b9dce8;font-size:9px;font-weight:700;letter-spacing:1.5px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#4dd0ae}
+.dashboard-hero h1{margin:12px 0 6px;font-size:27px;letter-spacing:-.5px}
+.dashboard-hero p{margin:0;color:#c6d8e5;font-size:11px}
+.hero-decoration{position:absolute;right:8%;top:-75px;width:270px;height:270px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02)}
+.hero-decoration:after{content:"";position:absolute;right:40px;top:110px;width:120px;height:42px;border-radius:8px 8px 15px 15px;background:linear-gradient(#fff,#dce9f0);box-shadow:0 12px 24px rgba(0,0,0,.15)}
 .section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 13px}
 .section-heading h2{margin:4px 0 0;color:var(--navy);font-size:16px}
 .section-kicker{color:#8a9aaa;font-size:9px;font-weight:750;letter-spacing:1.3px}
@@ -66,7 +71,7 @@ input:focus,select:focus{border-color:#75a9d0;box-shadow:0 0 0 3px rgba(40,120,1
 .stat-card.period .stat-icon{background:#f1edfb;color:#8067bd}
 .stat-meta{min-width:0}
 .stat-label{margin-bottom:8px;color:#7c8c9d;font-size:10px;font-weight:650;line-height:1.4}
-.stat-value{color:var(--navy);font-size:27px;font-weight:780;line-height:1.1}
+.stat-value{color:var(--navy);font-size:27px;font-weight:780;line-height:1.1;letter-spacing:-.7px}
 .stat-note{margin-top:6px;color:#9aa7b5;font-size:9px;line-height:1.4}
 .company-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .summary-card{min-height:118px;padding:17px 18px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}
@@ -78,6 +83,7 @@ input:focus,select:focus{border-color:#75a9d0;box-shadow:0 0 0 3px rgba(40,120,1
 .pm-layout{display:grid;grid-template-columns:minmax(250px,.9fr) minmax(340px,1.25fr);gap:14px}
 .panel{padding:20px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
 .panel-title{margin:0;color:var(--navy);font-size:14px;font-weight:750}
+.panel-subtitle{margin-top:5px;color:#8b99a8;font-size:10px}
 .target-summary{display:flex;align-items:center;gap:13px;padding-bottom:18px;border-bottom:1px solid #edf1f5}
 .target-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;background:#eaf3fb;color:#2878b9;font-size:22px}
 .target-number{color:var(--navy);font-size:31px;font-weight:800}
@@ -113,6 +119,43 @@ input:focus,select:focus{border-color:#75a9d0;box-shadow:0 0 0 3px rgba(40,120,1
 .empty-state{padding:25px;text-align:center;border:1px dashed #d7e0e8;border-radius:12px;color:#8998a8;font-size:11px;line-height:1.6;background:rgba(255,255,255,.55)}
 .footer-note{margin-top:30px;padding-top:15px;border-top:1px solid var(--line);color:#a0acb8;font-size:9px;letter-spacing:1px}
 
+/* MODULE PAGES */
+.module-page{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.module-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 21px;border-bottom:1px solid var(--line)}
+.module-toolbar h2{margin:0;color:var(--navy);font-size:15px}.module-toolbar p{margin:5px 0 0;color:var(--muted);font-size:10px}
+.module-toolbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.module-primary,.module-secondary,.module-danger{border:0;border-radius:8px;padding:10px 14px;font-size:10px;font-weight:700;white-space:nowrap}
+.module-primary{background:var(--navy);color:#fff}.module-primary:hover{background:#24577e}.module-secondary{background:#edf3f8;color:#47647e;border:1px solid #dce6ee}.module-danger{background:#fff0ef;color:#b64d47;border:1px solid #f1d8d5}
+.module-filters{display:flex;align-items:end;gap:10px;flex-wrap:wrap;padding:15px 20px;border-bottom:1px solid #edf1f5;background:#fbfcfd}
+.module-filter{min-width:145px;flex:1}.module-filter label{display:block;margin:0 0 6px;color:#728398;font-size:9px;font-weight:700}.module-filter input,.module-filter select{padding:9px 10px;font-size:10px}
+.module-table-wrap{width:100%;overflow-x:auto}.module-table{width:100%;border-collapse:collapse;min-width:760px}.module-table th{padding:12px 13px;background:#f7f9fb;color:#718397;text-align:left;font-size:9px;letter-spacing:.45px;white-space:nowrap}.module-table td{padding:12px 13px;border-top:1px solid #edf1f5;color:#40566b;font-size:10px;vertical-align:middle}.module-table td strong{color:var(--navy);font-size:10px}.module-table .muted{color:#93a0ad;font-size:9px}.module-actions{display:flex;gap:5px;white-space:nowrap}.module-actions button{padding:6px 8px;border:1px solid #dce4eb;border-radius:6px;background:#fff;color:#52677c;font-size:9px}.module-actions button:hover{background:#f2f6f9}.module-actions .danger{color:#bd5148;border-color:#f0d5d2}.module-actions .activate{color:#16835f;border-color:#cce9dd}
+.module-status{display:inline-block;padding:5px 8px;border-radius:20px;background:#e8f7f1;color:#16835f;font-size:9px;font-weight:750;white-space:nowrap}.module-status.inactive,.module-status.cancelled{background:#fff1ef;color:#bd5148}.module-status.upcoming{background:#edf3fa;color:#52799b}.module-status.progress{background:#fff5e8;color:#b77c25}
+.module-empty{padding:30px;text-align:center;color:#8796a6;font-size:11px}.module-info{padding:12px 16px;color:#708297;font-size:10px;line-height:1.5;background:#f9fbfd;border-top:1px solid #edf1f5}
+.module-modal-root{position:relative}.module-modal-backdrop{position:fixed;inset:0;z-index:1100;display:grid;place-items:center;padding:18px;background:rgba(12,29,46,.5)}.module-modal{width:100%;max-width:650px;max-height:90vh;overflow:auto;padding:23px;background:#fff;border-radius:15px;box-shadow:0 22px 70px rgba(0,0,0,.2)}.module-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.module-modal-head h3{margin:0;color:var(--navy);font-size:16px}.module-modal-close{border:0;background:transparent;color:#718397;font-size:23px}.module-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.module-form-grid .full{grid-column:1/-1}.module-modal .field-label{margin-top:12px}.module-modal input,.module-modal select{font-size:11px;padding:10px 11px}.module-modal textarea{width:100%;min-height:86px;padding:10px 11px;border:1px solid #dce4eb;border-radius:9px;resize:vertical;font:inherit;font-size:11px}.module-modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.module-feedback{min-height:16px;margin-top:10px;font-size:10px}.module-summary{display:flex;gap:9px;flex-wrap:wrap;padding:13px 20px;border-bottom:1px solid #edf1f5}.module-summary span{padding:7px 10px;border-radius:8px;background:#f3f7fa;color:#60758a;font-size:9px}.module-summary strong{color:var(--navy)}
+@media(max-width:700px){.module-toolbar{align-items:flex-start;flex-direction:column;padding:15px}.module-toolbar-actions{width:100%}.module-toolbar-actions button{flex:1}.module-filters{padding:12px}.module-filter{min-width:calc(50% - 8px)}.module-form-grid{grid-template-columns:1fr}.module-form-grid .full{grid-column:auto}.module-modal{padding:18px}}
+
+@media(max-width:1100px){.sidebar{width:225px;flex-basis:225px}.content{padding:24px}.stats-grid,.company-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pm-layout{grid-template-columns:1fr}}
+@media(max-width:700px){
+  #appScreen{display:block}.sidebar{width:100%;min-height:auto;padding:13px 12px}
+  .side-brand{font-size:17px}.side-subtitle{padding:4px 12px 12px}
+  .menu-label{display:none}.sidebar nav{flex-direction:row;overflow-x:auto;gap:4px;padding:3px 0 8px}
+  .menu-item{width:auto;flex:0 0 auto;white-space:nowrap;padding:9px 10px;font-size:10px}
+  .menu-symbol{display:none}.sidebar-bottom{display:flex;align-items:center;justify-content:space-between;padding:10px 4px 0}
+  .user-role{padding-bottom:0}.logout-btn{width:auto;padding:8px 12px}
+  .topbar{padding:12px 16px;align-items:flex-start;flex-direction:column}
+  .top-picker{width:100%;min-width:0}.top-picker select{flex:1;min-width:0}
+  .content{padding:17px 14px 28px}.dashboard-hero{min-height:125px;padding:20px;border-radius:14px}
+  .dashboard-hero h1{font-size:23px}.hero-decoration{right:-130px;opacity:.6}
+  .stats-grid,.company-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .stat-card{min-height:100px;padding:12px;gap:9px;align-items:flex-start;flex-direction:column}
+  .stat-icon{width:33px;height:33px;flex-basis:33px;border-radius:10px;font-size:15px}
+  .stat-value{font-size:23px}.stat-label{margin-bottom:5px;font-size:9px}
+  .summary-card{min-height:108px;padding:13px}.summary-value{font-size:21px}
+  .panel{padding:16px}.status-chart-wrap{gap:13px}.status-donut{width:112px;height:112px;flex-basis:112px}
+  .status-donut:before{inset:13px}.chart-legend{gap:9px}
+}
+@media(max-width:360px){.stats-grid,.company-summary-grid{grid-template-columns:1fr}.login-card{padding:30px 23px}}
+
 .company-page{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
 .company-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 21px;border-bottom:1px solid var(--line)}
 .company-toolbar h2{margin:0;color:var(--navy);font-size:15px}
@@ -136,46 +179,18 @@ input:focus,select:focus{border-color:#75a9d0;box-shadow:0 0 0 3px rgba(40,120,1
 .company-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .company-form-grid .full{grid-column:1/-1}
 .company-modal .field-label{margin-top:12px}
-.company-modal input,.company-modal select{font-size:11px;padding:10px 11px}
+.company-modal input{font-size:11px;padding:10px 11px}
 .company-modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
 .company-cancel-btn,.company-save-btn{padding:10px 16px;border-radius:8px;font-size:11px;font-weight:700}
 .company-cancel-btn{border:1px solid #dce4eb;background:#fff;color:#627589}
 .company-save-btn{border:0;background:var(--navy);color:#fff}
 .company-save-btn:disabled{opacity:.6;cursor:wait}
 .company-feedback{min-height:16px;margin-top:10px;font-size:10px}
-.user-action{display:flex;gap:6px;white-space:nowrap}
-.user-action button{padding:6px 9px;border:1px solid #dce4eb;border-radius:6px;background:#fff;color:#52677c;font-size:9px}
-.user-action button:hover{background:#f2f6f9}
-.user-action .danger{color:#bd5148;border-color:#f0d5d2}
-.user-action .activate{color:#16835f;border-color:#cce9dd}
-.user-role-chip{display:inline-block;padding:5px 8px;border-radius:20px;background:#edf4fa;color:#386d96;font-size:9px;font-weight:700}
-@media(max-width:1100px){.sidebar{width:225px;flex-basis:225px}.content{padding:24px}.stats-grid,.company-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pm-layout{grid-template-columns:1fr}}
-@media(max-width:700px){
-  #appScreen{display:block}.sidebar{width:100%;min-height:auto;padding:13px 12px}
-  .side-brand{font-size:17px}.side-subtitle{padding:4px 12px 12px}
-  .menu-label{display:none}.sidebar nav{flex-direction:row;overflow-x:auto;gap:4px;padding:3px 0 8px}
-  .menu-item{width:auto;flex:0 0 auto;white-space:nowrap;padding:9px 10px;font-size:10px}
-  .menu-symbol{display:none}.sidebar-bottom{display:flex;align-items:center;justify-content:space-between;padding:10px 4px 0}
-  .user-role{padding-bottom:0}.logout-btn{width:auto;padding:8px 12px}
-  .topbar{padding:12px 16px;align-items:flex-start;flex-direction:column}
-  .top-picker{width:100%;min-width:0}.top-picker select{flex:1;min-width:0}
-  .content{padding:17px 14px 28px}
-  .stats-grid,.company-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .stat-card{min-height:100px;padding:12px;gap:9px;align-items:flex-start;flex-direction:column}
-  .stat-icon{width:33px;height:33px;flex-basis:33px;border-radius:10px;font-size:15px}
-  .stat-value{font-size:23px}.stat-label{margin-bottom:5px;font-size:9px}
-  .summary-card{min-height:108px;padding:13px}.summary-value{font-size:21px}
-  .panel{padding:16px}.status-chart-wrap{gap:13px}.status-donut{width:112px;height:112px;flex-basis:112px}
-  .status-donut:before{inset:13px}.chart-legend{gap:9px}
-  .company-toolbar{align-items:flex-start;padding:15px;flex-direction:column}
-  .company-add-btn{width:100%}.company-form-grid{grid-template-columns:1fr}
-  .company-form-grid .full{grid-column:auto}.company-modal{padding:18px}
-}
-@media(max-width:360px){.stats-grid,.company-summary-grid{grid-template-columns:1fr}.login-card{padding:30px 23px}}
+@media(max-width:600px){.company-toolbar{align-items:flex-start;padding:15px;flex-direction:column}.company-add-btn{width:100%}.company-form-grid{grid-template-columns:1fr}.company-form-grid .full{grid-column:auto}.company-modal{padding:18px}}
+
 </style>
 </head>
 <body>
-
 <div id="loginScreen" class="login-screen">
   <div class="login-card">
     <div class="brand">LANURVISTA</div>
@@ -205,7 +220,6 @@ input:focus,select:focus{border-color:#75a9d0;box-shadow:0 0 0 3px rgba(40,120,1
       <button id="logoutButton" class="logout-btn" type="button">↪ &nbsp; Logout</button>
     </div>
   </aside>
-
   <main class="main-area">
     <header class="topbar">
       <div>
@@ -217,10 +231,17 @@ input:focus,select:focus{border-color:#75a9d0;box-shadow:0 0 0 3px rgba(40,120,1
         <select id="companySelect"><option value="">Memuat perusahaan...</option></select>
       </div>
     </header>
-
     <section class="content">
-      <div id="dashboardLoading" class="loading hidden">Memuat data dashboard...</div>
+      <div class="dashboard-hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> MAINTENANCE OVERVIEW</div>
+          <h1 id="heroTitle">Dashboard</h1>
+          <p id="heroDescription">Ringkasan operasional preventive maintenance AC</p>
+        </div>
+        <div class="hero-decoration" aria-hidden="true"></div>
+      </div>
 
+      <div id="dashboardLoading" class="loading hidden">Memuat data dashboard...</div>
       <div id="dashboardContent" class="hidden">
         <section id="globalSection" class="hidden">
           <div class="section-heading">
@@ -294,7 +315,6 @@ input:focus,select:focus{border-color:#75a9d0;box-shadow:0 0 0 3px rgba(40,120,1
           <div id="dataIntegrationNote" class="notice hidden">Data periode terperinci, rekomendasi, dan Help Desk belum disediakan oleh API dashboard saat ini. Bagian tersebut akan dihubungkan setelah service backend terkait tersedia.</div>
         </section>
       </div>
-
       <div id="dashboardNotice" class="notice hidden"></div>
       <div id="modulePlaceholder" class="empty-state hidden"></div>
       <div class="footer-note">LANURVISTA AC PREVENTIVE MAINTENANCE SYSTEM</div>
@@ -304,8 +324,13 @@ input:focus,select:focus{border-color:#75a9d0;box-shadow:0 0 0 3px rgba(40,120,1
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
+// Isi API Key dan App ID dari Firebase Console > Project settings > Your apps.
 const firebaseConfig = {
   apiKey: "AIzaSyCW0oJhbr_VlK-VL9VzzCT0Uor81GWXPDc",
   authDomain: "lanurvista-ac-pm.firebaseapp.com",
@@ -315,14 +340,13 @@ const firebaseConfig = {
 
 const firebaseApp = initializeApp(firebaseConfig);
 const firebaseAuth = getAuth(firebaseApp);
-const API_URL = "https://script.google.com/macros/s/AKfycbxGwQkhjhMnvIdDX3NKUwi6f6cAW6bizfoF75EYjCg7w3pSGS8N2IYCzAez2_-GyaQU/exec";
 
+const API_URL = "https://script.google.com/macros/s/AKfycbxGwQkhjhMnvIdDX3NKUwi6f6cAW6bizfoF75EYjCg7w3pSGS8N2IYCzAez2_-GyaQU/exec";
 const $ = id => document.getElementById(id);
 let currentUser = null;
 let companies = [];
 let selectedCompanyId = "";
 let dashboardRequestId = 0;
-let cachedUsers = [];
 
 const MENU_CONFIG = {
   SUPER_ADMIN: [
@@ -366,10 +390,6 @@ function activeCompanyName(){
   const found=companies.find(c=>String(c.company_id)===String(selectedCompanyId));
   return found?.company_name||currentUser?.company_name||"Perusahaan";
 }
-function escapeCompanyText(value){
-  return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-}
-
 function showApplication(user){
   currentUser=user;
   $("loginScreen").classList.add("hidden");
@@ -377,8 +397,9 @@ function showApplication(user){
   $("sidebarUser").textContent=user.full_name||user.username||"Pengguna";
   $("sidebarRole").textContent=getRole().replaceAll("_"," ");
   $("topTitle").textContent="Dashboard";
+  $("heroTitle").textContent="Dashboard";
+  $("heroDescription").textContent="Ringkasan operasional preventive maintenance AC";
   buildMenu();
-
   if(getRole()==="FACTORY_USER"){
     selectedCompanyId=user.company_id||"";
     $("topPicker").classList.add("hidden");
@@ -389,7 +410,6 @@ function showApplication(user){
     loadCompanies();
   }
 }
-
 function buildMenu(){
   const nav=$("sidebarMenu");
   nav.innerHTML="";
@@ -406,7 +426,6 @@ function buildMenu(){
     nav.appendChild(button);
   });
 }
-
 function navigateMenu(name){
   document.querySelectorAll(".menu-item").forEach(el=>el.classList.toggle("active",el.dataset.menu===name));
   $("topTitle").textContent=name;
@@ -414,7 +433,6 @@ function navigateMenu(name){
   $("modulePlaceholder").classList.toggle("hidden",name==="Dashboard");
   $("modulePlaceholder").classList.add("empty-state");
   hideDashboardNotice();
-
   if(name==="Dashboard"){
     $("modulePlaceholder").innerHTML="";
     loadDashboard();
@@ -424,11 +442,13 @@ function navigateMenu(name){
     renderCompanyManagement();
     return;
   }
-  if(name==="Management User" && getRole()==="SUPER_ADMIN"){
-    renderUserManagement();
-    return;
-  }
-
+  if(name==="Management User" && getRole()==="SUPER_ADMIN"){renderUserManagement();return;}
+  if(name==="Kontrak / PO" && getRole()==="SUPER_ADMIN"){renderContracts();return;}
+  if(name==="Master Periode PM" && getRole()==="SUPER_ADMIN"){renderPeriods();return;}
+  if(name==="Master Checklist PM" && getRole()==="SUPER_ADMIN"){renderMasterChecklist();return;}
+  if(name==="Laporan PM"){renderPMReports();return;}
+  if(name==="Log Aktivitas" && getRole()==="SUPER_ADMIN"){renderActivityLogs();return;}
+  if(name==="Setting App" && getRole()==="SUPER_ADMIN"){renderAppSettings();return;}
   const descriptions={
     "Periode":"Informasi periode PM untuk perusahaan yang sedang dipilih.",
     "Data AC":getRole()==="FACTORY_USER"?"Data unit AC perusahaan sendiri (hanya lihat).":"Data unit AC perusahaan yang dipilih.",
@@ -437,6 +457,7 @@ function navigateMenu(name){
     "Rekomendasi":"Daftar rekomendasi hasil temuan PM dan tindak lanjutnya.",
     "Help Desk":"Daftar tiket pengaduan dan penanganan Help Desk.",
     "Laporan PM":"Unduh laporan hasil pelaksanaan PM.",
+    "Management User":"Pengelolaan akun dan hak akses pengguna.",
     "Data Master AC":"Pengelolaan master unit AC.",
     "Kontrak / PO":"Pengelolaan kontrak dan purchase order.",
     "Master Periode PM":"Pengelolaan periode preventive maintenance.",
@@ -449,8 +470,153 @@ function navigateMenu(name){
 }
 
 /* =========================
-   DATA PERUSAHAAN
+   MANAGEMENT USER
 ========================= */
+let cachedUsers=[];
+function renderUserManagement(){
+  moduleShell("Management User","Kelola akun, role, perusahaan, dan status pengguna aplikasi.",'<button class="module-primary" id="userAddButton">＋ Tambah Pengguna</button>');
+  $("userAddButton").addEventListener("click",()=>showUserForm());loadUserTable();
+}
+async function loadUserTable(){const area=$("moduleTableArea");if(!area)return;area.innerHTML='<div class="module-empty">Memuat data pengguna...</div>';try{const r=await callAPI({action:"listUsers",token:getToken()});if(!r.success)throw new Error(r.message||"Gagal mengambil data pengguna.");cachedUsers=Array.isArray(r.data)?r.data:[];if(!cachedUsers.length){area.innerHTML='<div class="module-empty">Belum ada pengguna terdaftar.</div>';return;}area.innerHTML=`<table class="module-table"><thead><tr><th>NO.</th><th>USERNAME</th><th>NAMA LENGKAP</th><th>ROLE</th><th>PERUSAHAAN</th><th>TELEPON</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>${cachedUsers.map((u,i)=>{const c=companies.find(x=>String(x.company_id)===String(u.company_id));return `<tr><td>${i+1}</td><td><strong>${escapeCompanyText(u.username||"-")}</strong></td><td>${escapeCompanyText(u.full_name||"-")}</td><td>${escapeCompanyText(u.role||"-")}</td><td>${escapeCompanyText(u.company_id?(c?.company_name||u.company_id):"Semua Perusahaan")}</td><td>${escapeCompanyText(u.phone||"-")}</td><td>${moduleStatus(u.status)}</td><td><div class="module-actions"><button data-edit-user="${escapeCompanyText(u.user_id)}">Edit</button><button class="${String(u.status).toUpperCase()==="ACTIVE"?"danger":"activate"}" data-user-status="${escapeCompanyText(u.user_id)}">${String(u.status).toUpperCase()==="ACTIVE"?"Nonaktifkan":"Aktifkan"}</button></div></td></tr>`;}).join("")}</tbody></table>`;area.querySelectorAll("[data-edit-user]").forEach(b=>b.addEventListener("click",()=>showUserForm(cachedUsers.find(u=>String(u.user_id)===b.dataset.editUser))));area.querySelectorAll("[data-user-status]").forEach(b=>b.addEventListener("click",()=>toggleUserStatus(b.dataset.userStatus)));}catch(e){area.innerHTML=`<div class="module-empty error">${escapeCompanyText(e.message)}</div>`;}}
+function showUserForm(user=null){const edit=!!user;const role=user?.role||"TECHNICIAN";const body=`<form id="moduleForm"><div class="module-form-grid"><div><label class="field-label">Username *</label><input id="mUsername" required minlength="3" maxlength="30" ${edit?"disabled":""} value="${escapeCompanyText(user?.username||"")}"></div><div><label class="field-label">Nama Lengkap *</label><input id="mFullName" required maxlength="150" value="${escapeCompanyText(user?.full_name||"")}"></div>${edit?"":`<div class="full"><label class="field-label">Password *</label><input id="mPassword" type="password" required minlength="10"></div>`}<div><label class="field-label">Role *</label><select id="mRole" ${edit?"disabled":""}><option value="TECHNICIAN" ${role==="TECHNICIAN"?"selected":""}>TECHNICIAN</option><option value="FACTORY_USER" ${role==="FACTORY_USER"?"selected":""}>FACTORY_USER</option><option value="SUPER_ADMIN" ${role==="SUPER_ADMIN"?"selected":""}>SUPER_ADMIN</option></select></div><div id="mUserCompanyWrap" class="full ${role==="FACTORY_USER"?"":"hidden"}"><label class="field-label">Perusahaan *</label><select id="mUserCompany"><option value="">Pilih perusahaan</option>${companyOptions(user?.company_id||"")}</select></div><div class="full"><label class="field-label">Nomor Telepon</label><input id="mPhone" maxlength="30" value="${escapeCompanyText(user?.phone||"")}"></div></div><div id="moduleFeedback" class="module-feedback"></div><div class="module-modal-actions"><button type="button" class="module-secondary" id="moduleCancel">Batal</button><button class="module-primary" id="moduleSave">${edit?"Simpan Perubahan":"Simpan Pengguna"}</button></div></form>`;openModuleModal(edit?"Edit Pengguna":"Tambah Pengguna",body,async close=>{const btn=$("moduleSave");btn.disabled=true;try{let r;if(edit){r=await callAPI({action:"updateUser",token:getToken(),userId:user.user_id,data:{full_name:$("mFullName").value.trim(),phone:$("mPhone").value.trim()}});}else{const role=$("mRole").value,companyId=$("mUserCompany").value;if(role==="FACTORY_USER"&&!companyId)throw new Error("Pilih perusahaan untuk akun FACTORY_USER.");r=await callAPI({action:"createUser",token:getToken(),data:{username:$("mUsername").value.trim(),full_name:$("mFullName").value.trim(),password:$("mPassword").value,role,company_id:role==="FACTORY_USER"?companyId:"",phone:$("mPhone").value.trim()}});}if(!r.success)throw new Error(r.message||"Gagal menyimpan pengguna.");close();await loadUserTable();showDashboardNotice(r.message||"Data pengguna tersimpan.");}catch(e){moduleFeedback(e.message);btn.disabled=false;}});$("moduleCancel").addEventListener("click",()=>$("moduleModalRoot").innerHTML="");if(!edit){$("mRole").addEventListener("change",()=>{$("mUserCompanyWrap").classList.toggle("hidden",$("mRole").value!=="FACTORY_USER");});}}
+async function toggleUserStatus(userId){const u=cachedUsers.find(x=>String(x.user_id)===String(userId));if(!u)return;const status=String(u.status).toUpperCase()==="ACTIVE"?"INACTIVE":"ACTIVE";if(!confirm(`Ubah status ${u.username} menjadi ${status}?`))return;try{const r=await callAPI({action:"setUserStatus",token:getToken(),userId,status});if(!r.success)throw new Error(r.message);await loadUserTable();showDashboardNotice(r.message);}catch(e){alert(e.message);}}
+
+/* =========================
+   KONTRAK / PO
+========================= */
+function moduleShell(title,subtitle,actions="",filters=""){
+  $("modulePlaceholder").classList.remove("empty-state");
+  $("modulePlaceholder").innerHTML=`<div class="module-page"><div class="module-toolbar"><div><h2>${escapeCompanyText(title)}</h2><p>${escapeCompanyText(subtitle)}</p></div><div class="module-toolbar-actions">${actions}</div></div>${filters}<div id="moduleTableArea" class="module-table-wrap"><div class="module-empty">Memuat data...</div></div><div id="moduleModalRoot" class="module-modal-root"></div></div>`;
+}
+function moduleStatus(status){const v=String(status||"-").toUpperCase();const cls=v==="ACTIVE"||v==="CLOSE"||v==="COMPLETED"?"":v==="UPCOMING"?"upcoming":v==="PROGRESS"?"progress":"inactive";return `<span class="module-status ${cls}">${escapeCompanyText(v)}</span>`;}
+function dateValue(v){if(!v)return "";const raw=String(v);const m=raw.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return new Date(Number(m[1]),Number(m[2])-1,Number(m[3])).toLocaleDateString("id-ID");const d=new Date(v);return isNaN(d.getTime())?raw:d.toLocaleDateString("id-ID");}
+function dateInputValue(v){if(!v)return "";const d=new Date(v);if(isNaN(d.getTime()))return String(v).slice(0,10);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
+function companyOptions(selected=""){
+  return companies.map(c=>`<option value="${escapeCompanyText(c.company_id)}" ${String(c.company_id)===String(selected)?"selected":""}>${escapeCompanyText(c.company_name)}${c.factory_name?" - "+escapeCompanyText(c.factory_name):""}</option>`).join("");
+}
+function openModuleModal(title,body,onSubmit){
+  const root=$("moduleModalRoot");
+  root.innerHTML=`<div class="module-modal-backdrop" id="moduleModalBackdrop"><div class="module-modal" role="dialog" aria-modal="true"><div class="module-modal-head"><h3>${escapeCompanyText(title)}</h3><button type="button" class="module-modal-close" id="moduleModalClose">×</button></div>${body}</div></div>`;
+  const close=()=>root.innerHTML="";
+  $("moduleModalClose").addEventListener("click",close);
+  $("moduleModalBackdrop").addEventListener("click",e=>{if(e.target.id==="moduleModalBackdrop")close();});
+  const form=root.querySelector("form");
+  if(form)form.addEventListener("submit",async e=>{e.preventDefault();await onSubmit(close);});
+}
+function moduleFeedback(message,isError=true){const el=$("moduleFeedback");if(el){el.textContent=message;el.className="module-feedback "+(isError?"error":"success");}}
+
+async function renderContracts(){
+  moduleShell("Kontrak / PO","Kelola kontrak dan purchase order setiap perusahaan.",'<button class="module-primary" id="addContractButton">＋ Tambah PO</button>');
+  $("addContractButton").addEventListener("click",()=>showContractForm());
+  await loadContracts();
+}
+async function loadContracts(){
+  const area=$("moduleTableArea");if(!area)return;area.innerHTML='<div class="module-empty">Memuat data kontrak...</div>';
+  try{
+    const r=await callAPI({action:"listContracts",token:getToken(),companyId:selectedCompanyId||""});if(!r.success)throw new Error(r.message||"Gagal memuat PO.");
+    const rows=Array.isArray(r.data)?r.data:[];
+    if(!rows.length){area.innerHTML='<div class="module-empty">Belum ada kontrak / PO.</div>';return;}
+    area.innerHTML=`<table class="module-table"><thead><tr><th>NO.</th><th>PERUSAHAAN</th><th>NOMOR PO</th><th>TANGGAL PO</th><th>MASA KONTRAK</th><th>PERIODE</th><th>NILAI</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>${rows.map((x,i)=>{const co=companies.find(c=>String(c.company_id)===String(x.company_id));return `<tr><td>${i+1}</td><td>${escapeCompanyText(co?.company_name||x.company_id)}</td><td><strong>${escapeCompanyText(x.po_number)}</strong><br><span class="muted">${escapeCompanyText(x.po_year||"")}</span></td><td>${dateValue(x.po_date)}</td><td>${dateValue(x.contract_start_date)} – ${dateValue(x.contract_end_date)}</td><td>${Number(x.total_periods)===4?"4 (Triwulan)":"1 (Tahunan)"}</td><td>${Number(x.contract_value||0).toLocaleString("id-ID")}</td><td>${moduleStatus(x.status)}</td><td><div class="module-actions"><button data-edit-contract="${escapeCompanyText(x.contract_id)}">Edit</button>${String(x.status).toUpperCase()==="ACTIVE"?`<button class="danger" data-contract-status="${escapeCompanyText(x.contract_id)}" data-status="COMPLETED">Selesaikan</button><button class="danger" data-contract-status="${escapeCompanyText(x.contract_id)}" data-status="CANCELLED">Batalkan</button>`:`<button class="activate" data-contract-status="${escapeCompanyText(x.contract_id)}" data-status="ACTIVE">Aktifkan</button>`}</div></td></tr>`;}).join("")}</tbody></table>`;
+    area.querySelectorAll("[data-edit-contract]").forEach(b=>b.addEventListener("click",()=>showContractForm(rows.find(x=>String(x.contract_id)===b.dataset.editContract))));
+    area.querySelectorAll("[data-contract-status]").forEach(b=>b.addEventListener("click",()=>changeContractStatus(b.dataset.contractStatus,b.dataset.status)));
+  }catch(e){area.innerHTML=`<div class="module-empty error">${escapeCompanyText(e.message)}</div>`;}
+}
+function showContractForm(item=null){
+  const edit=!!item;const selected=item?.company_id||selectedCompanyId||"";
+  const body=`<form id="moduleForm"><div class="module-form-grid">
+    <div class="full"><label class="field-label">Perusahaan *</label><select id="mCompany" required ${edit?"disabled":""}><option value="">Pilih perusahaan</option>${companyOptions(selected)}</select></div>
+    <div><label class="field-label">Nomor PO *</label><input id="mPONumber" required maxlength="100" value="${escapeCompanyText(item?.po_number||"")}"></div>
+    <div><label class="field-label">Tanggal PO *</label><input id="mPODate" type="date" required value="${dateInputValue(item?.po_date)}"></div>
+    <div><label class="field-label">Tanggal Mulai *</label><input id="mStart" type="date" required value="${dateInputValue(item?.contract_start_date)}"></div>
+    <div><label class="field-label">Tanggal Selesai *</label><input id="mEnd" type="date" required value="${dateInputValue(item?.contract_end_date)}"></div>
+    <div><label class="field-label">Jumlah Periode *</label><select id="mPeriods" required><option value="1" ${Number(item?.total_periods||1)===1?"selected":""}>1 Periode (Tahunan)</option><option value="4" ${Number(item?.total_periods)===4?"selected":""}>4 Periode (Triwulan)</option></select></div>
+    <div><label class="field-label">Nilai Kontrak</label><input id="mValue" type="number" min="0" step="1" value="${Number(item?.contract_value||0)}"></div>
+    <div class="full"><label class="field-label">Link / Referensi Dokumen PO</label><input id="mDoc" maxlength="1000" value="${escapeCompanyText(item?.po_document||"")}" placeholder="URL Google Drive (opsional)"></div>
+    </div><div id="moduleFeedback" class="module-feedback"></div><div class="module-modal-actions"><button type="button" class="module-secondary" id="moduleCancel">Batal</button><button class="module-primary" id="moduleSave">${edit?"Simpan Perubahan":"Simpan PO"}</button></div></form>`;
+  openModuleModal(edit?"Edit Kontrak / PO":"Tambah Kontrak / PO",body,async close=>{
+    const btn=$("moduleSave");btn.disabled=true;btn.textContent="MENYIMPAN...";
+    const data={company_id:$("mCompany").value,po_number:$("mPONumber").value.trim(),po_date:$("mPODate").value,contract_start_date:$("mStart").value,contract_end_date:$("mEnd").value,total_periods:Number($("mPeriods").value),contract_value:Number($("mValue").value||0),po_document:$("mDoc").value.trim()};
+    try{const r=await callAPI(edit?{action:"updateContract",token:getToken(),contractId:item.contract_id,data}:{action:"createContract",token:getToken(),data});if(!r.success)throw new Error(r.message||"Gagal menyimpan PO.");close();await loadContracts();showDashboardNotice(r.message||"Data PO tersimpan.");}catch(e){moduleFeedback(e.message);btn.disabled=false;btn.textContent=edit?"Simpan Perubahan":"Simpan PO";}
+  });
+  $("moduleCancel").addEventListener("click",()=>$("moduleModalRoot").innerHTML="");
+}
+async function changeContractStatus(id,status){if(!confirm("Ubah status PO menjadi "+status+"?"))return;try{const r=await callAPI({action:"setContractStatus",token:getToken(),contractId:id,status});if(!r.success)throw new Error(r.message);await loadContracts();showDashboardNotice(r.message);}catch(e){alert(e.message);}}
+
+/* =========================
+   MASTER PERIODE PM
+========================= */
+async function renderPeriods(){
+  moduleShell("Master Periode PM","Periode dibuat otomatis dari PO. PO tahunan menghasilkan empat periode; periode pertama aktif, berikutnya menunggu.");
+  await loadPeriods();
+}
+async function loadPeriods(){
+  const area=$("moduleTableArea");if(!area)return;area.innerHTML='<div class="module-empty">Memuat periode PM...</div>';
+  try{
+    const [pr,cr]=await Promise.all([callAPI({action:"listPeriods",token:getToken(),companyId:selectedCompanyId||""}),callAPI({action:"listContracts",token:getToken(),companyId:selectedCompanyId||""})]);
+    if(!pr.success)throw new Error(pr.message||"Gagal memuat periode.");if(!cr.success)throw new Error(cr.message||"Gagal memuat PO.");
+    const periods=Array.isArray(pr.data)?pr.data:[],contracts=Array.isArray(cr.data)?cr.data:[];
+    const rows=periods.slice().sort((a,b)=>String(a.company_id).localeCompare(String(b.company_id))||Number(a.period_number)-Number(b.period_number));
+    const noPeriods=contracts.filter(c=>String(c.status).toUpperCase()==="ACTIVE"&&!periods.some(p=>String(p.contract_id)===String(c.contract_id)));
+    let html='';
+    if(noPeriods.length){html+=`<div class="module-summary"><span><strong>${noPeriods.length}</strong> PO aktif belum dibuat periodenya</span>${noPeriods.map(c=>`<button class="module-primary" style="padding:7px 10px" data-generate-periods="${escapeCompanyText(c.contract_id)}">＋ Buat periode: ${escapeCompanyText(c.po_number)}</button>`).join("")}</div>`;}
+    if(!rows.length){area.innerHTML=html+'<div class="module-empty">Belum ada periode PM. Pastikan PO berstatus ACTIVE, lalu klik “Buat periode”.</div>';}
+    else{area.innerHTML=html+`<table class="module-table"><thead><tr><th>NO.</th><th>PERUSAHAAN</th><th>NOMOR PO</th><th>PERIODE</th><th>MULAI</th><th>SELESAI</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>${rows.map((x,i)=>{const c=contracts.find(v=>String(v.contract_id)===String(x.contract_id));const co=companies.find(v=>String(v.company_id)===String(x.company_id));return `<tr><td>${i+1}</td><td>${escapeCompanyText(co?.company_name||x.company_id)}</td><td>${escapeCompanyText(c?.po_number||"-")}</td><td><strong>${escapeCompanyText(x.period_name||("Periode "+x.period_number))}</strong></td><td>${dateValue(x.period_start_date)}</td><td>${dateValue(x.period_end_date)}</td><td>${moduleStatus(x.status)}</td><td><div class="module-actions"><select data-period-status="${escapeCompanyText(x.period_id)}" style="width:125px;padding:6px;font-size:9px"><option value="">Ubah status</option>${["ACTIVE","UPCOMING","COMPLETED","CANCELLED"].map(st=>`<option value="${st}" ${st===String(x.status).toUpperCase()?"disabled":""}>${st}</option>`).join("")}</select></div></td></tr>`;}).join("")}</tbody></table>`;}
+    area.querySelectorAll("[data-generate-periods]").forEach(b=>b.addEventListener("click",()=>generatePeriods(b.dataset.generatePeriods)));
+    area.querySelectorAll("[data-period-status]").forEach(sel=>sel.addEventListener("change",()=>{if(sel.value)changePeriodStatus(sel.dataset.periodStatus,sel.value);}));
+  }catch(e){area.innerHTML=`<div class="module-empty error">${escapeCompanyText(e.message)}</div>`;}
+}
+async function generatePeriods(contractId){if(!confirm("Buat periode PM dan target seluruh AC aktif berdasarkan PO ini? Proses hanya dapat dilakukan satu kali."))return;try{const r=await callAPI({action:"createPeriodsForContract",token:getToken(),contractId});if(!r.success)throw new Error(r.message||"Gagal membuat periode.");await loadPeriods();showDashboardNotice(`${r.message} Total periode: ${r.total_periods}; target AC: ${r.total_targets}.`);}catch(e){alert(e.message);}}
+async function changePeriodStatus(id,status){if(!confirm("Ubah status periode menjadi "+status+"?")){await loadPeriods();return;}try{const r=await callAPI({action:"setPeriodStatus",token:getToken(),periodId:id,status});if(!r.success)throw new Error(r.message);await loadPeriods();showDashboardNotice(r.message);}catch(e){alert(e.message);await loadPeriods();}}
+
+/* =========================
+   MASTER CHECKLIST PM
+========================= */
+async function renderMasterChecklist(){
+  moduleShell("Master Checklist PM","Kelola item pemeriksaan yang digunakan teknisi saat pelaksanaan PM.",'<button class="module-primary" id="addChecklistButton">＋ Tambah Item</button>');
+  $("addChecklistButton").addEventListener("click",()=>showChecklistForm());await loadMasterChecklist();
+}
+async function loadMasterChecklist(){
+  const area=$("moduleTableArea");if(!area)return;area.innerHTML='<div class="module-empty">Memuat master checklist...</div>';
+  try{const r=await callAPI({action:"listMasterChecklist",token:getToken()});if(!r.success)throw new Error(r.message||"Gagal memuat checklist.");const rows=Array.isArray(r.data)?r.data:[];if(!rows.length){area.innerHTML='<div class="module-empty">Belum ada item checklist.</div>';return;}
+    area.innerHTML=`<table class="module-table"><thead><tr><th>NO.</th><th>URUTAN</th><th>NAMA ITEM CHECKLIST</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>${rows.map((x,i)=>`<tr><td>${i+1}</td><td>${Number(x.item_order||0)}</td><td><strong>${escapeCompanyText(x.item_name)}</strong></td><td>${moduleStatus(x.is_active?"ACTIVE":"INACTIVE")}</td><td><div class="module-actions"><button data-edit-check="${escapeCompanyText(x.checklist_id)}">Edit</button><button class="${x.is_active?"danger":"activate"}" data-check-status="${escapeCompanyText(x.checklist_id)}" data-active="${x.is_active?"false":"true"}">${x.is_active?"Nonaktifkan":"Aktifkan"}</button></div></td></tr>`).join("")}</tbody></table>`;
+    area.querySelectorAll("[data-edit-check]").forEach(b=>b.addEventListener("click",()=>showChecklistForm(rows.find(x=>String(x.checklist_id)===b.dataset.editCheck))));
+    area.querySelectorAll("[data-check-status]").forEach(b=>b.addEventListener("click",()=>changeChecklistStatus(b.dataset.checkStatus,b.dataset.active==="true")));
+  }catch(e){area.innerHTML=`<div class="module-empty error">${escapeCompanyText(e.message)}</div>`;}
+}
+function showChecklistForm(item=null){const edit=!!item;const body=`<form id="moduleForm"><label class="field-label">Nama Item Checklist *</label><input id="mItemName" required maxlength="200" value="${escapeCompanyText(item?.item_name||"")}"><label class="field-label">Urutan *</label><input id="mItemOrder" type="number" min="1" step="1" required value="${Number(item?.item_order||1)}"><div id="moduleFeedback" class="module-feedback"></div><div class="module-modal-actions"><button type="button" class="module-secondary" id="moduleCancel">Batal</button><button class="module-primary" id="moduleSave">${edit?"Simpan Perubahan":"Tambah Item"}</button></div></form>`;
+  openModuleModal(edit?"Edit Item Checklist":"Tambah Item Checklist",body,async close=>{const btn=$("moduleSave");btn.disabled=true;try{const data={item_name:$("mItemName").value.trim(),item_order:Number($("mItemOrder").value)};const r=await callAPI(edit?{action:"updateChecklistItem",token:getToken(),checklistId:item.checklist_id,data}:{action:"createChecklistItem",token:getToken(),itemName:data.item_name,itemOrder:data.item_order});if(!r.success)throw new Error(r.message||"Gagal menyimpan item.");close();await loadMasterChecklist();showDashboardNotice(r.message);}catch(e){moduleFeedback(e.message);btn.disabled=false;}});$("moduleCancel").addEventListener("click",()=>$("moduleModalRoot").innerHTML="");}
+async function changeChecklistStatus(id,isActive){if(!confirm((isActive?"Aktifkan":"Nonaktifkan")+" item checklist ini?"))return;try{const r=await callAPI({action:"setChecklistItemStatus",token:getToken(),checklistId:id,isActive});if(!r.success)throw new Error(r.message);await loadMasterChecklist();showDashboardNotice(r.message);}catch(e){alert(e.message);}}
+
+/* =========================
+   LAPORAN PM
+========================= */
+async function renderPMReports(){
+  const filters=`<div class="module-filters"><div class="module-filter"><label>PERIODE</label><select id="reportPeriod"><option value="">Semua Periode</option></select></div><div class="module-filter"><label>STATUS PM</label><select id="reportStatus"><option value="">Semua Status</option><option>INPUT</option><option>PROGRESS</option><option>CLOSE</option></select></div><div class="module-filter"><label>DARI TANGGAL</label><input id="reportFrom" type="date"></div><div class="module-filter"><label>SAMPAI TANGGAL</label><input id="reportTo" type="date"></div><button class="module-primary" id="filterReportButton">Tampilkan</button><button class="module-secondary" id="exportReportButton">Unduh CSV</button></div>`;
+  moduleShell("Laporan PM","Rekap hasil preventive maintenance berdasarkan perusahaan, periode, status, dan tanggal.","",filters);
+  const [pr]=await Promise.all([callAPI({action:"listPeriods",token:getToken(),companyId:selectedCompanyId||""})]);
+  if(pr.success)(Array.isArray(pr.data)?pr.data:[]).forEach(x=>{const o=document.createElement("option");o.value=x.period_id;o.textContent=x.period_name;$("reportPeriod").appendChild(o);});
+  $("filterReportButton").addEventListener("click",loadPMReports);$("exportReportButton").addEventListener("click",exportPMReports);await loadPMReports();
+}
+let currentReportRows=[];
+async function loadPMReports(){const area=$("moduleTableArea");if(!area)return;area.innerHTML='<div class="module-empty">Memuat laporan PM...</div>';try{const filters={period_id:$("reportPeriod").value,status:$("reportStatus").value,date_from:$("reportFrom").value,date_to:$("reportTo").value};const r=await callAPI({action:"listPMReportData",token:getToken(),companyId:selectedCompanyId||"",filters});if(!r.success)throw new Error(r.message||"Gagal mengambil laporan.");currentReportRows=Array.isArray(r.data)?r.data:[];if(!currentReportRows.length){area.innerHTML='<div class="module-empty">Tidak ada data laporan sesuai filter.</div>';return;}area.innerHTML=`<table class="module-table"><thead><tr><th>NO.</th><th>PERUSAHAAN</th><th>PERIODE</th><th>AC ID</th><th>LOKASI</th><th>TIPE AC</th><th>STATUS PM</th><th>INDOOR</th><th>OUTDOOR</th><th>CHECKLIST</th><th>TEMUAN</th><th>TANGGAL PM</th></tr></thead><tbody>${currentReportRows.map((x,i)=>`<tr><td>${i+1}</td><td>${escapeCompanyText(x.company_name||"-")}</td><td>${escapeCompanyText(x.period_name||"-")}</td><td><strong>${escapeCompanyText(x.ac_id||"-")}</strong><br><span class="muted">PO ${escapeCompanyText(x.po_number||"-")}</span></td><td>${escapeCompanyText([x.building,x.area].filter(Boolean).join(" / ")||"-")}</td><td>${escapeCompanyText(x.ac_type||"-")} ${x.capacity_pk?escapeCompanyText(x.capacity_pk)+" PK":""}</td><td>${moduleStatus(x.pm_status)}</td><td>${moduleStatus(x.indoor_status)}</td><td>${moduleStatus(x.outdoor_status)}</td><td>${Number(x.checklist_total||0)} item / ${Number(x.checklist_no||0)} NO</td><td style="min-width:180px">${escapeCompanyText(x.findings||"-")}</td><td>${dateValue(x.last_work_date)}</td></tr>`).join("")}</tbody></table><div class="module-info">Total ${currentReportRows.length} catatan PM. Unduh CSV untuk membuka data di Excel.</div>`;}catch(e){area.innerHTML=`<div class="module-empty error">${escapeCompanyText(e.message)}</div>`;}}
+function exportPMReports(){if(!currentReportRows.length){alert("Tidak ada data laporan untuk diunduh.");return;}const cols=["company_name","po_number","period_name","ac_id","building","area","ac_type","capacity_pk","pm_status","indoor_status","outdoor_status","checklist_total","checklist_no","findings","last_work_date"];const labels=["Perusahaan","Nomor PO","Periode","AC ID","Gedung","Area","Tipe AC","Kapasitas PK","Status PM","Indoor","Outdoor","Total Checklist","Checklist NO","Temuan","Tanggal PM"];const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const csv="\uFEFF"+labels.map(q).join(",")+"\r\n"+currentReportRows.map(r=>cols.map(k=>q(r[k])).join(",")).join("\r\n");const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="Laporan_PM_LANURVISTA.csv";a.click();URL.revokeObjectURL(url);}
+
+/* =========================
+   LOG AKTIVITAS
+========================= */
+async function renderActivityLogs(){moduleShell("Log Aktivitas","Riwayat tindakan pengguna yang tercatat di dalam aplikasi.");await loadActivityLogs();}
+async function loadActivityLogs(){const area=$("moduleTableArea");if(!area)return;area.innerHTML='<div class="module-empty">Memuat log aktivitas...</div>';try{const r=await callAPI({action:"listActivityLogs",token:getToken(),companyId:selectedCompanyId||""});if(!r.success)throw new Error(r.message||"Gagal memuat log.");const rows=Array.isArray(r.data)?r.data:[];if(!rows.length){area.innerHTML='<div class="module-empty">Belum ada aktivitas tercatat.</div>';return;}area.innerHTML=`<table class="module-table"><thead><tr><th>WAKTU</th><th>PERUSAHAAN</th><th>USERNAME</th><th>AKSI</th><th>MODUL</th><th>DESKRIPSI</th><th>RECORD ID</th></tr></thead><tbody>${rows.slice(0,500).map(x=>{const co=companies.find(c=>String(c.company_id)===String(x.company_id));return `<tr><td>${escapeCompanyText(dateValue(x.created_at))}<br><span class="muted">${escapeCompanyText(x.created_at?new Date(x.created_at).toLocaleTimeString("id-ID"):"")}</span></td><td>${escapeCompanyText(co?.company_name||(x.company_id||"Global"))}</td><td><strong>${escapeCompanyText(x.username||"-")}</strong></td><td>${moduleStatus(x.action)}</td><td>${escapeCompanyText(x.module||"-")}</td><td>${escapeCompanyText(x.description||"-")}</td><td><span class="muted">${escapeCompanyText(x.record_id||"-")}</span></td></tr>`;}).join("")}</tbody></table><div class="module-info">Menampilkan maksimal 500 aktivitas terbaru sesuai cakupan akses.</div>`;}catch(e){area.innerHTML=`<div class="module-empty error">${escapeCompanyText(e.message)}</div>`;}}
+
+/* =========================
+   APP SETTINGS
+========================= */
+async function renderAppSettings(){moduleShell("Setting App","Kelola konfigurasi global atau pengaturan khusus perusahaan.",'<button class="module-primary" id="addSettingButton">＋ Tambah Pengaturan</button>');$("addSettingButton").addEventListener("click",()=>showSettingForm());await loadAppSettings();}
+async function loadAppSettings(){const area=$("moduleTableArea");if(!area)return;area.innerHTML='<div class="module-empty">Memuat pengaturan aplikasi...</div>';try{const r=await callAPI({action:"listAppSettings",token:getToken(),companyId:selectedCompanyId||""});if(!r.success)throw new Error(r.message||"Gagal memuat pengaturan.");const rows=Array.isArray(r.data)?r.data:[];if(!rows.length){area.innerHTML='<div class="module-empty">Belum ada pengaturan aplikasi.</div>';return;}area.innerHTML=`<table class="module-table"><thead><tr><th>CAKUPAN</th><th>SETTING KEY</th><th>NILAI</th><th>DESKRIPSI</th><th>DIPERBARUI</th><th>AKSI</th></tr></thead><tbody>${rows.map(x=>{const co=companies.find(c=>String(c.company_id)===String(x.company_id));return `<tr><td>${escapeCompanyText(x.company_id?co?.company_name||x.company_id:"Global")}</td><td><strong>${escapeCompanyText(x.setting_key)}</strong></td><td style="max-width:220px;word-break:break-word">${escapeCompanyText(x.setting_value)}</td><td>${escapeCompanyText(x.description||"-")}</td><td>${dateValue(x.updated_at)}</td><td><div class="module-actions"><button data-edit-setting="${escapeCompanyText(x.setting_id)}">Edit</button><button class="danger" data-delete-setting="${escapeCompanyText(x.setting_id)}">Hapus</button></div></td></tr>`;}).join("")}</tbody></table>`;area.querySelectorAll("[data-edit-setting]").forEach(b=>b.addEventListener("click",()=>showSettingForm(rows.find(x=>String(x.setting_id)===b.dataset.editSetting))));area.querySelectorAll("[data-delete-setting]").forEach(b=>b.addEventListener("click",()=>deleteSetting(b.dataset.deleteSetting)));}catch(e){area.innerHTML=`<div class="module-empty error">${escapeCompanyText(e.message)}</div>`;}}
+function showSettingForm(item=null){const body=`<form id="moduleForm"><div class="module-form-grid"><div class="full"><label class="field-label">Cakupan Pengaturan *</label><select id="mSettingCompany"><option value="">Global (semua perusahaan)</option>${companyOptions(item?.company_id||selectedCompanyId)}</select></div><div class="full"><label class="field-label">Setting Key *</label><input id="mSettingKey" required maxlength="60" pattern="[A-Z0-9_]{2,60}" value="${escapeCompanyText(item?.setting_key||"")}" placeholder="CONTOH_SETTING"></div><div class="full"><label class="field-label">Nilai Pengaturan</label><textarea id="mSettingValue" maxlength="2000">${escapeCompanyText(item?.setting_value||"")}</textarea></div><div class="full"><label class="field-label">Deskripsi</label><input id="mSettingDescription" maxlength="500" value="${escapeCompanyText(item?.description||"")}"></div></div><div id="moduleFeedback" class="module-feedback"></div><div class="module-modal-actions"><button type="button" class="module-secondary" id="moduleCancel">Batal</button><button class="module-primary" id="moduleSave">Simpan Pengaturan</button></div></form>`;
+  openModuleModal(item?"Edit Pengaturan":"Tambah Pengaturan",body,async close=>{const btn=$("moduleSave");btn.disabled=true;try{const data={company_id:$("mSettingCompany").value,setting_key:$("mSettingKey").value.trim().toUpperCase(),setting_value:$("mSettingValue").value,description:$("mSettingDescription").value.trim()};const r=await callAPI({action:"saveAppSetting",token:getToken(),data});if(!r.success)throw new Error(r.message||"Gagal menyimpan pengaturan.");close();await loadAppSettings();showDashboardNotice(r.message);}catch(e){moduleFeedback(e.message);btn.disabled=false;}});$("moduleCancel").addEventListener("click",()=>$("moduleModalRoot").innerHTML="");}
+async function deleteSetting(id){if(!confirm("Hapus pengaturan ini?"))return;try{const r=await callAPI({action:"deleteAppSetting",token:getToken(),settingId:id});if(!r.success)throw new Error(r.message);await loadAppSettings();showDashboardNotice(r.message);}catch(e){alert(e.message);}}
+
+
 function renderCompanyManagement(){
   $("modulePlaceholder").classList.remove("empty-state");
   $("modulePlaceholder").innerHTML=`
@@ -474,19 +640,14 @@ async function loadCompanyTable(){
     const result=await callAPI({action:"listCompanies",token:getToken()});
     if(!result.success)throw new Error(result.message||"Gagal mengambil data perusahaan.");
     const rows=Array.isArray(result.data)?result.data:[];
-    if(!rows.length){
-      area.innerHTML='<div class="company-empty">Belum ada data perusahaan. Klik “Tambah Perusahaan” untuk memulai.</div>';
-      return;
-    }
+    if(!rows.length){area.innerHTML='<div class="company-empty">Belum ada data perusahaan. Klik “Tambah Perusahaan” untuk memulai.</div>';return;}
     area.innerHTML=`<table class="company-table"><thead><tr><th>NO.</th><th>KODE</th><th>NAMA PERUSAHAAN</th><th>NAMA PABRIK</th><th>CONTACT PERSON</th><th>TELEPON</th><th>STATUS</th></tr></thead><tbody>${rows.map((c,i)=>`<tr><td>${i+1}</td><td><span class="company-code">${escapeCompanyText(c.company_code||"-")}</span></td><td><strong>${escapeCompanyText(c.company_name||"-")}</strong><br><span style="color:#8b99a8">${escapeCompanyText(c.email||"")}</span></td><td>${escapeCompanyText(c.factory_name||"-")}</td><td>${escapeCompanyText(c.contact_person||"-")}</td><td>${escapeCompanyText(c.phone||"-")}</td><td><span class="company-status ${String(c.status||"").toUpperCase()==="ACTIVE"?"":"inactive"}">${escapeCompanyText(c.status||"UNKNOWN")}</span></td></tr>`).join("")}</tbody></table>`;
-  }catch(error){
-    area.innerHTML=`<div class="company-empty" style="color:#bd5148">${escapeCompanyText(error.message)}</div>`;
-  }
+  }catch(error){area.innerHTML=`<div class="company-empty" style="color:#bd5148">${escapeCompanyText(error.message)}</div>`;}
 }
 
 function showCompanyForm(){
   const root=$("companyModalRoot");
-  root.innerHTML=`<div class="company-modal-backdrop" id="companyModalBackdrop"><div class="company-modal" role="dialog" aria-modal="true"><div class="company-modal-head"><h3>Tambah Perusahaan</h3><button type="button" class="company-close" id="companyModalClose">×</button></div><form id="companyForm"><div class="company-form-grid">
+  root.innerHTML=`<div class="company-modal-backdrop" id="companyModalBackdrop"><div class="company-modal" role="dialog" aria-modal="true" aria-labelledby="companyModalTitle"><div class="company-modal-head"><h3 id="companyModalTitle">Tambah Perusahaan</h3><button type="button" class="company-close" id="companyModalClose" aria-label="Tutup">×</button></div><form id="companyForm"><div class="company-form-grid">
     <div><label class="field-label" for="newCompanyCode">Kode Perusahaan *</label><input id="newCompanyCode" required maxlength="20" placeholder="Contoh: ABC01"></div>
     <div><label class="field-label" for="newCompanyName">Nama Perusahaan *</label><input id="newCompanyName" required maxlength="150" placeholder="Nama perusahaan"></div>
     <div class="full"><label class="field-label" for="newFactoryName">Nama Pabrik</label><input id="newFactoryName" maxlength="150" placeholder="Nama pabrik / lokasi"></div>
@@ -495,7 +656,6 @@ function showCompanyForm(){
     <div><label class="field-label" for="newCompanyPhone">Nomor Telepon</label><input id="newCompanyPhone" maxlength="30" placeholder="Nomor telepon"></div>
     <div class="full"><label class="field-label" for="newCompanyEmail">Email</label><input id="newCompanyEmail" type="email" maxlength="150" placeholder="email@perusahaan.com"></div>
     </div><div id="companyFormFeedback" class="company-feedback"></div><div class="company-modal-actions"><button type="button" class="company-cancel-btn" id="companyCancel">Batal</button><button type="submit" class="company-save-btn" id="companySave">Simpan Perusahaan</button></div></form></div></div>`;
-
   const close=()=>root.innerHTML="";
   $("companyModalClose").addEventListener("click",close);
   $("companyCancel").addEventListener("click",close);
@@ -507,9 +667,7 @@ function showCompanyForm(){
 async function saveNewCompany(event){
   event.preventDefault();
   const button=$("companySave"),feedback=$("companyFormFeedback");
-  button.disabled=true;button.textContent="MENYIMPAN...";
-  feedback.textContent="";feedback.className="company-feedback";
-
+  button.disabled=true;button.textContent="MENYIMPAN...";feedback.textContent="";feedback.className="company-feedback";
   const data={
     company_code:$("newCompanyCode").value.trim().toUpperCase(),
     company_name:$("newCompanyName").value.trim(),
@@ -519,364 +677,48 @@ async function saveNewCompany(event){
     phone:$("newCompanyPhone").value.trim(),
     email:$("newCompanyEmail").value.trim()
   };
-
   try{
     const result=await callAPI({action:"createCompany",token:getToken(),data});
     if(!result.success)throw new Error(result.message||"Gagal menyimpan perusahaan.");
     $("companyModalRoot").innerHTML="";
     await loadCompanyTable();
-
+    // Tambahkan perusahaan baru ke pilihan perusahaan tanpa mengubah mode dashboard.
     if(result.company_id){
-      const option=document.createElement("option");
-      option.value=result.company_id;
-      option.textContent=data.company_name+(data.factory_name?" - "+data.factory_name:"");
+      const option=document.createElement("option");option.value=result.company_id;option.textContent=data.company_name+(data.factory_name?" - "+data.factory_name:"");
       const select=$("companySelect");
-      if(select&&!Array.from(select.options).some(o=>o.value===option.value))select.appendChild(option);
+      if(select && !Array.from(select.options).some(o=>o.value===option.value))select.appendChild(option);
       companies.push({company_id:result.company_id,company_name:data.company_name,factory_name:data.factory_name,status:"ACTIVE"});
     }
     showDashboardNotice("Data perusahaan berhasil ditambahkan.");
   }catch(error){
-    feedback.textContent=error.message;
-    feedback.classList.add("error");
-    button.disabled=false;
-    button.textContent="Simpan Perusahaan";
+    feedback.textContent=error.message;feedback.classList.add("error");
+    button.disabled=false;button.textContent="Simpan Perusahaan";
   }
 }
-
-/* =========================
-   MANAGEMENT USER
-========================= */
-function renderUserManagement(){
-  $("modulePlaceholder").classList.remove("empty-state");
-  $("modulePlaceholder").innerHTML=`
-    <div class="company-page">
-      <div class="company-toolbar">
-        <div>
-          <h2>Management User</h2>
-          <p>Kelola akun, role, perusahaan, dan status pengguna aplikasi.</p>
-        </div>
-        <button type="button" class="company-add-btn" id="userAddButton">＋ Tambah Pengguna</button>
-      </div>
-      <div id="userTableArea" class="company-table-wrap">
-        <div class="company-empty">Memuat data pengguna...</div>
-      </div>
-    </div>
-    <div id="userModalRoot"></div>`;
-  $("userAddButton").addEventListener("click",showUserForm);
-  loadUserTable();
+function escapeCompanyText(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
 
-async function loadUserTable(){
-  const area=$("userTableArea");
-  if(!area)return;
-  area.innerHTML='<div class="company-empty">Memuat data pengguna...</div>';
-
-  try{
-    const result=await callAPI({action:"listUsers",token:getToken()});
-    if(!result.success)throw new Error(result.message||"Gagal mengambil data pengguna.");
-
-    cachedUsers=Array.isArray(result.data)?result.data:[];
-    if(!cachedUsers.length){
-      area.innerHTML='<div class="company-empty">Belum ada pengguna terdaftar.</div>';
-      return;
-    }
-
-    area.innerHTML=`
-      <table class="company-table">
-        <thead>
-          <tr>
-            <th>NO.</th><th>USERNAME</th><th>NAMA LENGKAP</th>
-            <th>ROLE</th><th>PERUSAHAAN</th><th>TELEPON</th>
-            <th>STATUS</th><th>AKSI</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${cachedUsers.map((u,i)=>{
-            const company=companies.find(c=>String(c.company_id)===String(u.company_id));
-            const companyName=u.company_id
-              ?(company?.company_name||u.company_id)
-              :"Semua Perusahaan";
-            const active=String(u.status||"").toUpperCase()==="ACTIVE";
-            return `
-              <tr>
-                <td>${i+1}</td>
-                <td><strong>${escapeCompanyText(u.username||"-")}</strong></td>
-                <td>${escapeCompanyText(u.full_name||"-")}</td>
-                <td><span class="user-role-chip">${escapeCompanyText(u.role||"-")}</span></td>
-                <td>${escapeCompanyText(companyName)}</td>
-                <td>${escapeCompanyText(u.phone||"-")}</td>
-                <td><span class="company-status ${active?"":"inactive"}">${escapeCompanyText(u.status||"UNKNOWN")}</span></td>
-                <td>
-                  <div class="user-action">
-                    <button type="button" data-user-edit="${escapeCompanyText(u.user_id)}">Edit</button>
-                    <button type="button" class="${active?"danger":"activate"}" data-user-status="${escapeCompanyText(u.user_id)}">${active?"Nonaktifkan":"Aktifkan"}</button>
-                  </div>
-                </td>
-              </tr>`;
-          }).join("")}
-        </tbody>
-      </table>`;
-
-    area.querySelectorAll("[data-user-edit]").forEach(button=>{
-      button.addEventListener("click",()=>editUser(button.dataset.userEdit));
-    });
-    area.querySelectorAll("[data-user-status]").forEach(button=>{
-      button.addEventListener("click",()=>toggleUserStatus(button.dataset.userStatus));
-    });
-
-  }catch(error){
-    area.innerHTML=`<div class="company-empty" style="color:#bd5148">${escapeCompanyText(error.message)}</div>`;
-  }
-}
-
-function closeUserModal(){
-  const root=$("userModalRoot");
-  if(root)root.innerHTML="";
-}
-
-function showUserForm(){
-  const root=$("userModalRoot");
-  const activeCompanies=companies.filter(c=>String(c.status||"").toUpperCase()==="ACTIVE");
-
-  root.innerHTML=`
-    <div class="company-modal-backdrop" id="userModalBackdrop">
-      <div class="company-modal" role="dialog" aria-modal="true">
-        <div class="company-modal-head">
-          <h3>Tambah Pengguna</h3>
-          <button type="button" class="company-close" id="userModalClose">×</button>
-        </div>
-        <form id="userCreateForm">
-          <div class="company-form-grid">
-            <div>
-              <label class="field-label" for="newUsername">Username *</label>
-              <input id="newUsername" required minlength="3" maxlength="30" placeholder="Username login">
-            </div>
-            <div>
-              <label class="field-label" for="newFullName">Nama Lengkap *</label>
-              <input id="newFullName" required maxlength="150" placeholder="Nama lengkap pengguna">
-            </div>
-            <div class="full">
-              <label class="field-label" for="newUserPassword">Password *</label>
-              <input id="newUserPassword" type="password" required minlength="10" placeholder="Minimal 10 karakter">
-            </div>
-            <div>
-              <label class="field-label" for="newUserRole">Role *</label>
-              <select id="newUserRole" required>
-                <option value="TECHNICIAN">TECHNICIAN</option>
-                <option value="FACTORY_USER">FACTORY_USER</option>
-                <option value="SUPER_ADMIN">SUPER_ADMIN</option>
-              </select>
-            </div>
-            <div id="newUserCompanyWrap" class="full hidden">
-              <label class="field-label" for="newUserCompany">Perusahaan *</label>
-              <select id="newUserCompany">
-                <option value="">Pilih perusahaan</option>
-                ${activeCompanies.map(c=>`<option value="${escapeCompanyText(c.company_id)}">${escapeCompanyText(c.company_name)}${c.factory_name?" - "+escapeCompanyText(c.factory_name):""}</option>`).join("")}
-              </select>
-            </div>
-            <div class="full">
-              <label class="field-label" for="newUserPhone">Nomor Telepon</label>
-              <input id="newUserPhone" maxlength="30" placeholder="Nomor telepon pengguna">
-            </div>
-          </div>
-          <div id="userFormFeedback" class="company-feedback"></div>
-          <div class="company-modal-actions">
-            <button type="button" class="company-cancel-btn" id="userCancel">Batal</button>
-            <button type="submit" class="company-save-btn" id="userSave">Simpan Pengguna</button>
-          </div>
-        </form>
-      </div>
-    </div>`;
-
-  const close=()=>closeUserModal();
-  $("userModalClose").addEventListener("click",close);
-  $("userCancel").addEventListener("click",close);
-  $("userModalBackdrop").addEventListener("click",event=>{
-    if(event.target.id==="userModalBackdrop")close();
-  });
-
-  $("newUserRole").addEventListener("change",()=>{
-    const isFactory=$("newUserRole").value==="FACTORY_USER";
-    $("newUserCompanyWrap").classList.toggle("hidden",!isFactory);
-    $("newUserCompany").required=isFactory;
-  });
-
-  $("userCreateForm").addEventListener("submit",saveNewUser);
-  $("newUsername").focus();
-}
-
-async function saveNewUser(event){
-  event.preventDefault();
-
-  const button=$("userSave");
-  const feedback=$("userFormFeedback");
-  const role=$("newUserRole").value;
-  const companyId=$("newUserCompany").value;
-
-  if(role==="FACTORY_USER"&&!companyId){
-    feedback.textContent="Pilih perusahaan untuk akun FACTORY_USER.";
-    feedback.className="company-feedback error";
-    return;
-  }
-
-  const data={
-    username:$("newUsername").value.trim(),
-    full_name:$("newFullName").value.trim(),
-    password:$("newUserPassword").value,
-    role,
-    company_id:role==="FACTORY_USER"?companyId:"",
-    phone:$("newUserPhone").value.trim()
-  };
-
-  button.disabled=true;
-  button.textContent="MENYIMPAN...";
-  feedback.textContent="";
-  feedback.className="company-feedback";
-
-  try{
-    const result=await callAPI({
-      action:"createUser",
-      token:getToken(),
-      data
-    });
-
-    if(!result.success)throw new Error(result.message||"Gagal membuat pengguna.");
-
-    closeUserModal();
-    await loadUserTable();
-    showDashboardNotice("Pengguna baru berhasil dibuat.");
-  }catch(error){
-    feedback.textContent=error.message;
-    feedback.className="company-feedback error";
-    button.disabled=false;
-    button.textContent="Simpan Pengguna";
-  }
-}
-
-function editUser(userId){
-  const user=cachedUsers.find(u=>String(u.user_id)===String(userId));
-  if(!user)return;
-
-  const root=$("userModalRoot");
-  root.innerHTML=`
-    <div class="company-modal-backdrop" id="userModalBackdrop">
-      <div class="company-modal" role="dialog" aria-modal="true">
-        <div class="company-modal-head">
-          <h3>Edit Pengguna</h3>
-          <button type="button" class="company-close" id="userModalClose">×</button>
-        </div>
-        <form id="userEditForm">
-          <label class="field-label">Username</label>
-          <input value="${escapeCompanyText(user.username||"")}" disabled>
-          <label class="field-label" for="editFullName">Nama Lengkap *</label>
-          <input id="editFullName" required maxlength="150" value="${escapeCompanyText(user.full_name||"")}">
-          <label class="field-label" for="editUserPhone">Nomor Telepon</label>
-          <input id="editUserPhone" maxlength="30" value="${escapeCompanyText(user.phone||"")}">
-          <div id="userFormFeedback" class="company-feedback"></div>
-          <div class="company-modal-actions">
-            <button type="button" class="company-cancel-btn" id="userCancel">Batal</button>
-            <button type="submit" class="company-save-btn" id="userSave">Simpan Perubahan</button>
-          </div>
-        </form>
-      </div>
-    </div>`;
-
-  $("userModalClose").addEventListener("click",closeUserModal);
-  $("userCancel").addEventListener("click",closeUserModal);
-  $("userModalBackdrop").addEventListener("click",event=>{
-    if(event.target.id==="userModalBackdrop")closeUserModal();
-  });
-
-  $("userEditForm").addEventListener("submit",async event=>{
-    event.preventDefault();
-    const button=$("userSave");
-    const feedback=$("userFormFeedback");
-    button.disabled=true;
-    button.textContent="MENYIMPAN...";
-
-    try{
-      const result=await callAPI({
-        action:"updateUser",
-        token:getToken(),
-        userId,
-        data:{
-          full_name:$("editFullName").value.trim(),
-          phone:$("editUserPhone").value.trim()
-        }
-      });
-
-      if(!result.success)throw new Error(result.message||"Gagal memperbarui pengguna.");
-
-      closeUserModal();
-      await loadUserTable();
-      showDashboardNotice("Data pengguna berhasil diperbarui.");
-    }catch(error){
-      feedback.textContent=error.message;
-      feedback.className="company-feedback error";
-      button.disabled=false;
-      button.textContent="Simpan Perubahan";
-    }
-  });
-}
-
-async function toggleUserStatus(userId){
-  const user=cachedUsers.find(u=>String(u.user_id)===String(userId));
-  if(!user)return;
-
-  const currentStatus=String(user.status||"").toUpperCase();
-  const newStatus=currentStatus==="ACTIVE"?"INACTIVE":"ACTIVE";
-
-  if(!confirm(`Ubah status akun ${user.username} menjadi ${newStatus}?`))return;
-
-  try{
-    const result=await callAPI({
-      action:"setUserStatus",
-      token:getToken(),
-      userId,
-      status:newStatus
-    });
-
-    if(!result.success)throw new Error(result.message||"Gagal mengubah status pengguna.");
-
-    await loadUserTable();
-    showDashboardNotice(`Status pengguna berhasil diubah menjadi ${newStatus}.`);
-  }catch(error){
-    alert(error.message);
-  }
-}
-
-/* =========================
-   DASHBOARD & PERUSAHAAN
-========================= */
 async function loadCompanies(){
   const select=$("companySelect");
   select.disabled=true;
   select.innerHTML='<option value="">Memuat perusahaan...</option>';
-
   try{
     const result=await callAPI({action:"listCompanies",token:getToken()});
     if(!result.success)throw new Error(result.message||"Gagal mengambil daftar perusahaan.");
-
     companies=(Array.isArray(result.data)?result.data:[]).filter(c=>String(c.status||"").toUpperCase()==="ACTIVE");
     select.innerHTML="";
-
     if(getRole()==="SUPER_ADMIN"){
-      const all=document.createElement("option");
-      all.value="";all.textContent="Semua Perusahaan";
-      select.appendChild(all);
+      const all=document.createElement("option");all.value="";all.textContent="Semua Perusahaan";select.appendChild(all);
     }else{
-      const choose=document.createElement("option");
-      choose.value="";choose.textContent="-- Pilih Perusahaan --";
-      select.appendChild(choose);
+      const choose=document.createElement("option");choose.value="";choose.textContent="-- Pilih Perusahaan --";select.appendChild(choose);
     }
-
     companies.forEach(company=>{
       const option=document.createElement("option");
       option.value=company.company_id;
       option.textContent=company.company_name+(company.factory_name?" - "+company.factory_name:"");
       select.appendChild(option);
     });
-
     if(getRole()==="SUPER_ADMIN"){
       selectedCompanyId="";
       select.value="";
@@ -886,45 +728,34 @@ async function loadCompanies(){
       const last=savedCompany();
       const exists=companies.some(c=>String(c.company_id)===String(last));
       if(exists){
-        selectedCompanyId=last;
-        select.value=last;
-        setTopCompany(activeCompanyName());
-        await loadDashboard();
+        selectedCompanyId=last;select.value=last;setTopCompany(activeCompanyName());await loadDashboard();
       }else{
-        selectedCompanyId="";
-        select.value="";
-        setTopCompany("Pilih perusahaan");
+        selectedCompanyId="";select.value="";setTopCompany("Pilih perusahaan");
         $("dashboardContent").classList.add("hidden");
         showDashboardNotice("Silakan pilih perusahaan untuk mulai melihat dashboard dan melakukan pekerjaan PM.");
       }
     }
   }catch(error){
     showDashboardNotice(error.message);
-  }finally{
-    select.disabled=false;
-  }
+  }finally{select.disabled=false;}
 }
-
 $("companySelect").addEventListener("change",async function(){
   selectedCompanyId=this.value;
-
   if(getRole()==="TECHNICIAN"){
-    if(selectedCompanyId)saveCompany(selectedCompanyId);
-    else saveCompany("");
+    if(selectedCompanyId)saveCompany(selectedCompanyId);else saveCompany("");
   }
-
   setTopCompany(selectedCompanyId?activeCompanyName():"Semua Perusahaan");
-
-  if(getRole()==="SUPER_ADMIN"&&!selectedCompanyId){
-    await loadDashboard();
-  }else if(selectedCompanyId){
-    await loadDashboard();
-  }else{
-    $("dashboardContent").classList.add("hidden");
-    showDashboardNotice("Silakan pilih perusahaan terlebih dahulu.");
-  }
+  const activeMenu=$("topTitle").textContent;
+  if(activeMenu==="Dashboard"){
+    if(getRole()==="SUPER_ADMIN"&&!selectedCompanyId) await loadDashboard();
+    else if(selectedCompanyId) await loadDashboard();
+    else {$("dashboardContent").classList.add("hidden");showDashboardNotice("Silakan pilih perusahaan terlebih dahulu.");}
+  }else if(activeMenu==="Kontrak / PO") await loadContracts();
+  else if(activeMenu==="Master Periode PM") await loadPeriods();
+  else if(activeMenu==="Laporan PM") await renderPMReports();
+  else if(activeMenu==="Log Aktivitas") await loadActivityLogs();
+  else if(activeMenu==="Setting App") await loadAppSettings();
 });
-
 function setDonut(elementId,counts){
   const total=counts.input+counts.progress+counts.close;
   const a=total?counts.input/total*360:0;
@@ -933,7 +764,6 @@ function setDonut(elementId,counts){
     ?`conic-gradient(#94a3b8 0deg ${a}deg,#e3a13b ${a}deg ${b}deg,#20a47d ${b}deg 360deg)`
     :"conic-gradient(#e8edf2 0deg 360deg)";
 }
-
 function updateGlobalDashboard(data){
   $("totalCompanies").textContent=formatNumber(data.total_companies);
   $("globalTotalAC").textContent=formatNumber(data.total_ac_units);
@@ -942,7 +772,6 @@ function updateGlobalDashboard(data){
   $("globalTargets").textContent=formatNumber(data.total_pm_targets);
   $("globalCompletion").textContent=(Number(data.completion_percentage)||0)+"%";
   $("globalCompletionBar").style.width=Math.max(0,Math.min(100,Number(data.completion_percentage)||0))+"%";
-
   const counts={input:Number(data.input)||0,progress:Number(data.progress)||0,close:Number(data.close)||0};
   $("globalChartTotal").textContent=formatNumber(counts.input+counts.progress+counts.close);
   $("globalInput").textContent=formatNumber(counts.input);
@@ -950,7 +779,6 @@ function updateGlobalDashboard(data){
   $("globalClose").textContent=formatNumber(counts.close);
   setDonut("globalDonut",counts);
 }
-
 function updateCompanyDashboard(data){
   $("companyDashboardTitle").textContent="Ringkasan "+activeCompanyName();
   $("companyPeriods").textContent=formatNumber(data.active_periods);
@@ -959,10 +787,8 @@ function updateCompanyDashboard(data){
   $("companyTargets").textContent=formatNumber(data.total_pm_targets);
   $("companyCompletion").textContent=(Number(data.completion_percentage)||0)+"%";
   $("companyCompletionBar").style.width=Math.max(0,Math.min(100,Number(data.completion_percentage)||0))+"%";
-
   const counts={input:Number(data.input)||0,progress:Number(data.progress)||0,close:Number(data.close)||0};
   const total=counts.input+counts.progress+counts.close;
-
   $("companyChartTotal").textContent=formatNumber(total);
   $("companyInput").textContent=formatNumber(counts.input);
   $("companyProgress").textContent=formatNumber(counts.progress);
@@ -971,38 +797,31 @@ function updateCompanyDashboard(data){
   $("companyProgressList").textContent=formatNumber(counts.progress);
   $("companyCloseList").textContent=formatNumber(counts.close);
   setDonut("companyDonut",counts);
-
   $("companyRecommendations").textContent="—";
   $("companyHelpdesk").textContent="—";
   $("dataIntegrationNote").classList.remove("hidden");
 }
-
 async function loadDashboard(){
   const role=getRole();
   if(role==="TECHNICIAN"&&!selectedCompanyId)return;
-
   if(role==="FACTORY_USER"&&!selectedCompanyId){
     showDashboardNotice("Akun Factory User belum terhubung dengan perusahaan.");
     return;
   }
-
   const requestId=++dashboardRequestId;
   hideDashboardNotice();
   $("dashboardContent").classList.add("hidden");
   $("dashboardLoading").classList.remove("hidden");
   $("globalSection").classList.add("hidden");
   $("companySection").classList.add("hidden");
-
   try{
     const request={action:"getDashboardSummary",token:getToken()};
     if(role==="TECHNICIAN"||role==="FACTORY_USER"||(role==="SUPER_ADMIN"&&selectedCompanyId)){
       request.companyId=selectedCompanyId;
     }
-
     const result=await callAPI(request);
     if(requestId!==dashboardRequestId)return;
     if(!result.success)throw new Error(result.message||"Gagal memuat dashboard.");
-
     const data=result.data||{};
     if(role==="SUPER_ADMIN"&&!selectedCompanyId){
       updateGlobalDashboard(data);
@@ -1021,18 +840,11 @@ async function loadDashboard(){
     if(requestId===dashboardRequestId)$("dashboardLoading").classList.add("hidden");
   }
 }
-
-/* =========================
-   SESSION & LOGIN
-========================= */
 function clearLocalSession(){
   signOut(firebaseAuth).catch(error=>console.warn("Firebase sign-out:",error));
   sessionStorage.removeItem("lvpm_token");
   sessionStorage.removeItem("lvpm_user");
-  currentUser=null;
-  selectedCompanyId="";
-  companies=[];
-  cachedUsers=[];
+  currentUser=null;selectedCompanyId="";companies=[];
   $("appScreen").classList.add("hidden");
   $("loginScreen").classList.remove("hidden");
   $("loginForm").reset();
@@ -1041,26 +853,16 @@ function clearLocalSession(){
   $("modulePlaceholder").classList.add("hidden");
   hideDashboardNotice();
 }
-
 async function checkSession(){
-  const token=getToken();
-  if(!token)return;
-
+  const token=getToken();if(!token)return;
   showLoginMessage("Memeriksa sesi pengguna...","success");
   try{
     const result=await callAPI({action:"getSession",token});
-    if(!result.success){
-      clearLocalSession();
-      showLoginMessage("Sesi berakhir. Silakan login kembali.");
-      return;
-    }
+    if(!result.success){clearLocalSession();showLoginMessage("Sesi berakhir. Silakan login kembali.");return;}
     sessionStorage.setItem("lvpm_user",JSON.stringify(result.user));
     showApplication(result.user);
-  }catch(error){
-    showLoginMessage("Tidak dapat memeriksa sesi: "+error.message);
-  }
+  }catch(error){showLoginMessage("Tidak dapat memeriksa sesi: "+error.message);}
 }
-
 function firebaseLoginError(error){
   const code=String(error?.code||"");
   if(code==="auth/invalid-credential"||code==="auth/invalid-login-credentials"||code==="auth/user-not-found"||code==="auth/wrong-password"){
@@ -1074,40 +876,55 @@ function firebaseLoginError(error){
 
 $("loginForm").addEventListener("submit",async event=>{
   event.preventDefault();
-
   const button=$("loginButton");
   const username=$("username").value.trim();
   const password=$("password").value;
-
   button.disabled=true;
   button.textContent="MEMERIKSA...";
   showLoginMessage("");
 
   const loginStart=performance.now();
-  let lookupMs=0,firebaseMs=0,tokenMs=0,gasMs=0;
+  let lookupMs=0;
+  let firebaseMs=0;
+  let tokenMs=0;
+  let gasMs=0;
 
   try{
+    // 1. Ambil email internal Firebase dari username melalui GAS.
     let stageStart=performance.now();
-    const lookup=await callAPI({action:"getFirebaseLoginEmail",username});
+    const lookup=await callAPI({
+      action:"getFirebaseLoginEmail",
+      username
+    });
     lookupMs=performance.now()-stageStart;
     console.info("[LOGIN TIMING] Lookup username: "+lookupMs.toFixed(0)+" ms");
-
     if(!lookup.success||!lookup.email){
       throw new Error(lookup.message||"Username atau password tidak sesuai.");
     }
 
+    // 2. Firebase memverifikasi password. Password tidak dikirim ke GAS.
     stageStart=performance.now();
-    const credential=await signInWithEmailAndPassword(firebaseAuth,lookup.email,password);
+    const credential=await signInWithEmailAndPassword(
+      firebaseAuth,
+      lookup.email,
+      password
+    );
     firebaseMs=performance.now()-stageStart;
     console.info("[LOGIN TIMING] Firebase password authentication: "+firebaseMs.toFixed(0)+" ms");
 
+    // 3. Ambil ID Token. Tanpa force refresh agar Firebase dapat memakai
+    // token yang masih berlaku dari cache; Firebase akan refresh bila perlu.
     stageStart=performance.now();
     const idToken=await credential.user.getIdToken();
     tokenMs=performance.now()-stageStart;
     console.info("[LOGIN TIMING] Get Firebase ID Token: "+tokenMs.toFixed(0)+" ms");
 
+    // 4. GAS memverifikasi ID Token dan membuat session aplikasi.
     stageStart=performance.now();
-    const result=await callAPI({action:"loginWithFirebase",idToken});
+    const result=await callAPI({
+      action:"loginWithFirebase",
+      idToken
+    });
     gasMs=performance.now()-stageStart;
     console.info("[LOGIN TIMING] GAS token verification + session: "+gasMs.toFixed(0)+" ms");
 
@@ -1116,11 +933,13 @@ $("loginForm").addEventListener("submit",async event=>{
       throw new Error(result.message||"Login aplikasi gagal.");
     }
 
+    // 5. Simpan session aplikasi GAS seperti alur login sebelumnya.
     sessionStorage.setItem("lvpm_token",result.token);
     sessionStorage.setItem("lvpm_user",JSON.stringify(result.user));
     showApplication(result.user);
 
     console.info("[LOGIN TIMING] TOTAL: "+(performance.now()-loginStart).toFixed(0)+" ms");
+
   }catch(error){
     console.error("[LOGIN TIMING] Login gagal setelah "+(performance.now()-loginStart).toFixed(0)+" ms",error);
     await signOut(firebaseAuth).catch(()=>{});
@@ -1131,26 +950,16 @@ $("loginForm").addEventListener("submit",async event=>{
     $("password").value="";
   }
 });
-
 $("logoutButton").addEventListener("click",async()=>{
-  const button=$("logoutButton");
-  button.disabled=true;
-  button.textContent="Memproses...";
-
+  const button=$("logoutButton");button.disabled=true;button.textContent="Memproses...";
   try{
     const result=await callAPI({action:"logout",token:getToken()});
     if(!result.success)throw new Error(result.message||"Logout gagal.");
     await signOut(firebaseAuth).catch(error=>console.warn("Firebase sign-out:",error));
-    clearLocalSession();
-    showLoginMessage("Logout berhasil.","success");
-  }catch(error){
-    showDashboardNotice(error.message);
-  }finally{
-    button.disabled=false;
-    button.textContent="↪  Logout";
-  }
+    clearLocalSession();showLoginMessage("Logout berhasil.","success");
+  }catch(error){showDashboardNotice(error.message);}
+  finally{button.disabled=false;button.textContent="↪  Logout";}
 });
-
 checkSession();
 </script>
 </body>
