@@ -359,9 +359,9 @@ const MENU_CONFIG = {
 };
 
 // =========================
- // BROWSER CACHE API
- // Cache hanya untuk permintaan baca; data dibatasi per sesi, akun, role,
- // perusahaan, dan action. Permintaan tulis selalu menuju GAS.
+// BROWSER CACHE API
+// Cache baca disimpan di memori browser + sessionStorage.
+// Memori menjadi cadangan jika sessionStorage penuh/tidak tersedia.
 const API_CACHE_TTL = {
   listCompanies: 5 * 60 * 1000,
   listUsers: 5 * 60 * 1000,
@@ -374,9 +374,9 @@ const API_CACHE_TTL = {
   listActivityLogs: 2 * 60 * 1000,
   listAppSettings: 5 * 60 * 1000
 };
+const apiMemoryCache = new Map();
 
 function apiCacheIdentity(data) {
-  // Token tidak disimpan di nama key; hanya fingerprint sederhana.
   const token = String(data.token || "");
   let hash = 2166136261;
   for (let i = 0; i < token.length; i++) {
@@ -387,7 +387,7 @@ function apiCacheIdentity(data) {
 }
 
 function apiCacheKey(data) {
-  return "lvpm_api_cache_v1_" + apiCacheIdentity(data) + "_" +
+  return "lvpm_api_cache_v2_" + apiCacheIdentity(data) + "_" +
     String(data.action || "") + "_" +
     encodeURIComponent(String(data.companyId || "")) + "_" +
     encodeURIComponent(String(data.periodId || "")) + "_" +
@@ -395,11 +395,13 @@ function apiCacheKey(data) {
 }
 
 function clearApiCache() {
+  apiMemoryCache.clear();
   try {
     const keys = [];
     for (let i = 0; i < sessionStorage.length; i++) {
       const key = sessionStorage.key(i);
-      if (key && key.indexOf("lvpm_api_cache_v1_") === 0) keys.push(key);
+      if (key && (key.indexOf("lvpm_api_cache_v1_") === 0 ||
+                  key.indexOf("lvpm_api_cache_v2_") === 0)) keys.push(key);
     }
     keys.forEach(key => sessionStorage.removeItem(key));
   } catch (error) {
@@ -412,13 +414,23 @@ async function callAPI(data) {
   const ttl = API_CACHE_TTL[action] || 0;
   const key = ttl ? apiCacheKey(data) : "";
 
-  // Gunakan cache yang masih berlaku untuk menu yang pernah dibuka.
   if (ttl && key) {
+    const memoryEntry = apiMemoryCache.get(key);
+    if (memoryEntry && Date.now() - memoryEntry.savedAt < ttl) {
+      console.info("[API CACHE HIT]", action, "MEMORY");
+      return memoryEntry.result;
+    }
+    if (memoryEntry) apiMemoryCache.delete(key);
+
     try {
       const saved = sessionStorage.getItem(key);
       if (saved) {
         const entry = JSON.parse(saved);
-        if (entry && Date.now() - entry.savedAt < ttl) return entry.result;
+        if (entry && Date.now() - entry.savedAt < ttl) {
+          apiMemoryCache.set(key, entry);
+          console.info("[API CACHE HIT]", action, "SESSION");
+          return entry.result;
+        }
         sessionStorage.removeItem(key);
       }
     } catch (error) {
@@ -426,27 +438,26 @@ async function callAPI(data) {
     }
   }
 
-  const response = await fetch(API_URL,{
-    method:"POST",
-    headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify(data)
+  const startedAt = performance.now();
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {"Content-Type": "text/plain;charset=utf-8"},
+    body: JSON.stringify(data)
   });
-  if(!response.ok) throw new Error("Server memberikan respons HTTP "+response.status);
+  if (!response.ok) throw new Error("Server memberikan respons HTTP " + response.status);
   const result = await response.json();
+  console.info("[API]", action, Math.round(performance.now() - startedAt) + " ms");
 
   if (ttl && key && result?.success) {
+    const entry = {savedAt: Date.now(), result};
+    apiMemoryCache.set(key, entry);
     try {
-      sessionStorage.setItem(key, JSON.stringify({
-        savedAt: Date.now(),
-        result: result
-      }));
+      sessionStorage.setItem(key, JSON.stringify(entry));
     } catch (error) {
-      // Jika penyimpanan penuh/nonaktif, aplikasi tetap berjalan normal.
-      console.warn("Cache API tidak dapat disimpan:", error);
+      console.warn("Cache sesi penuh/tidak tersedia; cache memori tetap digunakan.", error);
     }
   } else if (!ttl && result?.success &&
-      !["login", "loginWithFirebase", "getSession"].includes(action)) {
-    // Setelah operasi tulis berhasil, paksa menu mengambil data terbaru.
+      !["login", "loginWithFirebase", "getSession", "getFirebaseLoginEmail"].includes(action)) {
     clearApiCache();
   }
 
