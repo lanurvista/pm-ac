@@ -358,14 +358,99 @@ const MENU_CONFIG = {
   ]
 };
 
+// =========================
+ // BROWSER CACHE API
+ // Cache hanya untuk permintaan baca; data dibatasi per sesi, akun, role,
+ // perusahaan, dan action. Permintaan tulis selalu menuju GAS.
+const API_CACHE_TTL = {
+  listCompanies: 5 * 60 * 1000,
+  listUsers: 5 * 60 * 1000,
+  listACUnits: 5 * 60 * 1000,
+  listContracts: 5 * 60 * 1000,
+  listPeriods: 3 * 60 * 1000,
+  listMasterChecklist: 10 * 60 * 1000,
+  getDashboardSummary: 2 * 60 * 1000,
+  listPMReportData: 3 * 60 * 1000,
+  listActivityLogs: 2 * 60 * 1000,
+  listAppSettings: 5 * 60 * 1000
+};
+
+function apiCacheIdentity(data) {
+  // Token tidak disimpan di nama key; hanya fingerprint sederhana.
+  const token = String(data.token || "");
+  let hash = 2166136261;
+  for (let i = 0; i < token.length; i++) {
+    hash ^= token.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(36);
+}
+
+function apiCacheKey(data) {
+  return "lvpm_api_cache_v1_" + apiCacheIdentity(data) + "_" +
+    String(data.action || "") + "_" +
+    encodeURIComponent(String(data.companyId || "")) + "_" +
+    encodeURIComponent(String(data.periodId || "")) + "_" +
+    encodeURIComponent(JSON.stringify(data.filters || {}));
+}
+
+function clearApiCache() {
+  try {
+    const keys = [];
+    for (let i = 0; i < sessionStorage.length; i++) {
+      const key = sessionStorage.key(i);
+      if (key && key.indexOf("lvpm_api_cache_v1_") === 0) keys.push(key);
+    }
+    keys.forEach(key => sessionStorage.removeItem(key));
+  } catch (error) {
+    console.warn("Tidak dapat membersihkan cache API:", error);
+  }
+}
+
 async function callAPI(data) {
+  const action = String(data?.action || "");
+  const ttl = API_CACHE_TTL[action] || 0;
+  const key = ttl ? apiCacheKey(data) : "";
+
+  // Gunakan cache yang masih berlaku untuk menu yang pernah dibuka.
+  if (ttl && key) {
+    try {
+      const saved = sessionStorage.getItem(key);
+      if (saved) {
+        const entry = JSON.parse(saved);
+        if (entry && Date.now() - entry.savedAt < ttl) return entry.result;
+        sessionStorage.removeItem(key);
+      }
+    } catch (error) {
+      console.warn("Cache API tidak dapat dibaca:", error);
+    }
+  }
+
   const response = await fetch(API_URL,{
     method:"POST",
     headers:{"Content-Type":"text/plain;charset=utf-8"},
     body:JSON.stringify(data)
   });
   if(!response.ok) throw new Error("Server memberikan respons HTTP "+response.status);
-  return await response.json();
+  const result = await response.json();
+
+  if (ttl && key && result?.success) {
+    try {
+      sessionStorage.setItem(key, JSON.stringify({
+        savedAt: Date.now(),
+        result: result
+      }));
+    } catch (error) {
+      // Jika penyimpanan penuh/nonaktif, aplikasi tetap berjalan normal.
+      console.warn("Cache API tidak dapat disimpan:", error);
+    }
+  } else if (!ttl && result?.success &&
+      !["login", "loginWithFirebase", "getSession"].includes(action)) {
+    // Setelah operasi tulis berhasil, paksa menu mengambil data terbaru.
+    clearApiCache();
+  }
+
+  return result;
 }
 function getToken(){return sessionStorage.getItem("lvpm_token")}
 function getRole(){return String(currentUser?.role||"").toUpperCase()}
