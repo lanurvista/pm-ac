@@ -607,22 +607,57 @@ function renderACUnits(){
   loadACUnits();
 }
 async function loadACUnits(){
-  if (isSuperAdmin() && !selectedCompanyId) {
-  acUnits = [];
-  renderACUnits([]);
-  return;
-}
-  const area=$("moduleTableArea");if(!area)return;
-  if(getRole()==="TECHNICIAN"&&!selectedCompanyId){area.innerHTML='<div class="module-empty">Pilih perusahaan terlebih dahulu pada bagian atas.</div>';return;}
-  area.innerHTML='<div class="module-empty">Memuat data unit AC...</div>';
+  const area = $("moduleTableArea");
+  if(!area) return;
+
+  // SUPER_ADMIN wajib memilih perusahaan dari navbar
+  if(getRole() === "SUPER_ADMIN" && !selectedCompanyId){
+    cachedACUnits = [];
+    area.innerHTML = `
+      <div class="module-empty">
+        Silakan pilih perusahaan pada dropdown navbar
+        untuk menampilkan data AC.
+      </div>`;
+    return;
+  }
+
+  // TECHNICIAN wajib memilih perusahaan
+  if(getRole() === "TECHNICIAN" && !selectedCompanyId){
+    cachedACUnits = [];
+    area.innerHTML = `
+      <div class="module-empty">
+        Pilih perusahaan terlebih dahulu pada bagian atas.
+      </div>`;
+    return;
+  }
+
+  area.innerHTML = '<div class="module-empty">Memuat data unit AC...</div>';
+
   try{
-    const companyId=getRole()==="FACTORY_USER"?(currentUser?.company_id||""):selectedCompanyId||"";
-    const r=await callAPI({action:"listACUnits",token:getToken(),companyId});
-    if(!r.success)throw new Error(r.message||"Gagal memuat data unit AC.");
-    cachedACUnits=Array.isArray(r.data)?r.data:[];
+    const companyId = getRole() === "FACTORY_USER"
+      ? (currentUser?.company_id || "")
+      : selectedCompanyId;
+
+    const r = await callAPI({
+      action: "listACUnits",
+      token: getToken(),
+      companyId: companyId
+    });
+
+    if(!r.success){
+      throw new Error(r.message || "Gagal memuat data unit AC.");
+    }
+
+    cachedACUnits = Array.isArray(r.data) ? r.data : [];
     filterACUnits();
-  }catch(e){area.innerHTML=`<div class="module-empty error">${escapeCompanyText(e.message)}</div>`;}
+
+  }catch(e){
+    cachedACUnits = [];
+    area.innerHTML =
+      `<div class="module-empty error">${escapeCompanyText(e.message)}</div>`;
+  }
 }
+
 function filterACUnits(){
   const area=$("moduleTableArea");if(!area)return;
   const q=String($("acSearch")?.value||"").trim().toLowerCase();
