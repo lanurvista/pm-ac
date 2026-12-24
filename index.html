@@ -607,6 +607,11 @@ function renderACUnits(){
   loadACUnits();
 }
 async function loadACUnits(){
+  if (isSuperAdmin() && !selectedCompanyId) {
+  acUnits = [];
+  renderACUnits([]);
+  return;
+}
   const area=$("moduleTableArea");if(!area)return;
   if(getRole()==="TECHNICIAN"&&!selectedCompanyId){area.innerHTML='<div class="module-empty">Pilih perusahaan terlebih dahulu pada bagian atas.</div>';return;}
   area.innerHTML='<div class="module-empty">Memuat data unit AC...</div>';
