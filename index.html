@@ -985,7 +985,7 @@ function updateCompanyDashboard(data){
   $("companyHelpdesk").textContent="—";
   $("dataIntegrationNote").classList.remove("hidden");
 }
-async function loadDashboard(){
+async function loadDashboard(forceRefresh = false){
   const role=getRole();
   if(role==="TECHNICIAN"&&!selectedCompanyId)return;
   if(role==="FACTORY_USER"&&!selectedCompanyId){
@@ -1000,8 +1000,20 @@ async function loadDashboard(){
   $("companySection").classList.add("hidden");
   try{
     const request={action:"getDashboardSummary",token:getToken()};
-    if(role==="TECHNICIAN"||role==="FACTORY_USER"||(role==="SUPER_ADMIN"&&selectedCompanyId)){
-      request.companyId=selectedCompanyId;
+if(role==="TECHNICIAN"||role==="FACTORY_USER"||(role==="SUPER_ADMIN"&&selectedCompanyId)){
+  request.companyId=selectedCompanyId;
+}
+
+// Auto refresh: hapus cache dashboard agar mengambil data terbaru.
+if(forceRefresh){
+  const cacheKey=apiCacheKey(request);
+  apiMemoryCache.delete(cacheKey);
+  try{
+    sessionStorage.removeItem(cacheKey);
+  }catch(error){
+    console.warn("Cache dashboard tidak dapat dibersihkan:",error);
+  }
+const result=await callAPI(request);
     }
     const result=await callAPI(request);
     if(requestId!==dashboardRequestId)return;
@@ -1020,10 +1032,35 @@ async function loadDashboard(){
     $("dashboardContent").classList.remove("hidden");
   }catch(error){
     if(requestId===dashboardRequestId)showDashboardNotice(error.message);
-  }finally{
+    }finally{
     if(requestId===dashboardRequestId)$("dashboardLoading").classList.add("hidden");
   }
 }
+
+// AUTO REFRESH DASHBOARD SETIAP 60 DETIK
+setInterval(()=>{
+  if(!currentUser)return;
+
+  // Hanya berjalan ketika aplikasi sedang terbuka.
+  if($("appScreen").classList.contains("hidden"))return;
+
+  // Hanya memperbarui menu Dashboard.
+  if($("topTitle").textContent!=="Dashboard")return;
+
+  // Jangan menjalankan refresh ketika permintaan sebelumnya masih berlangsung.
+  if(!$("dashboardLoading").classList.contains("hidden"))return;
+
+  // Jangan mengambil data ketika tab browser tidak aktif.
+  if(document.visibilityState!=="visible")return;
+
+  // Pastikan perusahaan sudah dipilih untuk role terkait.
+  if((getRole()==="TECHNICIAN"||getRole()==="FACTORY_USER")&&!selectedCompanyId)return;
+
+  console.info("[AUTO REFRESH] Memperbarui dashboard...");
+  loadDashboard(true);
+
+},60000);
+
 function clearLocalSession(){
   signOut(firebaseAuth).catch(error=>console.warn("Firebase sign-out:",error));
   sessionStorage.removeItem("lvpm_token");
