@@ -699,7 +699,7 @@ async function loadContracts(){
     const r=await callAPI({action:"listContracts",token:getToken(),companyId:selectedCompanyId||""});if(!r.success)throw new Error(r.message||"Gagal memuat PO.");
     const rows=Array.isArray(r.data)?r.data:[];
     if(!rows.length){area.innerHTML='<div class="module-empty">Belum ada kontrak / PO.</div>';return;}
-    area.innerHTML=`<table class="module-table"><thead><tr><th>NO.</th><th>PERUSAHAAN</th><th>NOMOR PO</th><th>TANGGAL PO</th><th>MASA KONTRAK</th><th>PERIODE</th><th>NILAI</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>${rows.map((x,i)=>{const co=companies.find(c=>String(c.company_id)===String(x.company_id));return `<tr><td>${i+1}</td><td>${escapeCompanyText(co?.company_name||x.company_id)}</td><td><strong>${escapeCompanyText(x.po_number)}</strong><br><span class="muted">${escapeCompanyText(x.po_year||"")}</span></td><td>${dateValue(x.po_date)}</td><td>${dateValue(x.contract_start_date)} – ${dateValue(x.contract_end_date)}</td><td>${Number(x.total_periods)===4?"4 (Triwulan)":"1 (Tahunan)"}</td><td>${Number(x.contract_value||0).toLocaleString("id-ID")}</td><td>${moduleStatus(x.status)}</td><td><div class="module-actions"><button data-edit-contract="${escapeCompanyText(x.contract_id)}">Edit</button>${String(x.status).toUpperCase()==="ACTIVE"?`<button class="danger" data-contract-status="${escapeCompanyText(x.contract_id)}" data-status="COMPLETED">Selesaikan</button><button class="danger" data-contract-status="${escapeCompanyText(x.contract_id)}" data-status="CANCELLED">Batalkan</button>`:`<button class="activate" data-contract-status="${escapeCompanyText(x.contract_id)}" data-status="ACTIVE">Aktifkan</button>`}</div></td></tr>`;}).join("")}</tbody></table>`;
+    area.innerHTML=`<table class="module-table"><thead><tr><th>NO.</th><th>PERUSAHAAN</th><th>NOMOR PO</th><th>TANGGAL PO</th><th>MASA KONTRAK</th><th>PERIODE</th><th>NILAI</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>${rows.map((x,i)=>{const co=companies.find(c=>String(c.company_id)===String(x.company_id));return `<tr><td>${i+1}</td><td>${escapeCompanyText(co?.company_name||x.company_id)}</td><td><strong>${escapeCompanyText(x.po_number)}</strong><br><span class="muted">${escapeCompanyText(x.po_year||"")}</span></td><td>${dateValue(x.po_date)}</td><td>${dateValue(x.contract_start_date)} – ${dateValue(x.contract_end_date)}</td><td>${Number(x.total_periods)} Periode(${Number(x.total_periods)*3} Bulan)</td><td>${Number(x.contract_value||0).toLocaleString("id-ID")}</td><td>${moduleStatus(x.status)}</td><td><div class="module-actions"><button data-edit-contract="${escapeCompanyText(x.contract_id)}">Edit</button>${String(x.status).toUpperCase()==="ACTIVE"?`<button class="danger" data-contract-status="${escapeCompanyText(x.contract_id)}" data-status="COMPLETED">Selesaikan</button><button class="danger" data-contract-status="${escapeCompanyText(x.contract_id)}" data-status="CANCELLED">Batalkan</button>`:`<button class="activate" data-contract-status="${escapeCompanyText(x.contract_id)}" data-status="ACTIVE">Aktifkan</button>`}</div></td></tr>`;}).join("")}</tbody></table>`;
     area.querySelectorAll("[data-edit-contract]").forEach(b=>b.addEventListener("click",()=>showContractForm(rows.find(x=>String(x.contract_id)===b.dataset.editContract))));
     area.querySelectorAll("[data-contract-status]").forEach(b=>b.addEventListener("click",()=>changeContractStatus(b.dataset.contractStatus,b.dataset.status)));
   }catch(e){area.innerHTML=`<div class="module-empty error">${escapeCompanyText(e.message)}</div>`;}
@@ -712,8 +712,15 @@ function showContractForm(item=null){
     <div><label class="field-label">Tanggal PO *</label><input id="mPODate" type="date" required value="${dateInputValue(item?.po_date)}"></div>
     <div><label class="field-label">Tanggal Mulai *</label><input id="mStart" type="date" required value="${dateInputValue(item?.contract_start_date)}"></div>
     <div><label class="field-label">Tanggal Selesai *</label><input id="mEnd" type="date" required value="${dateInputValue(item?.contract_end_date)}"></div>
-    <div><label class="field-label">Jumlah Periode *</label><select id="mPeriods" required><option value="1" ${Number(item?.total_periods||1)===1?"selected":""}>1 Periode (Tahunan)</option><option value="4" ${Number(item?.total_periods)===4?"selected":""}>4 Periode (Triwulan)</option></select></div>
-    <div><label class="field-label">Nilai Kontrak</label><input id="mValue" type="number" min="0" step="1" value="${Number(item?.contract_value||0)}"></div>
+    <div>
+    <label class="field-label">Jumlah Periode *</label>
+    <select id="mPeriods" required>
+    <option value="1" ${Number(item?.total_periods||1)===1?"selected":""}>1 Periode (3 Bulan)</option>
+    <option value="2" ${Number(item?.total_periods)===2?"selected":""}>2 Periode (6 Bulan)</option>
+    <option value="3" ${Number(item?.total_periods)===3?"selected":""}>3 Periode (9 Bulan)</option>
+    <option value="4" ${Number(item?.total_periods)===4?"selected":""}>4 Periode (12 Bulan)</option>
+    </select>
+    </div>    <div><label class="field-label">Nilai Kontrak</label><input id="mValue" type="number" min="0" step="1" value="${Number(item?.contract_value||0)}"></div>
     <div class="full"><label class="field-label">Link / Referensi Dokumen PO</label><input id="mDoc" maxlength="1000" value="${escapeCompanyText(item?.po_document||"")}" placeholder="URL Google Drive (opsional)"></div>
     </div><div id="moduleFeedback" class="module-feedback"></div><div class="module-modal-actions"><button type="button" class="module-secondary" id="moduleCancel">Batal</button><button class="module-primary" id="moduleSave">${edit?"Simpan Perubahan":"Simpan PO"}</button></div></form>`;
   openModuleModal(edit?"Edit Kontrak / PO":"Tambah Kontrak / PO",body,async close=>{
@@ -728,27 +735,232 @@ async function changeContractStatus(id,status){if(!confirm("Ubah status PO menja
 /* =========================
    MASTER PERIODE PM
 ========================= */
+
 async function renderPeriods(){
-  moduleShell("Master Periode PM","Periode dibuat otomatis dari PO. PO tahunan menghasilkan empat periode; periode pertama aktif, berikutnya menunggu.");
+  moduleShell(
+    "Master Periode PM",
+    "Setiap periode berdurasi 3 bulan. Periode dibuat bertahap sesuai jumlah periode pada PO."
+  );
+
   await loadPeriods();
 }
+
+
 async function loadPeriods(){
-  const area=$("moduleTableArea");if(!area)return;area.innerHTML='<div class="module-empty">Memuat periode PM...</div>';
-  try{
-    const [pr,cr]=await Promise.all([callAPI({action:"listPeriods",token:getToken(),companyId:selectedCompanyId||""}),callAPI({action:"listContracts",token:getToken(),companyId:selectedCompanyId||""})]);
-    if(!pr.success)throw new Error(pr.message||"Gagal memuat periode.");if(!cr.success)throw new Error(cr.message||"Gagal memuat PO.");
-    const periods=Array.isArray(pr.data)?pr.data:[],contracts=Array.isArray(cr.data)?cr.data:[];
-    const rows=periods.slice().sort((a,b)=>String(a.company_id).localeCompare(String(b.company_id))||Number(a.period_number)-Number(b.period_number));
-    const noPeriods=contracts.filter(c=>String(c.status).toUpperCase()==="ACTIVE"&&!periods.some(p=>String(p.contract_id)===String(c.contract_id)));
-    let html='';
-    if(noPeriods.length){html+=`<div class="module-summary"><span><strong>${noPeriods.length}</strong> PO aktif belum dibuat periodenya</span>${noPeriods.map(c=>`<button class="module-primary" style="padding:7px 10px" data-generate-periods="${escapeCompanyText(c.contract_id)}">＋ Buat periode: ${escapeCompanyText(c.po_number)}</button>`).join("")}</div>`;}
-    if(!rows.length){area.innerHTML=html+'<div class="module-empty">Belum ada periode PM. Pastikan PO berstatus ACTIVE, lalu klik “Buat periode”.</div>';}
-    else{area.innerHTML=html+`<table class="module-table"><thead><tr><th>NO.</th><th>PERUSAHAAN</th><th>NOMOR PO</th><th>PERIODE</th><th>MULAI</th><th>SELESAI</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>${rows.map((x,i)=>{const c=contracts.find(v=>String(v.contract_id)===String(x.contract_id));const co=companies.find(v=>String(v.company_id)===String(x.company_id));return `<tr><td>${i+1}</td><td>${escapeCompanyText(co?.company_name||x.company_id)}</td><td>${escapeCompanyText(c?.po_number||"-")}</td><td><strong>${escapeCompanyText(x.period_name||("Periode "+x.period_number))}</strong></td><td>${dateValue(x.period_start_date)}</td><td>${dateValue(x.period_end_date)}</td><td>${moduleStatus(x.status)}</td><td><div class="module-actions"><select data-period-status="${escapeCompanyText(x.period_id)}" style="width:125px;padding:6px;font-size:9px"><option value="">Ubah status</option>${["ACTIVE","UPCOMING","COMPLETED","CANCELLED"].map(st=>`<option value="${st}" ${st===String(x.status).toUpperCase()?"disabled":""}>${st}</option>`).join("")}</select></div></td></tr>`;}).join("")}</tbody></table>`;}
-    area.querySelectorAll("[data-generate-periods]").forEach(b=>b.addEventListener("click",()=>generatePeriods(b.dataset.generatePeriods)));
-    area.querySelectorAll("[data-period-status]").forEach(sel=>sel.addEventListener("change",()=>{if(sel.value)changePeriodStatus(sel.dataset.periodStatus,sel.value);}));
-  }catch(e){area.innerHTML=`<div class="module-empty error">${escapeCompanyText(e.message)}</div>`;}
+  const area = $("moduleTableArea");
+
+  if(!area) return;
+
+  area.innerHTML = '<div class="module-empty">Memuat periode PM...</div>';
+
+  try {
+    const [pr, cr] = await Promise.all([
+      callAPI({
+        action: "listPeriods",
+        token: getToken(),
+        companyId: selectedCompanyId || ""
+      }),
+      callAPI({
+        action: "listContracts",
+        token: getToken(),
+        companyId: selectedCompanyId || ""
+      })
+    ]);
+
+    if(!pr.success) {
+      throw new Error(pr.message || "Gagal memuat periode.");
+    }
+
+    if(!cr.success) {
+      throw new Error(cr.message || "Gagal memuat PO.");
+    }
+
+    const periods = Array.isArray(pr.data) ? pr.data : [];
+    const contracts = Array.isArray(cr.data) ? cr.data : [];
+
+    const rows = periods.slice().sort((a,b) =>
+      String(a.company_id).localeCompare(String(b.company_id)) ||
+      Number(a.period_number) - Number(b.period_number)
+    );
+
+    // Hitung jumlah periode yang sudah dibuat untuk setiap PO.
+    const eligibleContracts = contracts.filter(contract => {
+      if(String(contract.status).toUpperCase() !== "ACTIVE") {
+        return false;
+      }
+
+      const total = Number(contract.total_periods || 0);
+
+      const created = periods.filter(period =>
+        String(period.contract_id) === String(contract.contract_id)
+      ).length;
+
+      return total >= 1 && total <= 4 && created < total;
+    });
+
+    let html = "";
+
+    if(eligibleContracts.length) {
+      html += `
+        <div class="module-summary">
+          <span>
+            <strong>${eligibleContracts.length}</strong>
+            PO masih memiliki periode yang belum dibuat
+          </span>
+          ${eligibleContracts.map(contract => {
+            const total = Number(contract.total_periods || 0);
+
+            const created = periods.filter(period =>
+              String(period.contract_id) === String(contract.contract_id)
+            ).length;
+
+            const next = created + 1;
+
+            return `
+              <button
+                class="module-primary"
+                style="padding:8px 11px"
+                data-generate-periods="${escapeCompanyText(contract.contract_id)}"
+                data-period-number="${next}"
+                data-period-total="${total}"
+                data-po-number="${escapeCompanyText(contract.po_number)}"
+              >
+                ＋ Buat Periode ${next}/${total} - PO ${escapeCompanyText(contract.po_number)}
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    if(!rows.length) {
+      area.innerHTML = html +
+        '<div class="module-empty">Belum ada periode PM. Pastikan PO berstatus ACTIVE, lalu buat periode pertama.</div>';
+    } else {
+      area.innerHTML = html + `
+        <table class="module-table">
+          <thead>
+            <tr>
+              <th>NO.</th>
+              <th>PERUSAHAAN</th>
+              <th>NOMOR PO</th>
+              <th>PERIODE</th>
+              <th>MULAI</th>
+              <th>SELESAI</th>
+              <th>STATUS</th>
+              <th>AKSI</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((x,i) => {
+              const contract = contracts.find(v =>
+                String(v.contract_id) === String(x.contract_id)
+              );
+
+              const company = companies.find(v =>
+                String(v.company_id) === String(x.company_id)
+              );
+
+              return `
+                <tr>
+                  <td>${i+1}</td>
+                  <td>${escapeCompanyText(company?.company_name || x.company_id)}</td>
+                  <td>${escapeCompanyText(contract?.po_number || "-")}</td>
+                  <td>
+                    <strong>${escapeCompanyText(x.period_name || ("Periode " + x.period_number))}</strong>
+                  </td>
+                  <td>${dateValue(x.period_start_date)}</td>
+                  <td>${dateValue(x.period_end_date)}</td>
+                  <td>${moduleStatus(x.status)}</td>
+                  <td>
+                    <div class="module-actions">
+                      <select
+                        data-period-status="${escapeCompanyText(x.period_id)}"
+                        style="width:125px;padding:6px;font-size:9px"
+                      >
+                        <option value="">Ubah status</option>
+                        ${["ACTIVE","UPCOMING","COMPLETED","CANCELLED"].map(st => `
+                          <option
+                            value="${st}"
+                            ${st === String(x.status).toUpperCase() ? "disabled" : ""}
+                          >${st}</option>
+                        `).join("")}
+                      </select>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    area.querySelectorAll("[data-generate-periods]").forEach(button => {
+      button.addEventListener("click", () => {
+        generatePeriods(
+          button.dataset.generatePeriods,
+          Number(button.dataset.periodNumber),
+          Number(button.dataset.periodTotal),
+          button.dataset.poNumber
+        );
+      });
+    });
+
+    area.querySelectorAll("[data-period-status]").forEach(select => {
+      select.addEventListener("change", () => {
+        if(select.value) {
+          changePeriodStatus(
+            select.dataset.periodStatus,
+            select.value
+          );
+        }
+      });
+    });
+
+  } catch(e) {
+    area.innerHTML =
+      `<div class="module-empty error">${escapeCompanyText(e.message)}</div>`;
+  }
 }
-async function generatePeriods(contractId){if(!confirm("Buat periode PM dan target seluruh AC aktif berdasarkan PO ini? Proses hanya dapat dilakukan satu kali."))return;try{const r=await callAPI({action:"createPeriodsForContract",token:getToken(),contractId});if(!r.success)throw new Error(r.message||"Gagal membuat periode.");await loadPeriods();showDashboardNotice(`${r.message} Total periode: ${r.total_periods}; target AC: ${r.total_targets}.`);}catch(e){alert(e.message);}}
+
+
+async function generatePeriods(contractId, nextNumber, totalPeriods, poNumber){
+  const confirmed = confirm(
+    "Buat Periode " + nextNumber + " dari " + totalPeriods +
+    " untuk PO " + poNumber + "?\n\n" +
+    "Durasi periode: 3 bulan.\n" +
+    "Target unit AC aktif akan dibuat berdasarkan data terbaru.\n\n" +
+    "Proses ini hanya membuat satu periode."
+  );
+
+  if(!confirmed) return;
+
+  try {
+    const r = await callAPI({
+      action: "createPeriodsForContract",
+      token: getToken(),
+      contractId
+    });
+
+    if(!r.success) {
+      throw new Error(r.message || "Gagal membuat periode.");
+    }
+
+    await loadPeriods();
+
+    showDashboardNotice(
+      r.message +
+      " Periode " + r.period_number +
+      " dari " + r.total_periods +
+      " berhasil dibuat. Total target AC: " +
+      r.total_targets + "."
+    );
+
+  } catch(e) {
+    alert(e.message);
+  }
+}
 async function changePeriodStatus(id,status){if(!confirm("Ubah status periode menjadi "+status+"?")){await loadPeriods();return;}try{const r=await callAPI({action:"setPeriodStatus",token:getToken(),periodId:id,status});if(!r.success)throw new Error(r.message);await loadPeriods();showDashboardNotice(r.message);}catch(e){alert(e.message);await loadPeriods();}}
 
 /* =========================
