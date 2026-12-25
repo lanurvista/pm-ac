@@ -1283,57 +1283,90 @@ function updateCompanyDashboard(data){
   $("companyHelpdesk").textContent="—";
   $("dataIntegrationNote").classList.remove("hidden");
 }
-async function loadDashboard(forceRefresh = false){
-  const role=getRole();
-  if(role==="TECHNICIAN"&&!selectedCompanyId)return;
-  if(role==="FACTORY_USER"&&!selectedCompanyId){
+
+async function loadDashboard(forceRefresh = false) {
+  const role = getRole();
+
+  if (role === "TECHNICIAN" && !selectedCompanyId) return;
+
+  if (role === "FACTORY_USER" && !selectedCompanyId) {
     showDashboardNotice("Akun Factory User belum terhubung dengan perusahaan.");
     return;
   }
-  const requestId=++dashboardRequestId;
+
+  const requestId = ++dashboardRequestId;
+
   hideDashboardNotice();
   $("dashboardContent").classList.add("hidden");
   $("dashboardLoading").classList.remove("hidden");
   $("globalSection").classList.add("hidden");
   $("companySection").classList.add("hidden");
-  try{
-    const request={action:"getDashboardSummary",token:getToken()};
-if(role==="TECHNICIAN"||role==="FACTORY_USER"||(role==="SUPER_ADMIN"&&selectedCompanyId)){
-  request.companyId=selectedCompanyId;
-}
 
-// Auto refresh: hapus cache dashboard agar mengambil data terbaru.
-if(forceRefresh){
-  const cacheKey=apiCacheKey(request);
-  apiMemoryCache.delete(cacheKey);
-  try{
-    sessionStorage.removeItem(cacheKey);
-  }catch(error){
-    console.warn("Cache dashboard tidak dapat dibersihkan:",error);
-  }
-const result=await callAPI(request);
+  try {
+    const request = {
+      action: "getDashboardSummary",
+      token: getToken()
+    };
+
+    if (
+      role === "TECHNICIAN" ||
+      role === "FACTORY_USER" ||
+      (role === "SUPER_ADMIN" && selectedCompanyId)
+    ) {
+      request.companyId = selectedCompanyId;
     }
-    const result=await callAPI(request);
-    if(requestId!==dashboardRequestId)return;
-    if(!result.success)throw new Error(result.message||"Gagal memuat dashboard.");
-    const data=result.data||{};
-    if(role==="SUPER_ADMIN"&&!selectedCompanyId){
+
+    // Hapus cache hanya jika refresh paksa.
+    if (forceRefresh) {
+      const cacheKey = apiCacheKey(request);
+      apiMemoryCache.delete(cacheKey);
+
+      try {
+        sessionStorage.removeItem(cacheKey);
+      } catch (error) {
+        console.warn("Cache dashboard tidak dapat dibersihkan:", error);
+      }
+    }
+
+    // API cukup dipanggil satu kali.
+    const result = await callAPI(request);
+
+    if (requestId !== dashboardRequestId) return;
+
+    if (!result.success) {
+      throw new Error(result.message || "Gagal memuat dashboard.");
+    }
+
+    const data = result.data || {};
+
+    if (role === "SUPER_ADMIN" && !selectedCompanyId) {
       updateGlobalDashboard(data);
       $("globalSection").classList.remove("hidden");
       $("topPicker").classList.remove("hidden");
       setTopCompany("Semua Perusahaan");
-    }else{
+    } else {
       updateCompanyDashboard(data);
       $("companySection").classList.remove("hidden");
-      if(role==="SUPER_ADMIN")$("topPicker").classList.remove("hidden");
+
+      if (role === "SUPER_ADMIN") {
+        $("topPicker").classList.remove("hidden");
+      }
     }
+
     $("dashboardContent").classList.remove("hidden");
-  }catch(error){
-    if(requestId===dashboardRequestId)showDashboardNotice(error.message);
-    }finally{
-    if(requestId===dashboardRequestId)$("dashboardLoading").classList.add("hidden");
+
+  } catch (error) {
+    if (requestId === dashboardRequestId) {
+      showDashboardNotice(error.message);
+    }
+
+  } finally {
+    if (requestId === dashboardRequestId) {
+      $("dashboardLoading").classList.add("hidden");
+    }
   }
 }
+
 
 // AUTO REFRESH DASHBOARD SETIAP 60 DETIK
 setInterval(()=>{
