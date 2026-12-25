@@ -693,17 +693,124 @@ async function renderContracts(){
   $("addContractButton").addEventListener("click",()=>showContractForm());
   await loadContracts();
 }
+  
 async function loadContracts(){
-  const area=$("moduleTableArea");if(!area)return;area.innerHTML='<div class="module-empty">Memuat data kontrak...</div>';
-  try{
-    const r=await callAPI({action:"listContracts",token:getToken(),companyId:selectedCompanyId||""});if(!r.success)throw new Error(r.message||"Gagal memuat PO.");
-    const rows=Array.isArray(r.data)?r.data:[];
-    if(!rows.length){area.innerHTML='<div class="module-empty">Belum ada kontrak / PO.</div>';return;}
-    area.innerHTML=`<table class="module-table"><thead><tr><th>NO.</th><th>PERUSAHAAN</th><th>NOMOR PO</th><th>TANGGAL PO</th><th>MASA KONTRAK</th><th>PERIODE</th><th>NILAI</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>${rows.map((x,i)=>{const co=companies.find(c=>String(c.company_id)===String(x.company_id));return `<tr><td>${i+1}</td><td>${escapeCompanyText(co?.company_name||x.company_id)}</td><td><strong>${escapeCompanyText(x.po_number)}</strong><br><span class="muted">${escapeCompanyText(x.po_year||"")}</span></td><td>${dateValue(x.po_date)}</td><td>${dateValue(x.contract_start_date)} – ${dateValue(x.contract_end_date)}</td><td>${Number(x.total_periods)} Periode(${Number(x.total_periods)*3} Bulan)</td><td>${Number(x.contract_value||0).toLocaleString("id-ID")}</td><td>${moduleStatus(x.status)}</td><td><div class="module-actions"><button data-edit-contract="${escapeCompanyText(x.contract_id)}">Edit</button>${String(x.status).toUpperCase()==="ACTIVE"?`<button class="danger" data-contract-status="${escapeCompanyText(x.contract_id)}" data-status="COMPLETED">Selesaikan</button><button class="danger" data-contract-status="${escapeCompanyText(x.contract_id)}" data-status="CANCELLED">Batalkan</button>`:`<button class="activate" data-contract-status="${escapeCompanyText(x.contract_id)}" data-status="ACTIVE">Aktifkan</button>`}</div></td></tr>`;}).join("")}</tbody></table>`;
-    area.querySelectorAll("[data-edit-contract]").forEach(b=>b.addEventListener("click",()=>showContractForm(rows.find(x=>String(x.contract_id)===b.dataset.editContract))));
-    area.querySelectorAll("[data-contract-status]").forEach(b=>b.addEventListener("click",()=>changeContractStatus(b.dataset.contractStatus,b.dataset.status)));
-  }catch(e){area.innerHTML=`<div class="module-empty error">${escapeCompanyText(e.message)}</div>`;}
+  const area = $("moduleTableArea");
+  if(!area) return;
+
+  area.innerHTML = '<div class="module-empty">Memuat data kontrak...</div>';
+
+  try {
+    const r = await callAPI({
+      action: "listContracts",
+      token: getToken(),
+      companyId: selectedCompanyId || ""
+    });
+
+    if(!r.success){
+      throw new Error(r.message || "Gagal memuat PO.");
+    }
+
+    const rows = Array.isArray(r.data) ? r.data : [];
+
+    if(!rows.length){
+      area.innerHTML = '<div class="module-empty">Belum ada kontrak / PO.</div>';
+      return;
+    }
+
+    area.innerHTML = `
+      <table class="module-table">
+        <thead>
+          <tr>
+            <th>NO.</th>
+            <th>PERUSAHAAN</th>
+            <th>NOMOR PO</th>
+            <th>TANGGAL PO</th>
+            <th>MASA KONTRAK</th>
+            <th>PERIODE</th>
+            <th>NILAI</th>
+            <th>STATUS</th>
+            <th>AKSI</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map((x,i) => {
+            const co = companies.find(c =>
+              String(c.company_id) === String(x.company_id)
+            );
+
+            const status = String(x.status || "").toUpperCase();
+
+            return `
+              <tr>
+                <td>${i+1}</td>
+                <td>${escapeCompanyText(co?.company_name || x.company_id)}</td>
+                <td>
+                  <strong>${escapeCompanyText(x.po_number)}</strong><br>
+                  <span class="muted">${escapeCompanyText(x.po_year || "")}</span>
+                </td>
+                <td>${dateValue(x.po_date)}</td>
+                <td>
+                  ${dateValue(x.contract_start_date)}
+                  –
+                  ${dateValue(x.contract_end_date)}
+                </td>
+                <td>
+                  ${Number(x.total_periods)}
+                  Periode (${Number(x.total_periods)*3} Bulan)
+                </td>
+                <td>${Number(x.contract_value || 0).toLocaleString("id-ID")}</td>
+                <td>${moduleStatus(status)}</td>
+                <td>
+                  <div class="module-actions">
+                    <button
+                      data-edit-contract="${escapeCompanyText(x.contract_id)}"
+                    >Edit</button>
+
+                    ${status === "ACTIVE" ? `
+                      <button
+                        class="danger"
+                        data-contract-status="${escapeCompanyText(x.contract_id)}"
+                        data-status="CANCELLED"
+                      >Batalkan</button>
+                    ` : ""}
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    `;
+
+    area.querySelectorAll("[data-edit-contract]").forEach(button => {
+      button.addEventListener("click", () => {
+        showContractForm(
+          rows.find(x =>
+            String(x.contract_id) === button.dataset.editContract
+          )
+        );
+      });
+    });
+
+    area.querySelectorAll("[data-contract-status]").forEach(button => {
+      button.addEventListener("click", () => {
+        changeContractStatus(
+          button.dataset.contractStatus,
+          button.dataset.status
+        );
+      });
+    });
+
+  } catch(e) {
+    area.innerHTML = `
+      <div class="module-empty error">
+        ${escapeCompanyText(e.message)}
+      </div>
+    `;
+  }
 }
+
 function showContractForm(item=null){
   const edit=!!item;const selected=item?.company_id||selectedCompanyId||"";
   const body=`<form id="moduleForm"><div class="module-form-grid">
@@ -746,6 +853,7 @@ async function renderPeriods(){
 }
 
 
+
 async function loadPeriods(){
   const area = $("moduleTableArea");
 
@@ -767,11 +875,11 @@ async function loadPeriods(){
       })
     ]);
 
-    if(!pr.success) {
+    if(!pr.success){
       throw new Error(pr.message || "Gagal memuat periode.");
     }
 
-    if(!cr.success) {
+    if(!cr.success){
       throw new Error(cr.message || "Gagal memuat PO.");
     }
 
@@ -783,9 +891,9 @@ async function loadPeriods(){
       Number(a.period_number) - Number(b.period_number)
     );
 
-    // Hitung jumlah periode yang sudah dibuat untuk setiap PO.
+    // Cari PO aktif yang masih memiliki periode belum dibuat.
     const eligibleContracts = contracts.filter(contract => {
-      if(String(contract.status).toUpperCase() !== "ACTIVE") {
+      if(String(contract.status).toUpperCase() !== "ACTIVE"){
         return false;
       }
 
@@ -800,13 +908,14 @@ async function loadPeriods(){
 
     let html = "";
 
-    if(eligibleContracts.length) {
+    if(eligibleContracts.length){
       html += `
         <div class="module-summary">
           <span>
             <strong>${eligibleContracts.length}</strong>
             PO masih memiliki periode yang belum dibuat
           </span>
+
           ${eligibleContracts.map(contract => {
             const total = Number(contract.total_periods || 0);
 
@@ -833,7 +942,7 @@ async function loadPeriods(){
       `;
     }
 
-    if(!rows.length) {
+    if(!rows.length){
       area.innerHTML = html +
         '<div class="module-empty">Belum ada periode PM. Pastikan PO berstatus ACTIVE, lalu buat periode pertama.</div>';
     } else {
@@ -848,9 +957,9 @@ async function loadPeriods(){
               <th>MULAI</th>
               <th>SELESAI</th>
               <th>STATUS</th>
-              <th>AKSI</th>
             </tr>
           </thead>
+
           <tbody>
             ${rows.map((x,i) => {
               const contract = contracts.find(v =>
@@ -867,27 +976,13 @@ async function loadPeriods(){
                   <td>${escapeCompanyText(company?.company_name || x.company_id)}</td>
                   <td>${escapeCompanyText(contract?.po_number || "-")}</td>
                   <td>
-                    <strong>${escapeCompanyText(x.period_name || ("Periode " + x.period_number))}</strong>
+                    <strong>
+                      ${escapeCompanyText(x.period_name || ("Periode " + x.period_number))}
+                    </strong>
                   </td>
                   <td>${dateValue(x.period_start_date)}</td>
                   <td>${dateValue(x.period_end_date)}</td>
                   <td>${moduleStatus(x.status)}</td>
-                  <td>
-                    <div class="module-actions">
-                      <select
-                        data-period-status="${escapeCompanyText(x.period_id)}"
-                        style="width:125px;padding:6px;font-size:9px"
-                      >
-                        <option value="">Ubah status</option>
-                        ${["ACTIVE","UPCOMING","COMPLETED","CANCELLED"].map(st => `
-                          <option
-                            value="${st}"
-                            ${st === String(x.status).toUpperCase() ? "disabled" : ""}
-                          >${st}</option>
-                        `).join("")}
-                      </select>
-                    </div>
-                  </td>
                 </tr>
               `;
             }).join("")}
@@ -896,6 +991,7 @@ async function loadPeriods(){
       `;
     }
 
+    // Tombol pembuatan periode tetap berfungsi.
     area.querySelectorAll("[data-generate-periods]").forEach(button => {
       button.addEventListener("click", () => {
         generatePeriods(
@@ -907,20 +1003,12 @@ async function loadPeriods(){
       });
     });
 
-    area.querySelectorAll("[data-period-status]").forEach(select => {
-      select.addEventListener("change", () => {
-        if(select.value) {
-          changePeriodStatus(
-            select.dataset.periodStatus,
-            select.value
-          );
-        }
-      });
-    });
-
   } catch(e) {
-    area.innerHTML =
-      `<div class="module-empty error">${escapeCompanyText(e.message)}</div>`;
+    area.innerHTML = `
+      <div class="module-empty error">
+        ${escapeCompanyText(e.message)}
+      </div>
+    `;
   }
 }
 
@@ -960,8 +1048,6 @@ async function generatePeriods(contractId, nextNumber, totalPeriods, poNumber){
   } catch(e) {
     alert(e.message);
   }
-}
-async function changePeriodStatus(id,status){if(!confirm("Ubah status periode menjadi "+status+"?")){await loadPeriods();return;}try{const r=await callAPI({action:"setPeriodStatus",token:getToken(),periodId:id,status});if(!r.success)throw new Error(r.message);await loadPeriods();showDashboardNotice(r.message);}catch(e){alert(e.message);await loadPeriods();}}
 
 /* =========================
    MASTER CHECKLIST PM
