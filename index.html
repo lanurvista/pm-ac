@@ -1334,25 +1334,6 @@ async function generatePeriods(contractId, nextNumber, totalPeriods, poNumber){
 }
 
 /* =========================
-   MASTER CHECKLIST PM
-========================= */
-async function renderMasterChecklist(){
-  moduleShell("Master Checklist PM","Kelola item pemeriksaan yang digunakan teknisi saat pelaksanaan PM.",'<button class="module-primary" id="addChecklistButton">＋ Tambah Item</button>');
-  $("addChecklistButton").addEventListener("click",()=>showChecklistForm());await loadMasterChecklist();
-}
-async function loadMasterChecklist(){
-  const area=$("moduleTableArea");if(!area)return;area.innerHTML='<div class="module-empty">Memuat master checklist...</div>';
-  try{const r=await callAPI({action:"listMasterChecklist",token:getToken()});if(!r.success)throw new Error(r.message||"Gagal memuat checklist.");const rows=Array.isArray(r.data)?r.data:[];if(!rows.length){area.innerHTML='<div class="module-empty">Belum ada item checklist.</div>';return;}
-    area.innerHTML=`<table class="module-table"><thead><tr><th>NO.</th><th>URUTAN</th><th>NAMA ITEM CHECKLIST</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>${rows.map((x,i)=>`<tr><td>${i+1}</td><td>${Number(x.item_order||0)}</td><td><strong>${escapeCompanyText(x.item_name)}</strong></td><td>${moduleStatus(x.is_active?"ACTIVE":"INACTIVE")}</td><td><div class="module-actions"><button data-edit-check="${escapeCompanyText(x.checklist_id)}">Edit</button><button class="${x.is_active?"danger":"activate"}" data-check-status="${escapeCompanyText(x.checklist_id)}" data-active="${x.is_active?"false":"true"}">${x.is_active?"Nonaktifkan":"Aktifkan"}</button></div></td></tr>`).join("")}</tbody></table>`;
-    area.querySelectorAll("[data-edit-check]").forEach(b=>b.addEventListener("click",()=>showChecklistForm(rows.find(x=>String(x.checklist_id)===b.dataset.editCheck))));
-    area.querySelectorAll("[data-check-status]").forEach(b=>b.addEventListener("click",()=>changeChecklistStatus(b.dataset.checkStatus,b.dataset.active==="true")));
-  }catch(e){area.innerHTML=`<div class="module-empty error">${escapeCompanyText(e.message)}</div>`;}
-}
-function showChecklistForm(item=null){const edit=!!item;const body=`<form id="moduleForm"><label class="field-label">Nama Item Checklist *</label><input id="mItemName" required maxlength="200" value="${escapeCompanyText(item?.item_name||"")}"><label class="field-label">Urutan *</label><input id="mItemOrder" type="number" min="1" step="1" required value="${Number(item?.item_order||1)}"><div id="moduleFeedback" class="module-feedback"></div><div class="module-modal-actions"><button type="button" class="module-secondary" id="moduleCancel">Batal</button><button class="module-primary" id="moduleSave">${edit?"Simpan Perubahan":"Tambah Item"}</button></div></form>`;
-  openModuleModal(edit?"Edit Item Checklist":"Tambah Item Checklist",body,async close=>{const btn=$("moduleSave");btn.disabled=true;try{const data={item_name:$("mItemName").value.trim(),item_order:Number($("mItemOrder").value)};const r=await callAPI(edit?{action:"updateChecklistItem",token:getToken(),checklistId:item.checklist_id,data}:{action:"createChecklistItem",token:getToken(),itemName:data.item_name,itemOrder:data.item_order});if(!r.success)throw new Error(r.message||"Gagal menyimpan item.");close();await loadMasterChecklist();showDashboardNotice(r.message);}catch(e){moduleFeedback(e.message);btn.disabled=false;}});$("moduleCancel").addEventListener("click",()=>$("moduleModalRoot").innerHTML="");}
-async function changeChecklistStatus(id,isActive){if(!confirm((isActive?"Aktifkan":"Nonaktifkan")+" item checklist ini?"))return;try{const r=await callAPI({action:"setChecklistItemStatus",token:getToken(),checklistId:id,isActive});if(!r.success)throw new Error(r.message);await loadMasterChecklist();showDashboardNotice(r.message);}catch(e){alert(e.message);}}
-
-/* =========================
    LAPORAN PM
 ========================= */
 async function renderPMReports(){
