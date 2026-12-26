@@ -591,7 +591,290 @@ function openModuleModal(title,body,onSubmit){
 }
 function moduleFeedback(message,isError=true){const el=$("moduleFeedback");if(el){el.textContent=message;el.className="module-feedback "+(isError?"error":"success");}}
 
+/* =========================
+   MASTER CHECKLIST PM
+========================= */
 
+let cachedMasterChecklist = [];
+
+function renderMasterChecklist() {
+  moduleShell(
+    "Master Checklist PM",
+    "Kelola item pemeriksaan Indoor dan Outdoor, jenis hasil, serta satuan pengukuran.",
+    '<button class="module-primary" id="addChecklistButton">＋ Tambah Item Checklist</button>'
+  );
+
+  $("addChecklistButton").addEventListener("click", () => {
+    showChecklistForm();
+  });
+
+  loadMasterChecklist();
+}
+
+async function loadMasterChecklist() {
+  const area = $("moduleTableArea");
+  if (!area) return;
+
+  area.innerHTML = '<div class="module-empty">Memuat master checklist...</div>';
+
+  try {
+    const r = await callAPI({
+      action: "listMasterChecklist",
+      token: getToken()
+    });
+
+    if (!r.success) {
+      throw new Error(r.message || "Gagal memuat master checklist.");
+    }
+
+    cachedMasterChecklist = Array.isArray(r.data) ? r.data : [];
+
+    if (!cachedMasterChecklist.length) {
+      area.innerHTML = '<div class="module-empty">Belum ada item checklist aktif.</div>';
+      return;
+    }
+
+    area.innerHTML = `
+      <table class="module-table">
+        <thead>
+          <tr>
+            <th>NO.</th>
+            <th>URUTAN</th>
+            <th>NAMA ITEM</th>
+            <th>BAGIAN</th>
+            <th>JENIS HASIL</th>
+            <th>SATUAN</th>
+            <th>AKSI</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${cachedMasterChecklist.map((item, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${Number(item.item_order || 0)}</td>
+              <td><strong>${escapeCompanyText(item.item_name)}</strong></td>
+              <td>${escapeCompanyText(item.work_section || "-")}</td>
+              <td>${item.result_type === "MANUAL" ? "MANUAL" : "OK / NO"}</td>
+              <td>${item.result_type === "MANUAL" ? escapeCompanyText(item.unit || "-") : "-"}</td>
+              <td>
+                <div class="module-actions">
+                  <button type="button" data-edit-check="${escapeCompanyText(item.checklist_id)}">Edit</button>
+                  <button
+                    type="button"
+                    class="danger"
+                    data-disable-check="${escapeCompanyText(item.checklist_id)}"
+                  >Nonaktifkan</button>
+                </div>
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+      <div class="module-info">
+        Total ${cachedMasterChecklist.length} item checklist aktif.
+      </div>
+    `;
+
+    area.querySelectorAll("[data-edit-check]").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = cachedMasterChecklist.find(
+          x => String(x.checklist_id) === button.dataset.editCheck
+        );
+
+        if (item) showChecklistForm(item);
+      });
+    });
+
+    area.querySelectorAll("[data-disable-check]").forEach(button => {
+      button.addEventListener("click", () => {
+        changeChecklistStatus(button.dataset.disableCheck, false);
+      });
+    });
+
+  } catch (e) {
+    area.innerHTML = `
+      <div class="module-empty error">
+        ${escapeCompanyText(e.message)}
+      </div>
+    `;
+  }
+}
+
+function showChecklistForm(item = null) {
+  const edit = !!item;
+
+  const section = item?.work_section || "INDOOR";
+  const type = item?.result_type || "OK_NO";
+  const unit = item?.unit || "°C";
+
+  const units = ["°C", "PSI", "A", "V", "Bar", "RPM", "%", "Hz", "-"];
+
+  const unitOptions = units.map(value => `
+    <option value="${value}" ${unit === value ? "selected" : ""}>
+      ${value === "-" ? "Tanpa satuan (-)" : value}
+    </option>
+  `).join("");
+
+  const body = `
+    <form id="moduleForm">
+      <div class="module-form-grid">
+
+        <div class="full">
+          <label class="field-label">Nama Item Checklist *</label>
+          <input
+            id="mItemName"
+            required
+            maxlength="200"
+            value="${escapeCompanyText(item?.item_name || "")}"
+          >
+        </div>
+
+        <div>
+          <label class="field-label">Bagian Pemeriksaan *</label>
+          <select id="mWorkSection" required>
+            <option value="INDOOR" ${section === "INDOOR" ? "selected" : ""}>INDOOR</option>
+            <option value="OUTDOOR" ${section === "OUTDOOR" ? "selected" : ""}>OUTDOOR</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field-label">Urutan *</label>
+          <input
+            id="mItemOrder"
+            type="number"
+            min="1"
+            step="1"
+            required
+            value="${Number(item?.item_order || 1)}"
+          >
+        </div>
+
+        <div class="full">
+          <label class="field-label">Jenis Hasil Pemeriksaan *</label>
+          <select id="mResultType" required>
+            <option value="OK_NO" ${type === "OK_NO" ? "selected" : ""}>OK / NO</option>
+            <option value="MANUAL" ${type === "MANUAL" ? "selected" : ""}>MANUAL (Pengukuran)</option>
+          </select>
+        </div>
+
+        <div class="full ${type === "MANUAL" ? "" : "hidden"}" id="mUnitWrap">
+          <label class="field-label">Satuan Pengukuran *</label>
+          <select id="mUnit">
+            ${unitOptions}
+          </select>
+        </div>
+
+      </div>
+
+      <div id="moduleFeedback" class="module-feedback"></div>
+
+      <div class="module-modal-actions">
+        <button type="button" class="module-secondary" id="moduleCancel">Batal</button>
+        <button type="submit" class="module-primary" id="moduleSave">
+          ${edit ? "Simpan Perubahan" : "Tambah Item"}
+        </button>
+      </div>
+    </form>
+  `;
+
+  openModuleModal(
+    edit ? "Edit Item Checklist" : "Tambah Item Checklist",
+    body,
+    async close => {
+      const button = $("moduleSave");
+      button.disabled = true;
+
+      try {
+        const resultType = $("mResultType").value;
+
+        const data = {
+          item_name: $("mItemName").value.trim(),
+          item_order: Number($("mItemOrder").value),
+          work_section: $("mWorkSection").value,
+          result_type: resultType,
+          unit: resultType === "MANUAL" ? $("mUnit").value : ""
+        };
+
+        if (!data.item_name) {
+          throw new Error("Nama item checklist wajib diisi.");
+        }
+
+        if (!Number.isInteger(data.item_order) || data.item_order < 1) {
+          throw new Error("Urutan checklist tidak valid.");
+        }
+
+        const r = edit
+          ? await callAPI({
+              action: "updateChecklistItem",
+              token: getToken(),
+              checklistId: item.checklist_id,
+              data: data
+            })
+          : await callAPI({
+              action: "createChecklistItem",
+              token: getToken(),
+              item_name: data.item_name,
+              item_order: data.item_order,
+              work_section: data.work_section,
+              result_type: data.result_type,
+              unit: data.unit
+            });
+
+        if (!r.success) {
+          throw new Error(r.message || "Gagal menyimpan checklist.");
+        }
+
+        close();
+        await loadMasterChecklist();
+        showDashboardNotice(r.message || "Master checklist berhasil disimpan.");
+
+      } catch (e) {
+        moduleFeedback(e.message);
+        button.disabled = false;
+      }
+    }
+  );
+
+  $("moduleCancel").addEventListener("click", () => {
+    $("moduleModalRoot").innerHTML = "";
+  });
+
+  $("mResultType").addEventListener("change", () => {
+    const manual = $("mResultType").value === "MANUAL";
+
+    $("mUnitWrap").classList.toggle("hidden", !manual);
+    $("mUnit").required = manual;
+  });
+
+  $("mUnit").required = type === "MANUAL";
+}
+
+async function changeChecklistStatus(id, isActive) {
+  const actionText = isActive ? "mengaktifkan" : "menonaktifkan";
+
+  if (!confirm("Yakin ingin " + actionText + " item checklist ini?")) {
+    return;
+  }
+
+  try {
+    const r = await callAPI({
+      action: "setChecklistItemStatus",
+      token: getToken(),
+      checklistId: id,
+      is_active: isActive
+    });
+
+    if (!r.success) {
+      throw new Error(r.message || "Gagal mengubah status checklist.");
+    }
+
+    await loadMasterChecklist();
+    showDashboardNotice(r.message || "Status checklist berhasil diperbarui.");
+
+  } catch (e) {
+    alert(e.message);
+  }
+}
 /* =========================
    DATA MASTER AC
 ========================= */
