@@ -533,6 +533,7 @@ function navigateMenu(name){
   if(name==="Master Periode PM" && getRole()==="SUPER_ADMIN"){renderPeriods();return;}
   if(name==="Periode" && (getRole()==="TECHNICIAN" || getRole()==="FACTORY_USER")){renderPeriods();return;}
   if(name==="Master Checklist PM" && getRole()==="SUPER_ADMIN"){renderMasterChecklist();return;}
+  if(name==="Checklist / Pelaksanaan PM" && getRole()==="TECHNICIAN"){ renderChecklist();return;}
   if(name==="Laporan PM"){renderPMReports();return;}
   if(name==="Log Aktivitas" && getRole()==="SUPER_ADMIN"){renderActivityLogs();return;}
   if(name==="Setting App" && getRole()==="SUPER_ADMIN"){renderAppSettings();return;}
@@ -555,7 +556,23 @@ function navigateMenu(name){
   };
   $("modulePlaceholder").textContent=(descriptions[name]||"Modul ini akan diaktifkan pada tahap pengembangan berikutnya.")+" Tampilan dan integrasi modul ini akan dikembangkan pada tahap berikutnya.";
 }
+function renderChecklist(){
+  $("modulePlaceholder").classList.remove("empty-state");
 
+  $("modulePlaceholder").innerHTML = `
+    <div class="section-header">
+      <div>
+        <h2>Checklist / Pelaksanaan PM</h2>
+        <p>Pemeriksaan dan pencatatan pekerjaan preventive maintenance AC.</p>
+      </div>
+    </div>
+
+    <div class="card" style="padding:20px;">
+      <h3>Pelaksanaan Preventive Maintenance</h3>
+      <p>Halaman checklist PM siap dikembangkan.</p>
+    </div>
+  `;
+}
 /* =========================
    MANAGEMENT USER
 ========================= */
