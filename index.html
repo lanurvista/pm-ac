@@ -551,6 +551,7 @@ function navigateMenu(name){
   };
   $("modulePlaceholder").textContent=(descriptions[name]||"Modul ini akan diaktifkan pada tahap pengembangan berikutnya.")+" Tampilan dan integrasi modul ini akan dikembangkan pada tahap berikutnya.";
 }
+
 function renderChecklist(){
   $("modulePlaceholder").classList.remove("empty-state");
 
@@ -558,16 +559,83 @@ function renderChecklist(){
     <div class="section-header">
       <div>
         <h2>Checklist / Pelaksanaan PM</h2>
-        <p>Pemeriksaan dan pencatatan pekerjaan preventive maintenance AC.</p>
+        <p>Pilih periode PM untuk memulai pemeriksaan unit AC.</p>
       </div>
     </div>
 
     <div class="card" style="padding:20px;">
-      <h3>Pelaksanaan Preventive Maintenance</h3>
-      <p>Halaman checklist PM siap dikembangkan.</p>
+      <h3>Periode Preventive Maintenance</h3>
+
+      <label class="field-label" for="checklistPeriodSelect">
+        Pilih Periode PM Aktif
+      </label>
+
+      <select id="checklistPeriodSelect" style="width:100%;max-width:500px;">
+        <option value="">Memuat periode PM...</option>
+      </select>
+
+      <div id="checklistPeriodInfo" style="margin-top:15px;">
+        Memuat data periode...
+      </div>
     </div>
   `;
+
+  loadChecklistPeriods();
 }
+
+async function loadChecklistPeriods(){
+  const select = $("checklistPeriodSelect");
+  const info = $("checklistPeriodInfo");
+
+  if(!selectedCompanyId){
+    select.innerHTML = '<option value="">Pilih perusahaan terlebih dahulu</option>';
+    info.textContent = "Silakan pilih perusahaan pada bagian atas aplikasi.";
+    return;
+  }
+
+  select.disabled = true;
+
+  try{
+    const result = await callAPI({
+      action: "listPeriods",
+      token: getToken(),
+      company_id: selectedCompanyId
+    });
+
+    if(!result.success){
+      throw new Error(result.message || "Gagal mengambil periode PM.");
+    }
+
+    const periods = Array.isArray(result.data) ? result.data : [];
+
+    const activePeriods = periods.filter(p =>
+      String(p.status || "").toUpperCase() === "ACTIVE"
+    );
+
+    select.innerHTML = '<option value="">-- Pilih Periode Aktif --</option>';
+
+    if(activePeriods.length === 0){
+      info.textContent = "Belum ada periode PM aktif untuk perusahaan ini.";
+      return;
+    }
+
+    activePeriods.forEach(period=>{
+      const option = document.createElement("option");
+      option.value = period.period_id;
+      option.textContent = period.period_name;
+      select.appendChild(option);
+    });
+
+    info.textContent = "Periode PM aktif tersedia. Silakan pilih periode.";
+
+  }catch(error){
+    select.innerHTML = '<option value="">Gagal memuat periode</option>';
+    info.textContent = error.message;
+  }finally{
+    select.disabled = false;
+  }
+}
+
 /* =========================
    MANAGEMENT USER
 ========================= */
