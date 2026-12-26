@@ -499,7 +499,10 @@ function buildMenu(){
   const nav=$("sidebarMenu");
   nav.innerHTML="";
   const menus=MENU_CONFIG[getRole()]||[];
-  menus.forEach(([name,symbol])=>{
+    console.log("ROLE LOGIN:", getRole());
+    console.log("DAFTAR MENU:", menus);
+    console.log("MENU CHECKLIST:", menus.some(m=>m[0]==="Checklist / Pelaksanaan PM"));
+    menus.forEach(([name,symbol])=>{
     const button=document.createElement("button");
     button.type="button";
     button.className="menu-item"+(name==="Dashboard"?" active":"");
@@ -516,17 +519,9 @@ function navigateMenu(name){
   $("topTitle").textContent=name;
   $("dashboardContent").classList.toggle("hidden",name!=="Dashboard");
   $("modulePlaceholder").classList.toggle("hidden",name==="Dashboard");
-  $("modulePlaceholder").classList.add("empty-state");
-  hideDashboardNotice();
-  if(name==="Dashboard"){
-    $("modulePlaceholder").innerHTML="";
-    loadDashboard();
-    return;
-  }
-  if(name==="Data Perusahaan" && getRole()==="SUPER_ADMIN"){
-    renderCompanyManagement();
-    return;
-  }
+  $("modulePlaceholder").classList.add("empty-state");hideDashboardNotice();
+  if(name==="Dashboard"){$("modulePlaceholder").innerHTML="";loadDashboard();return;}
+  if(name==="Data Perusahaan" && getRole()==="SUPER_ADMIN"){renderCompanyManagement();return;}
   if(name==="Management User" && getRole()==="SUPER_ADMIN"){renderUserManagement();return;}
   if(name==="Data Master AC" || name==="Data AC"){renderACUnits();return;}
   if(name==="Kontrak / PO" && getRole()==="SUPER_ADMIN"){renderContracts();return;}
