@@ -588,10 +588,16 @@ async function loadChecklistPeriods(){
   const info = $("checklistPeriodInfo");
 
   if(!selectedCompanyId){
-    select.innerHTML = '<option value="">Pilih perusahaan terlebih dahulu</option>';
-    info.textContent = "Silakan pilih perusahaan pada bagian atas aplikasi.";
-    return;
+  select.innerHTML = '<option value="">Pilih perusahaan terlebih dahulu</option>';
+  info.textContent = "Silakan pilih perusahaan pada bagian atas aplikasi.";
+
+  if(getRole()==="TECHNICIAN"){
+    $("topPicker").classList.remove("hidden");
+    showDashboardNotice("Pilih perusahaan terlebih dahulu sebelum membuka Checklist PM.");
   }
+
+  return;
+}
 
   select.disabled = true;
 
