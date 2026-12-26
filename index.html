@@ -531,6 +531,7 @@ function navigateMenu(name){
   if(name==="Data Master AC" || name==="Data AC"){renderACUnits();return;}
   if(name==="Kontrak / PO" && getRole()==="SUPER_ADMIN"){renderContracts();return;}
   if(name==="Master Periode PM" && getRole()==="SUPER_ADMIN"){renderPeriods();return;}
+  if(name==="Periode" && (getRole()==="TECHNICIAN" || getRole()==="FACTORY_USER")){renderPeriods();return;}
   if(name==="Master Checklist PM" && getRole()==="SUPER_ADMIN"){renderMasterChecklist();return;}
   if(name==="Laporan PM"){renderPMReports();return;}
   if(name==="Log Aktivitas" && getRole()==="SUPER_ADMIN"){renderActivityLogs();return;}
@@ -1127,15 +1128,15 @@ async function changeContractStatus(id,status){if(!confirm("Ubah status PO menja
 ========================= */
 
 async function renderPeriods(){
+  const isAdmin = getRole() === "SUPER_ADMIN";
+
   moduleShell(
-    "Master Periode PM",
-    "Setiap periode berdurasi 3 bulan. Periode dibuat bertahap sesuai jumlah periode pada PO."
+    isAdmin ? "Master Periode PM" : "Periode",
+    "Informasi periode preventive maintenance perusahaan."
   );
 
   await loadPeriods();
 }
-
-
 
 async function loadPeriods(){
   const area = $("moduleTableArea");
@@ -1191,7 +1192,7 @@ async function loadPeriods(){
 
     let html = "";
 
-    if(eligibleContracts.length){
+    if(getRole() === "SUPER_ADMIN" && eligibleContracts.length){
       html += `
         <div class="module-summary">
           <span>
@@ -1493,12 +1494,14 @@ $("companySelect").addEventListener("change",async function(){
   setTopCompany(selectedCompanyId?activeCompanyName():"Semua Perusahaan");
   const activeMenu=$("topTitle").textContent;
   if(activeMenu==="Dashboard"){
-    if(getRole()==="SUPER_ADMIN"&&!selectedCompanyId) await loadDashboard();
-    else if(selectedCompanyId) await loadDashboard();
-    else {$("dashboardContent").classList.add("hidden");showDashboardNotice("Silakan pilih perusahaan terlebih dahulu.");}
-  }else if(activeMenu==="Data Master AC" || activeMenu==="Data AC") await loadACUnits();
+  if(getRole()==="SUPER_ADMIN"&&!selectedCompanyId) await loadDashboard();
+  else if(selectedCompanyId) await loadDashboard();
+  else {$("dashboardContent").classList.add("hidden");showDashboardNotice("Silakan pilih perusahaan terlebih dahulu.");}
+  }
+  else if(activeMenu==="Data Master AC" || activeMenu==="Data AC") await loadACUnits();
   else if(activeMenu==="Kontrak / PO") await loadContracts();
   else if(activeMenu==="Master Periode PM") await loadPeriods();
+  else if(activeMenu==="Periode") await loadPeriods();
   else if(activeMenu==="Laporan PM") await renderPMReports();
   else if(activeMenu==="Log Aktivitas") await loadActivityLogs();
   else if(activeMenu==="Setting App") await loadAppSettings();
