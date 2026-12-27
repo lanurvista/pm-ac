@@ -207,6 +207,28 @@ input:focus,select:focus{border-color:#75a9d0;box-shadow:0 0 0 3px rgba(40,120,1
   .company-modal,.module-modal{max-height:94dvh;border-radius:20px 20px 0 0}
   .company-modal-backdrop,.module-modal-backdrop{align-items:end;padding:0}
 }
+  /* ===== TABEL JADI CARD DI HP ===== */
+@media(max-width:700px){
+  .company-table,.module-table{min-width:0!important;width:100%;background:transparent}
+  .company-table thead,.module-table thead{display:none}
+  .company-table tbody,.module-table tbody,
+  .company-table tr,.module-table tr{display:block;width:100%}
+  .company-table tr,.module-table tr{
+    background:#fff;border:1px solid #e2e8f0;border-radius:16px;
+    padding:10px 6px;margin-bottom:12px;
+    box-shadow:0 4px 14px rgba(15,23,42,.06)
+  }
+  .company-table td,.module-table td{
+    display:block;border:0!important;padding:7px 12px!important;
+    font-size:13px;white-space:normal;word-break:break-word
+  }
+  .company-table td:first-child,.module-table td:first-child{
+    font-size:15px;font-weight:800;color:var(--navy-dark);
+    border-bottom:1px solid #eef2f7!important;padding-bottom:10px!important;margin-bottom:4px
+  }
+  .module-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px!important}
+  .module-actions button{flex:1;padding:12px;font-size:13px;border-radius:12px}
+}
 </style>
 </head>
 <body>
@@ -260,7 +282,7 @@ input:focus,select:focus{border-color:#75a9d0;box-shadow:0 0 0 3px rgba(40,120,1
           </div>
           <div class="stats-grid">
             <article class="stat-card"><div class="stat-icon">▦</div><div class="stat-meta"><div class="stat-label">Total Perusahaan Aktif</div><div id="totalCompanies" class="stat-value">0</div><div class="stat-note">Perusahaan terdaftar dan aktif</div></div></article>
-            <article class="stat-card ac"><div class="stat-icon">❄</div><div class="stat-meta"><div class="stat-label">Total AC Seluruh Perusahaan</div><div id="globalTotalAC" class="stat-value">0</div><div class="stat-note">Unit AC aktif</div></div></article>
+            <article class="stat-card ac"><div class="stat-icon">❄</div><dMOBILE APP MODEiv class="stat-meta"><div class="stat-label">Total AC Seluruh Perusahaan</div><div id="globalTotalAC" class="stat-value">0</div><div class="stat-note">Unit AC aktif</div></div></article>
             <article class="stat-card contract"><div class="stat-icon">▤</div><div class="stat-meta"><div class="stat-label">Kontrak / PO Aktif</div><div id="activeContracts" class="stat-value">0</div><div class="stat-note">Kontrak aktif seluruh perusahaan</div></div></article>
             <article class="stat-card period"><div class="stat-icon">◷</div><div class="stat-meta"><div class="stat-label">Periode PM Aktif</div><div id="activePeriods" class="stat-value">0</div><div class="stat-note">Periode aktif seluruh perusahaan</div></div></article>
           </div>
