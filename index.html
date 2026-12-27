@@ -1749,7 +1749,7 @@ async function loadDashboard(forceRefresh = false) {
       }
     }
 
-    $("dashboardContent").classList.remove("hidden");
+    if($("topTitle").textContent==="Dashboard")$("dashboardContent").classList.remove("hidden");
 
   } catch (error) {
     if (requestId === dashboardRequestId) {
