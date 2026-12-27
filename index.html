@@ -5,26 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#142b45">
 <title>LANURVISTA AC PM</title>
-/* ===== MOBILE APP MODE ===== */
-@media(max-width:700px){
-  input,select,textarea{font-size:16px!important;padding:14px}
-  button{min-height:44px}
-  .content{padding:14px 12px 96px}
-  .sidebar{position:sticky;top:0;z-index:50}
-  .sidebar nav{
-    position:fixed;left:0;right:0;bottom:0;z-index:60;
-    background:var(--navy-dark);padding:8px 6px calc(8px + env(safe-area-inset-bottom));
-    overflow-x:auto;box-shadow:0 -8px 24px rgba(0,0,0,.18)
-  }
-  .menu-item{flex-direction:column;gap:3px;padding:8px 12px;font-size:10px;border-radius:12px}
-  .menu-symbol{display:block;font-size:18px}
-  .menu-item.active{box-shadow:none;background:rgba(84,184,210,.25)}
-  .company-table td,.module-table td{font-size:13px;padding:14px}
-  .company-table td strong,.module-table td strong{font-size:13px}
-  .module-actions button{padding:10px 12px;font-size:12px}
-  .company-modal,.module-modal{max-height:94dvh;border-radius:20px 20px 0 0}
-  .company-modal-backdrop,.module-modal-backdrop{align-items:end;padding:0}
-}  
 <style>
 :root{
   --navy:#17324f;--navy-dark:#10263d;--blue:#2878b9;--cyan:#27aeb5;
@@ -207,6 +187,26 @@ input:focus,select:focus{border-color:#75a9d0;box-shadow:0 0 0 3px rgba(40,120,1
 .company-save-btn:disabled{opacity:.6;cursor:wait}
 .company-feedback{min-height:16px;margin-top:10px;font-size:10px}
 @media(max-width:600px){.company-toolbar{align-items:flex-start;padding:15px;flex-direction:column}.company-add-btn{width:100%}.company-form-grid{grid-template-columns:1fr}.company-form-grid .full{grid-column:auto}.company-modal{padding:18px}}
+/* ===== MOBILE APP MODE ===== */
+@media(max-width:700px){
+  input,select,textarea{font-size:16px!important;padding:14px}
+  button{min-height:44px}
+  .content{padding:14px 12px 96px}
+  .sidebar{position:sticky;top:0;z-index:50}
+  .sidebar nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    background:var(--navy-dark);padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+    overflow-x:auto;box-shadow:0 -8px 24px rgba(0,0,0,.18)
+  }
+  .menu-item{flex-direction:column;gap:3px;padding:8px 12px;font-size:10px;border-radius:12px}
+  .menu-symbol{display:block;font-size:18px}
+  .menu-item.active{box-shadow:none;background:rgba(84,184,210,.25)}
+  .company-table td,.module-table td{font-size:13px;padding:14px}
+  .company-table td strong,.module-table td strong{font-size:13px}
+  .module-actions button{padding:10px 12px;font-size:12px}
+  .company-modal,.module-modal{max-height:94dvh;border-radius:20px 20px 0 0}
+  .company-modal-backdrop,.module-modal-backdrop{align-items:end;padding:0}
+}
 
 </style>
 </head>
