@@ -795,13 +795,10 @@ function updateChecklistStatusCards(units) {
       count.INPUT++;
     }
   });
-
   $("checklistCountInput").textContent = count.INPUT;
   $("checklistCountProgress").textContent = count.PROGRESS;
   $("checklistCountClose").textContent = count.CLOSE;
 }
-
-
 function showChecklistStatus(status) {
   checklistActiveStatus = status;
 
@@ -826,10 +823,9 @@ function showChecklistStatus(status) {
         ? "0 5px 18px rgba(15,23,42,.12)"
         : "0 3px 12px rgba(15,23,42,.04)";
   });
-
-  renderChecklistUnitList();
+renderChecklistUnitList();
 }
-
+window.showChecklistStatus = showChecklistStatus;
 
 function renderChecklistUnitList() {
   const container = $("checklistUnitList");
