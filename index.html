@@ -572,9 +572,14 @@ function navigateMenu(name){
   $("modulePlaceholder").textContent=(descriptions[name]||"Modul ini akan diaktifkan pada tahap pengembangan berikutnya.")+" Tampilan dan integrasi modul ini akan dikembangkan pada tahap berikutnya.";
 }
 
+let checklistUnitsData = [];
+let checklistActiveStatus = "";
 
 async function renderChecklist() {
   $("modulePlaceholder").classList.remove("empty-state");
+
+  checklistUnitsData = [];
+  checklistActiveStatus = "";
 
   $("modulePlaceholder").innerHTML = `
     <div class="section-header">
@@ -584,45 +589,104 @@ async function renderChecklist() {
       </div>
     </div>
 
-    <div id="checklistPeriodInfo" class="card" style="padding:16px;margin-bottom:18px;">
+    <div id="checklistPeriodInfo" class="card"
+      style="padding:18px 22px;margin-bottom:22px;">
       Memuat periode PM aktif...
     </div>
 
-    <div class="grid grid-3" style="
+    <div style="
       display:grid;
       grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:15px;
-      margin-bottom:20px;
+      gap:18px;
+      margin-bottom:25px;
     ">
-      <div class="card" style="padding:18px;">
-        <div style="color:var(--text-muted);font-size:13px;">INPUT</div>
-        <div id="checklistCountInput" style="font-size:30px;font-weight:700;">0</div>
-        <div style="font-size:12px;color:var(--text-muted);">Belum dikerjakan</div>
+
+      <div id="cardStatusInput"
+        onclick="showChecklistStatus('INPUT')"
+        style="
+          background:#fff;
+          border:2px solid #e2e8f0;
+          border-radius:14px;
+          padding:22px;
+          cursor:pointer;
+          box-shadow:0 3px 12px rgba(15,23,42,.04);
+          transition:.2s;
+        ">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="font-size:14px;font-weight:600;color:#64748b;">INPUT</div>
+          <div style="background:#f1f5f9;color:#64748b;border-radius:10px;padding:9px;">
+            <i class="fas fa-clipboard-list"></i>
+          </div>
+        </div>
+        <div id="checklistCountInput"
+          style="font-size:34px;font-weight:700;margin-top:12px;color:#334155;">0</div>
+        <div style="font-size:13px;color:#64748b;">Belum dikerjakan</div>
       </div>
 
-      <div class="card" style="padding:18px;">
-        <div style="color:var(--text-muted);font-size:13px;">PROGRESS</div>
-        <div id="checklistCountProgress" style="font-size:30px;font-weight:700;">0</div>
-        <div style="font-size:12px;color:var(--text-muted);">Sedang dikerjakan</div>
+      <div id="cardStatusProgress"
+        onclick="showChecklistStatus('PROGRESS')"
+        style="
+          background:#fff;
+          border:2px solid #e2e8f0;
+          border-radius:14px;
+          padding:22px;
+          cursor:pointer;
+          box-shadow:0 3px 12px rgba(15,23,42,.04);
+          transition:.2s;
+        ">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="font-size:14px;font-weight:600;color:#d97706;">PROGRESS</div>
+          <div style="background:#fff7ed;color:#d97706;border-radius:10px;padding:9px;">
+            <i class="fas fa-tools"></i>
+          </div>
+        </div>
+        <div id="checklistCountProgress"
+          style="font-size:34px;font-weight:700;margin-top:12px;color:#d97706;">0</div>
+        <div style="font-size:13px;color:#64748b;">Sedang dikerjakan</div>
       </div>
 
-      <div class="card" style="padding:18px;">
-        <div style="color:var(--text-muted);font-size:13px;">CLOSE</div>
-        <div id="checklistCountClose" style="font-size:30px;font-weight:700;">0</div>
-        <div style="font-size:12px;color:var(--text-muted);">Selesai dikerjakan</div>
+      <div id="cardStatusClose"
+        onclick="showChecklistStatus('CLOSE')"
+        style="
+          background:#fff;
+          border:2px solid #e2e8f0;
+          border-radius:14px;
+          padding:22px;
+          cursor:pointer;
+          box-shadow:0 3px 12px rgba(15,23,42,.04);
+          transition:.2s;
+        ">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="font-size:14px;font-weight:600;color:#16a34a;">CLOSE</div>
+          <div style="background:#f0fdf4;color:#16a34a;border-radius:10px;padding:9px;">
+            <i class="fas fa-check-circle"></i>
+          </div>
+        </div>
+        <div id="checklistCountClose"
+          style="font-size:34px;font-weight:700;margin-top:12px;color:#16a34a;">0</div>
+        <div style="font-size:13px;color:#64748b;">Selesai dikerjakan</div>
       </div>
+
     </div>
 
     <div class="card" style="padding:20px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px;">
-        <h3 style="margin:0;">Daftar Unit AC</h3>
+      <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:12px;
+        margin-bottom:15px;
+      ">
+        <h3 id="checklistListTitle" style="margin:0;">Daftar Unit AC</h3>
         <button class="btn btn-secondary" onclick="loadChecklistData()">
           <i class="fas fa-sync-alt"></i> Refresh
         </button>
       </div>
 
-      <div id="checklistUnitList">
-        Memuat daftar unit AC...
+      <div id="checklistUnitList"
+        style="color:#64748b;padding:25px;text-align:center;">
+        Pilih salah satu kartu status di atas untuk melihat daftar unit AC.
       </div>
     </div>
   `;
@@ -637,15 +701,13 @@ async function loadChecklistData() {
 
   if (!selectedCompanyId) {
     info.innerHTML = "Silakan pilih perusahaan terlebih dahulu.";
-    list.innerHTML = "";
+    list.innerHTML = "Perusahaan belum dipilih.";
     return;
   }
 
   try {
     info.innerHTML = "Memuat periode PM aktif...";
-    list.innerHTML = "Memuat daftar unit AC...";
 
-    // Ambil periode PM perusahaan.
     const periodResponse = await callAPI({
       action: "listPeriods",
       token: getToken(),
@@ -665,24 +727,20 @@ async function loadChecklistData() {
     );
 
     if (!activePeriod) {
-      info.innerHTML = "Tidak ada periode PM aktif untuk perusahaan ini.";
-      list.innerHTML = `
-        <div class="empty-state">
-          Belum ada periode PM aktif.
-        </div>
-      `;
+      checklistUnitsData = [];
+      info.innerHTML = "Tidak ada periode PM aktif.";
       updateChecklistStatusCards([]);
+      list.innerHTML = "Belum ada periode PM aktif.";
       return;
     }
 
     info.innerHTML = `
-      <div style="font-size:13px;color:var(--text-muted);">Periode PM Aktif</div>
-      <div style="font-size:18px;font-weight:700;margin-top:5px;">
+      <div style="font-size:13px;color:#64748b;">Periode PM Aktif</div>
+      <div style="font-size:19px;font-weight:700;margin-top:5px;">
         ${escapeCompanyText(activePeriod.period_name || activePeriod.period_number || "Periode PM")}
       </div>
     `;
 
-    // Ambil seluruh unit AC pada periode aktif.
     const unitResponse = await callAPI({
       action: "listPMPeriodUnits",
       token: getToken(),
@@ -696,17 +754,22 @@ async function loadChecklistData() {
       throw new Error(unitResponse?.message || "Gagal mengambil daftar unit AC.");
     }
 
-    const units = Array.isArray(unitResponse.data)
+    checklistUnitsData = Array.isArray(unitResponse.data)
       ? unitResponse.data
-      : (Array.isArray(unitResponse.data?.data) ? unitResponse.data.data : []);
+      : (Array.isArray(unitResponse.data?.data)
+        ? unitResponse.data.data
+        : []);
 
-    updateChecklistStatusCards(units);
-    renderChecklistUnitList(units);
+    updateChecklistStatusCards(checklistUnitsData);
+
+    // Jangan langsung tampilkan daftar AC.
+    checklistActiveStatus = "";
+    renderChecklistUnitList();
 
   } catch (error) {
     info.innerHTML = "Gagal memuat periode PM.";
     list.innerHTML = `
-      <div style="color:var(--danger);padding:12px;">
+      <div style="color:#dc2626;padding:12px;">
         ${escapeCompanyText(error.message || "Terjadi kesalahan.")}
       </div>
     `;
@@ -722,7 +785,9 @@ function updateChecklistStatusCards(units) {
   };
 
   units.forEach(unit => {
-    const status = String(unit.pm_status || unit.status || "INPUT").toUpperCase();
+    const status = String(
+      unit.pm_status || unit.status || "INPUT"
+    ).toUpperCase();
 
     if (count[status] !== undefined) {
       count[status]++;
@@ -737,22 +802,80 @@ function updateChecklistStatusCards(units) {
 }
 
 
-function renderChecklistUnitList(units) {
+function showChecklistStatus(status) {
+  checklistActiveStatus = status;
+
+  const cards = {
+    INPUT: "cardStatusInput",
+    PROGRESS: "cardStatusProgress",
+    CLOSE: "cardStatusClose"
+  };
+
+  Object.keys(cards).forEach(key => {
+    const card = $(cards[key]);
+    if (!card) return;
+
+    card.style.borderColor =
+      key === status
+        ? (key === "INPUT" ? "#64748b" :
+           key === "PROGRESS" ? "#d97706" : "#16a34a")
+        : "#e2e8f0";
+
+    card.style.boxShadow =
+      key === status
+        ? "0 5px 18px rgba(15,23,42,.12)"
+        : "0 3px 12px rgba(15,23,42,.04)";
+  });
+
+  renderChecklistUnitList();
+}
+
+
+function renderChecklistUnitList() {
   const container = $("checklistUnitList");
+  const title = $("checklistListTitle");
+
+  if (!checklistActiveStatus) {
+    title.textContent = "Daftar Unit AC";
+    container.innerHTML = `
+      <div style="text-align:center;padding:35px 15px;color:#94a3b8;">
+        <i class="fas fa-hand-pointer"
+          style="font-size:27px;margin-bottom:12px;"></i>
+        <div>Pilih kartu INPUT, PROGRESS, atau CLOSE untuk melihat unit AC.</div>
+      </div>
+    `;
+    return;
+  }
+
+  title.textContent = "Daftar Unit AC - " + checklistActiveStatus;
+
+  const units = checklistUnitsData.filter(unit => {
+    const status = String(
+      unit.pm_status || unit.status || "INPUT"
+    ).toUpperCase();
+
+    return status === checklistActiveStatus;
+  });
 
   if (!units.length) {
     container.innerHTML = `
-      <div class="empty-state">
-        Belum ada unit AC dalam periode PM ini.
+      <div style="text-align:center;padding:30px;color:#94a3b8;">
+        Tidak ada unit AC dengan status ${checklistActiveStatus}.
       </div>
     `;
     return;
   }
 
   container.innerHTML = `
-    <div style="overflow-x:auto;">
-      <table class="data-table" style="width:100%;">
-        <thead>
+    <div style="
+      max-height:620px;
+      overflow-y:auto;
+      overflow-x:auto;
+      border:1px solid #e2e8f0;
+      border-radius:10px;
+    ">
+      <table class="data-table" style="width:100%;margin:0;">
+        <thead style="position:sticky;top:0;z-index:2;background:#f8fafc;">
           <tr>
             <th>No.</th>
             <th>ID AC</th>
@@ -770,6 +893,7 @@ function renderChecklistUnitList(units) {
 
             const acId = unit.ac_id || unit.acId || "-";
             const acName = unit.ac_name || unit.unit_name || unit.name || acId;
+
             const area = [
               unit.building || unit.building_name || "",
               unit.area || unit.area_name || ""
@@ -782,8 +906,8 @@ function renderChecklistUnitList(units) {
                 : "#64748b";
 
             const action = status === "CLOSE"
-              ? `<span style="color:#16a34a;font-size:12px;">Selesai</span>`
-              : `<button class="btn btn-primary btn-sm" disabled title="Tombol pemeriksaan akan diaktifkan pada tahap berikutnya.">
+              ? `<span style="color:#16a34a;font-size:12px;font-weight:600;">Selesai</span>`
+              : `<button class="btn btn-primary btn-sm" disabled>
                    ${status === "PROGRESS" ? "Lanjutkan" : "Mulai PM"}
                  </button>`;
 
@@ -796,7 +920,7 @@ function renderChecklistUnitList(units) {
                 <td>
                   <span style="
                     display:inline-block;
-                    padding:5px 10px;
+                    padding:5px 11px;
                     border-radius:20px;
                     background:${statusColor}18;
                     color:${statusColor};
@@ -812,6 +936,9 @@ function renderChecklistUnitList(units) {
           }).join("")}
         </tbody>
       </table>
+    </div>
+    <div style="font-size:12px;color:#64748b;margin-top:10px;">
+      Menampilkan ${units.length} unit AC dengan status ${checklistActiveStatus}.
     </div>
   `;
 }
