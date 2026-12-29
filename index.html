@@ -572,94 +572,248 @@ function navigateMenu(name){
   $("modulePlaceholder").textContent=(descriptions[name]||"Modul ini akan diaktifkan pada tahap pengembangan berikutnya.")+" Tampilan dan integrasi modul ini akan dikembangkan pada tahap berikutnya.";
 }
 
-function renderChecklist(){
+
+async function renderChecklist() {
   $("modulePlaceholder").classList.remove("empty-state");
 
   $("modulePlaceholder").innerHTML = `
     <div class="section-header">
       <div>
         <h2>Checklist / Pelaksanaan PM</h2>
-        <p>Pilih periode PM untuk memulai pemeriksaan unit AC.</p>
+        <p>Daftar unit AC dan status pelaksanaan Preventive Maintenance.</p>
+      </div>
+    </div>
+
+    <div id="checklistPeriodInfo" class="card" style="padding:16px;margin-bottom:18px;">
+      Memuat periode PM aktif...
+    </div>
+
+    <div class="grid grid-3" style="
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:15px;
+      margin-bottom:20px;
+    ">
+      <div class="card" style="padding:18px;">
+        <div style="color:var(--text-muted);font-size:13px;">INPUT</div>
+        <div id="checklistCountInput" style="font-size:30px;font-weight:700;">0</div>
+        <div style="font-size:12px;color:var(--text-muted);">Belum dikerjakan</div>
+      </div>
+
+      <div class="card" style="padding:18px;">
+        <div style="color:var(--text-muted);font-size:13px;">PROGRESS</div>
+        <div id="checklistCountProgress" style="font-size:30px;font-weight:700;">0</div>
+        <div style="font-size:12px;color:var(--text-muted);">Sedang dikerjakan</div>
+      </div>
+
+      <div class="card" style="padding:18px;">
+        <div style="color:var(--text-muted);font-size:13px;">CLOSE</div>
+        <div id="checklistCountClose" style="font-size:30px;font-weight:700;">0</div>
+        <div style="font-size:12px;color:var(--text-muted);">Selesai dikerjakan</div>
       </div>
     </div>
 
     <div class="card" style="padding:20px;">
-      <h3>Periode Preventive Maintenance</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px;">
+        <h3 style="margin:0;">Daftar Unit AC</h3>
+        <button class="btn btn-secondary" onclick="loadChecklistData()">
+          <i class="fas fa-sync-alt"></i> Refresh
+        </button>
+      </div>
 
-      <label class="field-label" for="checklistPeriodSelect">
-        Pilih Periode PM Aktif
-      </label>
-
-      <select id="checklistPeriodSelect" style="width:100%;max-width:500px;">
-        <option value="">Memuat periode PM...</option>
-      </select>
-
-      <div id="checklistPeriodInfo" style="margin-top:15px;">
-        Memuat data periode...
+      <div id="checklistUnitList">
+        Memuat daftar unit AC...
       </div>
     </div>
   `;
 
-  loadChecklistPeriods();
+  await loadChecklistData();
 }
 
-async function loadChecklistPeriods(){
-  const select = $("checklistPeriodSelect");
+
+async function loadChecklistData() {
   const info = $("checklistPeriodInfo");
+  const list = $("checklistUnitList");
 
-  if(!selectedCompanyId){
-  select.innerHTML = '<option value="">Pilih perusahaan terlebih dahulu</option>';
-  info.textContent = "Silakan pilih perusahaan pada bagian atas aplikasi.";
-
-  if(getRole()==="TECHNICIAN"){
-    $("topPicker").classList.remove("hidden");
-    showDashboardNotice("Pilih perusahaan terlebih dahulu sebelum membuka Checklist PM.");
+  if (!selectedCompanyId) {
+    info.innerHTML = "Silakan pilih perusahaan terlebih dahulu.";
+    list.innerHTML = "";
+    return;
   }
 
-  return;
-}
+  try {
+    info.innerHTML = "Memuat periode PM aktif...";
+    list.innerHTML = "Memuat daftar unit AC...";
 
-  select.disabled = true;
-
-  try{
-    const result = await callAPI({
+    // Ambil periode PM perusahaan.
+    const periodResponse = await callAPI({
       action: "listPeriods",
       token: getToken(),
-      company_id: selectedCompanyId
+      companyId: selectedCompanyId
     });
 
-    if(!result.success){
-      throw new Error(result.message || "Gagal mengambil periode PM.");
+    if (!periodResponse || !periodResponse.success) {
+      throw new Error(periodResponse?.message || "Gagal mengambil periode PM.");
     }
 
-    const periods = Array.isArray(result.data) ? result.data : [];
+    const periods = Array.isArray(periodResponse.data)
+      ? periodResponse.data
+      : [];
 
-    const activePeriods = periods.filter(p =>
+    const activePeriod = periods.find(p =>
       String(p.status || "").toUpperCase() === "ACTIVE"
     );
 
-    select.innerHTML = '<option value="">-- Pilih Periode Aktif --</option>';
-
-    if(activePeriods.length === 0){
-      info.textContent = "Belum ada periode PM aktif untuk perusahaan ini.";
+    if (!activePeriod) {
+      info.innerHTML = "Tidak ada periode PM aktif untuk perusahaan ini.";
+      list.innerHTML = `
+        <div class="empty-state">
+          Belum ada periode PM aktif.
+        </div>
+      `;
+      updateChecklistStatusCards([]);
       return;
     }
 
-    activePeriods.forEach(period=>{
-      const option = document.createElement("option");
-      option.value = period.period_id;
-      option.textContent = period.period_name;
-      select.appendChild(option);
+    info.innerHTML = `
+      <div style="font-size:13px;color:var(--text-muted);">Periode PM Aktif</div>
+      <div style="font-size:18px;font-weight:700;margin-top:5px;">
+        ${escapeCompanyText(activePeriod.period_name || activePeriod.period_number || "Periode PM")}
+      </div>
+    `;
+
+    // Ambil seluruh unit AC pada periode aktif.
+    const unitResponse = await callAPI({
+      action: "listPMPeriodUnits",
+      token: getToken(),
+      companyId: selectedCompanyId,
+      filters: {
+        period_id: activePeriod.period_id
+      }
     });
 
-    info.textContent = "Periode PM aktif tersedia. Silakan pilih periode.";
+    if (!unitResponse || !unitResponse.success) {
+      throw new Error(unitResponse?.message || "Gagal mengambil daftar unit AC.");
+    }
 
-  }catch(error){
-    select.innerHTML = '<option value="">Gagal memuat periode</option>';
-    info.textContent = error.message;
-  }finally{
-    select.disabled = false;
+    const units = Array.isArray(unitResponse.data)
+      ? unitResponse.data
+      : (Array.isArray(unitResponse.data?.data) ? unitResponse.data.data : []);
+
+    updateChecklistStatusCards(units);
+    renderChecklistUnitList(units);
+
+  } catch (error) {
+    info.innerHTML = "Gagal memuat periode PM.";
+    list.innerHTML = `
+      <div style="color:var(--danger);padding:12px;">
+        ${escapeCompanyText(error.message || "Terjadi kesalahan.")}
+      </div>
+    `;
   }
+}
+
+
+function updateChecklistStatusCards(units) {
+  const count = {
+    INPUT: 0,
+    PROGRESS: 0,
+    CLOSE: 0
+  };
+
+  units.forEach(unit => {
+    const status = String(unit.pm_status || unit.status || "INPUT").toUpperCase();
+
+    if (count[status] !== undefined) {
+      count[status]++;
+    } else {
+      count.INPUT++;
+    }
+  });
+
+  $("checklistCountInput").textContent = count.INPUT;
+  $("checklistCountProgress").textContent = count.PROGRESS;
+  $("checklistCountClose").textContent = count.CLOSE;
+}
+
+
+function renderChecklistUnitList(units) {
+  const container = $("checklistUnitList");
+
+  if (!units.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        Belum ada unit AC dalam periode PM ini.
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = `
+    <div style="overflow-x:auto;">
+      <table class="data-table" style="width:100%;">
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>ID AC</th>
+            <th>Unit AC</th>
+            <th>Gedung / Area</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${units.map((unit, index) => {
+            const status = String(
+              unit.pm_status || unit.status || "INPUT"
+            ).toUpperCase();
+
+            const acId = unit.ac_id || unit.acId || "-";
+            const acName = unit.ac_name || unit.unit_name || unit.name || acId;
+            const area = [
+              unit.building || unit.building_name || "",
+              unit.area || unit.area_name || ""
+            ].filter(Boolean).join(" / ") || "-";
+
+            const statusColor = status === "CLOSE"
+              ? "#16a34a"
+              : status === "PROGRESS"
+                ? "#d97706"
+                : "#64748b";
+
+            const action = status === "CLOSE"
+              ? `<span style="color:#16a34a;font-size:12px;">Selesai</span>`
+              : `<button class="btn btn-primary btn-sm" disabled title="Tombol pemeriksaan akan diaktifkan pada tahap berikutnya.">
+                   ${status === "PROGRESS" ? "Lanjutkan" : "Mulai PM"}
+                 </button>`;
+
+            return `
+              <tr>
+                <td>${index + 1}</td>
+                <td>${escapeCompanyText(acId)}</td>
+                <td>${escapeCompanyText(acName)}</td>
+                <td>${escapeCompanyText(area)}</td>
+                <td>
+                  <span style="
+                    display:inline-block;
+                    padding:5px 10px;
+                    border-radius:20px;
+                    background:${statusColor}18;
+                    color:${statusColor};
+                    font-size:12px;
+                    font-weight:600;
+                  ">
+                    ${escapeCompanyText(status)}
+                  </span>
+                </td>
+                <td>${action}</td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
 }
 
 /* =========================
