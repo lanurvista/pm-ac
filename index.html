@@ -946,6 +946,14 @@ function renderChecklistUnitList() {
   `;
 }
 async function startChecklistPM(periodUnitId, button) {
+  const companySelect = $("companySelect");
+
+  selectedCompanyId =
+    (companySelect && companySelect.value) ||
+    sessionStorage.getItem("lvpm_selected_company") ||
+    selectedCompanyId ||
+    "";
+
   if (!selectedCompanyId) {
     alert("Pilih perusahaan terlebih dahulu.");
     return;
