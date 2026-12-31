@@ -1035,12 +1035,11 @@ selectedCompanyId = companyId;
         token: getToken()
       }),
       callAPI({
-        action: "listPMWorkSessions",
-        token: getToken(),
-        companyId: selectedCompanyId,
-        historyId: historyId
-      })
-    ]);
+          action: "listPMWorkSessions",
+          token: getToken(),
+          companyId: companyId,
+          historyId: historyId
+        })
 
     if (!masterResponse.success) {
       throw new Error(masterResponse.message || "Gagal mengambil master checklist.");
@@ -1065,7 +1064,7 @@ selectedCompanyId = companyId;
         callAPI({
           action: "listChecklistResults",
           token: getToken(),
-          companyId: selectedCompanyId,
+          companyId: companyId,
           sessionId: session.session_id
         })
       )
