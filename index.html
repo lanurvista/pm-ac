@@ -861,15 +861,15 @@ function renderChecklistUnitList() {
     `;
     return;
   }
-
   container.innerHTML = `
     <div style="
-      max-height:620px;
-      overflow-y:auto;
-      overflow-x:auto;
-      border:1px solid #e2e8f0;
-      border-radius:10px;
-    ">
+  width:100%;
+  box-sizing:border-box;
+  max-height:620px;
+  overflow-y:auto;
+  overflow-x:auto;
+  border:1px solid #e2e8f0;
+  border-radius:10px;">
       <table class="data-table" style="width:100%;margin:0;">
         <thead style="position:sticky;top:0;z-index:2;background:#f8fafc;">
           <tr>
@@ -888,7 +888,8 @@ function renderChecklistUnitList() {
             ).toUpperCase();
 
             const acId = unit.ac_id || unit.acId || "-";
-            const acName = unit.ac_name || unit.unit_name || unit.name || acId;
+            const acName = [unit.brand,unit.ac_type,unit.capacity_pk ? unit.capacity_pk + " PK" : ""
+            ].filter(Boolean).join(" ") || "-";
 
             const area = [
               unit.building || unit.building_name || "",
