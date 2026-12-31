@@ -997,21 +997,15 @@ window.startChecklistPM = startChecklistPM;
 
 async function openPMChecklistForm(periodUnitId, historyId) {
   const area = $("modulePlaceholder");
-  const companySelect = $("companySelect");
-  const companyId =
-  (companySelect && companySelect.value) ||
-  sessionStorage.getItem("lvpm_selected_company") ||
-  selectedCompanyId ||
-  "";
+  const companyId = selectedCompanyId || "";
 
-if (!companyId) {
-  alert("Pilih perusahaan terlebih dahulu.");
-  return;
-}
+  if (!companyId) {
+    alert("Pilih perusahaan terlebih dahulu.");
+    return;
+  }
 
-selectedCompanyId = companyId;
-
-  area.innerHTML = `
+  // lanjutkan kode lama mulai dari:
+    area.innerHTML = `
     <div class="section-header">
       <div>
         <h2>Form Pelaksanaan PM</h2>
@@ -1069,8 +1063,6 @@ selectedCompanyId = companyId;
         })
       )
       );
-    
-
     const resultsBySession = {};
 
     sessions.forEach((session, index) => {
