@@ -901,11 +901,18 @@ function renderChecklistUnitList() {
                 ? "#d97706"
                 : "#64748b";
 
-            const action = status === "CLOSE"
-              ? `<span style="color:#16a34a;font-size:12px;font-weight:600;">Selesai</span>`
-              : `<button class="btn btn-primary btn-sm" disabled>
-                   ${status === "PROGRESS" ? "Lanjutkan" : "Mulai PM"}
-                 </button>`;
+            const periodUnitId = unit.period_unit_id || unit.periodUnitId || "";
+
+    const action = status === "CLOSE"
+      ? `<span style="color:#16a34a;font-size:12px;font-weight:600;">Selesai</span>`
+      : periodUnitId
+        ? `<button
+             type="button"
+             class="btn btn-primary btn-sm"
+             onclick="startChecklistPM('${periodUnitId}', this)">
+             ${status === "PROGRESS" ? "Lanjutkan" : "Mulai PM"}
+           </button>`
+        : `<span style="color:#dc2626;">ID unit PM tidak tersedia</span>`;
 
             return `
               <tr>
