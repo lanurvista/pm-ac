@@ -938,6 +938,46 @@ function renderChecklistUnitList() {
     </div>
   `;
 }
+async function startChecklistPM(periodUnitId, button) {
+  if (!selectedCompanyId) {
+    alert("Pilih perusahaan terlebih dahulu.");
+    return;
+  }
+
+  const originalText = button.textContent;
+  button.disabled = true;
+  button.textContent = "Memproses...";
+
+  try {
+    const response = await callAPI({
+      action: "startPMWork",
+      token: getToken(),
+      companyId: selectedCompanyId,
+      periodUnitId: periodUnitId
+    });
+
+    if (!response.success) {
+      throw new Error(response.message || "Gagal memulai PM.");
+    }
+
+    const data = response.data || response;
+
+    if (!data.history_id) {
+      throw new Error("ID riwayat PM tidak diterima dari server.");
+    }
+
+    // Lanjutkan ke form checklist.
+    await openPMChecklistForm(
+      periodUnitId,
+      data.history_id
+    );
+
+  } catch (error) {
+    alert(error.message || "Terjadi kesalahan saat memulai PM.");
+    button.disabled = false;
+    button.textContent = originalText;
+  }
+}
 
 /* =========================
    MANAGEMENT USER
