@@ -978,8 +978,10 @@ async function startChecklistPM(periodUnitId, button) {
     button.textContent = originalText;
   }
 }
+
 async function openPMChecklistForm(periodUnitId, historyId) {
   const area = $("modulePlaceholder");
+
   area.innerHTML = `
     <div class="section-header">
       <div>
@@ -1027,6 +1029,33 @@ async function openPMChecklistForm(periodUnitId, historyId) {
       ? sessionResponse.data
       : [];
 
+    // Ambil hasil checklist yang sudah pernah disimpan
+    const resultResponses = await Promise.all(
+      sessions.map(session =>
+        callAPI({
+          action: "listChecklistResults",
+          token: getToken(),
+          companyId: selectedCompanyId,
+          sessionId: session.session_id
+        })
+      )
+    );
+
+    const resultsBySession = {};
+
+    sessions.forEach((session, index) => {
+      const response = resultResponses[index];
+
+      if (!response.success) {
+        throw new Error(
+          response.message || "Gagal mengambil hasil checklist sebelumnya."
+        );
+      }
+
+      resultsBySession[session.session_id] =
+        Array.isArray(response.data) ? response.data : [];
+    });
+
     const unit = checklistUnitsData.find(item =>
       String(item.period_unit_id || "") === String(periodUnitId)
     ) || {};
@@ -1049,11 +1078,16 @@ async function openPMChecklistForm(periodUnitId, historyId) {
         String(item.work_section || "").toUpperCase() === section
       );
 
+      const savedResults = session
+        ? (resultsBySession[session.session_id] || [])
+        : [];
+
       const isClosed = session &&
         String(session.session_status || "").toUpperCase() === "CLOSE";
 
       return `
         <div class="card pm-section-card" style="padding:20px;margin-top:18px;">
+
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
             <h3>${section}</h3>
             <span class="status-badge">
@@ -1095,43 +1129,58 @@ async function openPMChecklistForm(periodUnitId, historyId) {
 
           <div style="margin-top:18px;">
             <h4>Checklist ${section}</h4>
-            ${items.length ? items.map(item => `
-              <div class="pm-checklist-item" style="padding:12px 0;border-bottom:1px solid #e5e7eb;">
-                <strong>${escapeCompanyText(item.item_name)}</strong>
-                ${
-                  String(item.result_type || "OK_NO").toUpperCase() === "MANUAL"
-                  ? `
-                    <input
-                      type="number"
-                      step="any"
-                      class="pm-result-input"
-                      data-checklist-id="${escapeCompanyText(item.checklist_id)}"
-                      ${isClosed ? "disabled" : ""}
-                      placeholder="Masukkan hasil"
-                    >
-                    <small>${escapeCompanyText(item.unit || "")}</small>
-                  `
-                  : `
-                    <select
-                      class="pm-result-input"
-                      data-checklist-id="${escapeCompanyText(item.checklist_id)}"
-                      ${isClosed ? "disabled" : ""}
-                    >
-                      <option value="">Pilih hasil</option>
-                      <option value="OK">OK</option>
-                      <option value="NO">NO</option>
-                    </select>
-                    <textarea
-                      class="pm-finding-input"
-                      data-checklist-id="${escapeCompanyText(item.checklist_id)}"
-                      rows="2"
-                      placeholder="Catatan temuan jika hasil NO"
-                      ${isClosed ? "disabled" : ""}
-                    ></textarea>
-                  `
-                }
-              </div>
-            `).join("") : `
+
+            ${items.length ? items.map(item => {
+              const saved = savedResults.find(result =>
+                String(result.master_checklist_id || "") ===
+                String(item.checklist_id || "")
+              );
+
+              const savedValue = saved ? saved.result || "" : "";
+              const savedFinding = saved ? saved.finding_note || "" : "";
+
+              return `
+                <div class="pm-checklist-item" style="padding:12px 0;border-bottom:1px solid #e5e7eb;">
+
+                  <strong>${escapeCompanyText(item.item_name)}</strong>
+
+                  ${
+                    String(item.result_type || "OK_NO").toUpperCase() === "MANUAL"
+                    ? `
+                      <input
+                        type="number"
+                        step="any"
+                        class="pm-result-input"
+                        data-checklist-id="${escapeCompanyText(item.checklist_id)}"
+                        value="${escapeCompanyText(savedValue)}"
+                        ${isClosed ? "disabled" : ""}
+                        placeholder="Masukkan hasil"
+                      >
+                      <small>${escapeCompanyText(item.unit || "")}</small>
+                    `
+                    : `
+                      <select
+                        class="pm-result-input"
+                        data-checklist-id="${escapeCompanyText(item.checklist_id)}"
+                        ${isClosed ? "disabled" : ""}
+                      >
+                        <option value="" ${savedValue === "" ? "selected" : ""}>Pilih hasil</option>
+                        <option value="OK" ${savedValue === "OK" ? "selected" : ""}>OK</option>
+                        <option value="NO" ${savedValue === "NO" ? "selected" : ""}>NO</option>
+                      </select>
+
+                      <textarea
+                        class="pm-finding-input"
+                        data-checklist-id="${escapeCompanyText(item.checklist_id)}"
+                        rows="2"
+                        placeholder="Catatan temuan jika hasil NO"
+                        ${isClosed ? "disabled" : ""}
+                      >${escapeCompanyText(savedFinding)}</textarea>
+                    `
+                  }
+                </div>
+              `;
+            }).join("") : `
               <p>Belum ada master checklist untuk bagian ${section}.</p>
             `}
           </div>
@@ -1146,6 +1195,7 @@ async function openPMChecklistForm(periodUnitId, historyId) {
                   title="Tombol simpan akan diaktifkan pada langkah berikutnya."
                 >Simpan ${section}</button>`
           }
+
         </div>
       `;
     }
@@ -1184,6 +1234,7 @@ async function openPMChecklistForm(periodUnitId, historyId) {
     });
   }
 }
+
 /* =========================
    MANAGEMENT USER
 ========================= */
