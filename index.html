@@ -978,7 +978,212 @@ async function startChecklistPM(periodUnitId, button) {
     button.textContent = originalText;
   }
 }
+async function openPMChecklistForm(periodUnitId, historyId) {
+  const area = $("modulePlaceholder");
+  area.innerHTML = `
+    <div class="section-header">
+      <div>
+        <h2>Form Pelaksanaan PM</h2>
+        <p>Memuat data pemeriksaan AC...</p>
+      </div>
+      <button type="button" class="module-secondary" id="backChecklistButton">
+        Kembali
+      </button>
+    </div>
+    <div id="pmChecklistFormContent"></div>
+  `;
 
+  $("backChecklistButton").addEventListener("click", () => {
+    renderChecklist();
+  });
+
+  try {
+    const [masterResponse, sessionResponse] = await Promise.all([
+      callAPI({
+        action: "listMasterChecklist",
+        token: getToken()
+      }),
+      callAPI({
+        action: "listPMWorkSessions",
+        token: getToken(),
+        companyId: selectedCompanyId,
+        historyId: historyId
+      })
+    ]);
+
+    if (!masterResponse.success) {
+      throw new Error(masterResponse.message || "Gagal mengambil master checklist.");
+    }
+
+    if (!sessionResponse.success) {
+      throw new Error(sessionResponse.message || "Gagal mengambil sesi pekerjaan.");
+    }
+
+    const masterItems = Array.isArray(masterResponse.data)
+      ? masterResponse.data
+      : [];
+
+    const sessions = Array.isArray(sessionResponse.data)
+      ? sessionResponse.data
+      : [];
+
+    const unit = checklistUnitsData.find(item =>
+      String(item.period_unit_id || "") === String(periodUnitId)
+    ) || {};
+
+    const unitName =
+      unit.ac_name ||
+      unit.unit_name ||
+      unit.name ||
+      unit.ac_id ||
+      "Unit AC";
+
+    const today = new Date().toISOString().slice(0, 10);
+
+    function renderSection(section) {
+      const items = masterItems.filter(item =>
+        String(item.work_section || "").toUpperCase() === section
+      );
+
+      const session = sessions.find(item =>
+        String(item.work_section || "").toUpperCase() === section
+      );
+
+      const isClosed = session &&
+        String(session.session_status || "").toUpperCase() === "CLOSE";
+
+      return `
+        <div class="card pm-section-card" style="padding:20px;margin-top:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <h3>${section}</h3>
+            <span class="status-badge">
+              ${isClosed ? "CLOSE" : session ? "PROGRESS" : "BELUM DIMULAI"}
+            </span>
+          </div>
+
+          <label class="field-label">Tanggal pemeriksaan</label>
+          <input
+            type="date"
+            id="pmDate${section}"
+            value="${session && session.work_date
+              ? String(session.work_date).slice(0, 10)
+              : today}"
+            ${isClosed ? "disabled" : ""}
+          >
+
+          <label class="field-label">Deskripsi pekerjaan</label>
+          <textarea
+            id="pmDescription${section}"
+            rows="2"
+            ${isClosed ? "disabled" : ""}
+          >${session ? escapeCompanyText(session.work_description || "") : ""}</textarea>
+
+          <label class="field-label">Kondisi umum</label>
+          <textarea
+            id="pmCondition${section}"
+            rows="2"
+            ${isClosed ? "disabled" : ""}
+          >${session ? escapeCompanyText(session.general_condition || "") : ""}</textarea>
+
+          <label class="field-label">Dokumentasi pemeriksaan (1 foto)</label>
+          <input
+            type="file"
+            id="pmPhoto${section}"
+            accept="image/*"
+            ${isClosed ? "disabled" : ""}
+          >
+
+          <div style="margin-top:18px;">
+            <h4>Checklist ${section}</h4>
+            ${items.length ? items.map(item => `
+              <div class="pm-checklist-item" style="padding:12px 0;border-bottom:1px solid #e5e7eb;">
+                <strong>${escapeCompanyText(item.item_name)}</strong>
+                ${
+                  String(item.result_type || "OK_NO").toUpperCase() === "MANUAL"
+                  ? `
+                    <input
+                      type="number"
+                      step="any"
+                      class="pm-result-input"
+                      data-checklist-id="${escapeCompanyText(item.checklist_id)}"
+                      ${isClosed ? "disabled" : ""}
+                      placeholder="Masukkan hasil"
+                    >
+                    <small>${escapeCompanyText(item.unit || "")}</small>
+                  `
+                  : `
+                    <select
+                      class="pm-result-input"
+                      data-checklist-id="${escapeCompanyText(item.checklist_id)}"
+                      ${isClosed ? "disabled" : ""}
+                    >
+                      <option value="">Pilih hasil</option>
+                      <option value="OK">OK</option>
+                      <option value="NO">NO</option>
+                    </select>
+                    <textarea
+                      class="pm-finding-input"
+                      data-checklist-id="${escapeCompanyText(item.checklist_id)}"
+                      rows="2"
+                      placeholder="Catatan temuan jika hasil NO"
+                      ${isClosed ? "disabled" : ""}
+                    ></textarea>
+                  `
+                }
+              </div>
+            `).join("") : `
+              <p>Belum ada master checklist untuk bagian ${section}.</p>
+            `}
+          </div>
+
+          ${
+            isClosed
+              ? `<p style="color:#15803d;font-weight:600;">Pemeriksaan ${section} sudah selesai.</p>`
+              : `<button
+                  type="button"
+                  class="module-primary"
+                  disabled
+                  title="Tombol simpan akan diaktifkan pada langkah berikutnya."
+                >Simpan ${section}</button>`
+          }
+        </div>
+      `;
+    }
+
+    area.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h2>Form Pelaksanaan PM</h2>
+          <p>${escapeCompanyText(unitName)}</p>
+        </div>
+        <button type="button" class="module-secondary" id="backChecklistButton">
+          Kembali
+        </button>
+      </div>
+
+      ${renderSection("INDOOR")}
+      ${renderSection("OUTDOOR")}
+    `;
+
+    $("backChecklistButton").addEventListener("click", () => {
+      renderChecklist();
+    });
+
+  } catch (error) {
+    area.innerHTML = `
+      <div class="notice">
+        ${escapeCompanyText(error.message || "Gagal membuka form PM.")}
+      </div>
+      <button type="button" class="module-secondary" id="backChecklistButton">
+        Kembali
+      </button>
+    `;
+
+    $("backChecklistButton").addEventListener("click", () => {
+      renderChecklist();
+    });
+  }
+}
 /* =========================
    MANAGEMENT USER
 ========================= */
