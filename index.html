@@ -1028,6 +1028,7 @@ async function openPMChecklistForm(periodUnitId, historyId) {
     const sessions = Array.isArray(sessionResponse.data)
       ? sessionResponse.data
       : [];
+    window.pmCurrentSessions = sessions;
 
     // Ambil hasil checklist yang sudah pernah disimpan
     const resultResponses = await Promise.all(
@@ -1185,17 +1186,15 @@ async function openPMChecklistForm(periodUnitId, historyId) {
             `}
           </div>
 
-          ${
+                  ${
             isClosed
               ? `<p style="color:#15803d;font-weight:600;">Pemeriksaan ${section} sudah selesai.</p>`
               : `<button
                   type="button"
                   class="module-primary"
-                  disabled
-                  title="Tombol simpan akan diaktifkan pada langkah berikutnya."
+                  onclick="savePMSection('${section}', '${historyId}', this)"
                 >Simpan ${section}</button>`
           }
-
         </div>
       `;
     }
@@ -1234,6 +1233,247 @@ async function openPMChecklistForm(periodUnitId, historyId) {
     });
   }
 }
+
+async function savePMSection(section, historyId, button) {
+  const token = getToken();
+  const companyId = selectedCompanyId;
+  const sectionName = String(section || "").toUpperCase();
+
+  if (!["INDOOR", "OUTDOOR"].includes(sectionName)) {
+    alert("Bagian pemeriksaan tidak valid.");
+    return;
+  }
+
+  const dateInput = $("pmDate" + sectionName);
+  const descriptionInput = $("pmDescription" + sectionName);
+  const conditionInput = $("pmCondition" + sectionName);
+  const photoInput = $("pmPhoto" + sectionName);
+
+  const workDate = dateInput ? dateInput.value : "";
+  const description = descriptionInput ? descriptionInput.value.trim() : "";
+  const condition = conditionInput ? conditionInput.value.trim() : "";
+
+  if (!workDate) {
+    alert("Tanggal pemeriksaan wajib diisi.");
+    return;
+  }
+
+  if (!description) {
+    alert("Deskripsi pekerjaan wajib diisi.");
+    return;
+  }
+
+  // Ambil seluruh hasil checklist bagian ini
+  const resultInputs = Array.from(
+    document.querySelectorAll(
+      ".pm-section-card .pm-result-input"
+    )
+  ).filter(input => {
+    const card = input.closest(".pm-section-card");
+    return card && card.querySelector("h3")?.textContent.trim() === sectionName;
+  });
+
+  if (!resultInputs.length) {
+    alert("Checklist " + sectionName + " belum tersedia.");
+    return;
+  }
+
+  const results = [];
+
+  for (const input of resultInputs) {
+    const checklistId = input.dataset.checklistId;
+    const value = String(input.value || "").trim();
+
+    if (!value) {
+      alert("Semua hasil checklist wajib diisi.");
+      input.focus();
+      return;
+    }
+
+    const findingInput = Array.from(
+      document.querySelectorAll(".pm-finding-input")
+    ).find(item =>
+      item.dataset.checklistId === checklistId
+    );
+
+    const findingNote = findingInput
+      ? findingInput.value.trim()
+      : "";
+
+    if (value.toUpperCase() === "NO" && !findingNote) {
+      alert("Catatan temuan wajib diisi untuk hasil NO.");
+      findingInput.focus();
+      return;
+    }
+
+    if (input.type === "number" && !Number.isFinite(Number(value))) {
+      alert("Nilai pengukuran harus berupa angka yang valid.");
+      input.focus();
+      return;
+    }
+
+    results.push({
+      checklist_id: checklistId,
+      result: value,
+      finding_note: findingNote
+    });
+  }
+
+  // Ambil sesi yang sudah ada
+  const sessions = Array.isArray(window.pmCurrentSessions)
+    ? window.pmCurrentSessions
+    : [];
+
+  const existingSession = sessions.find(item =>
+    String(item.work_section || "").toUpperCase() === sectionName
+  );
+
+  if (
+    existingSession &&
+    String(existingSession.session_status || "").toUpperCase() === "CLOSE"
+  ) {
+    alert("Pemeriksaan " + sectionName + " sudah selesai.");
+    return;
+  }
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Menyimpan...";
+  }
+
+  try {
+    let sessionId = existingSession
+      ? existingSession.session_id
+      : "";
+
+    // Buat sesi jika belum tersedia
+    if (!sessionId) {
+      const createResponse = await callAPI({
+        action: "createPMWorkSession",
+        token,
+        companyId,
+        data: {
+          history_id: historyId,
+          work_section: sectionName,
+          work_date: workDate,
+          work_description: description
+        }
+      });
+
+      if (!createResponse.success) {
+        throw new Error(
+          createResponse.message || "Gagal membuat sesi pemeriksaan."
+        );
+      }
+
+      const created = createResponse.data || {};
+
+      sessionId =
+        created.session_id ||
+        createResponse.session_id ||
+        (typeof createResponse.data === "string"
+          ? createResponse.data
+          : "");
+    }
+
+    if (!sessionId) {
+      throw new Error("ID sesi pemeriksaan tidak ditemukan.");
+    }
+
+    // Baca foto jika ada foto baru
+    let photoData = null;
+
+    if (photoInput && photoInput.files && photoInput.files[0]) {
+      const file = photoInput.files[0];
+
+      if (!file.type.startsWith("image/")) {
+        throw new Error("File dokumentasi harus berupa gambar.");
+      }
+
+      photoData = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(
+          new Error("Gagal membaca foto dokumentasi.")
+        );
+
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Perbarui informasi sesi dan dokumentasi
+    const updateData = {
+      work_date: workDate,
+      work_description: description,
+      general_condition: condition
+    };
+
+    if (photoData) {
+      updateData.photo_1 = photoData;
+    }
+
+    const updateResponse = await callAPI({
+      action: "updatePMWorkSession",
+      token,
+      companyId,
+      sessionId,
+      data: updateData
+    });
+
+    if (!updateResponse.success) {
+      throw new Error(
+        updateResponse.message || "Gagal memperbarui sesi pemeriksaan."
+      );
+    }
+
+    // Simpan hasil checklist
+    const saveResponse = await callAPI({
+      action: "saveChecklistResults",
+      token,
+      companyId,
+      data: {
+        history_id: historyId,
+        session_id: sessionId,
+        work_section: sectionName,
+        results
+      }
+    });
+
+    if (!saveResponse.success) {
+      throw new Error(
+        saveResponse.message || "Gagal menyimpan hasil checklist."
+      );
+    }
+
+    // Tutup sesi bagian ini
+    const closeResponse = await callAPI({
+      action: "closePMWorkSession",
+      token,
+      companyId,
+      sessionId
+    });
+
+    if (!closeResponse.success) {
+      throw new Error(
+        closeResponse.message || "Gagal menyelesaikan pemeriksaan."
+      );
+    }
+
+    alert("Pemeriksaan " + sectionName + " berhasil disimpan.");
+
+    await renderChecklist();
+
+  } catch (error) {
+    alert(error.message || "Gagal menyimpan pemeriksaan PM.");
+
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Simpan " + sectionName;
+    }
+  }
+}
+
 
 /* =========================
    MANAGEMENT USER
