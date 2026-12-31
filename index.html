@@ -1040,7 +1040,7 @@ selectedCompanyId = companyId;
           companyId: companyId,
           historyId: historyId
         })
-
+    ]);
     if (!masterResponse.success) {
       throw new Error(masterResponse.message || "Gagal mengambil master checklist.");
     }
