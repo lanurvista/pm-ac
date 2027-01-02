@@ -950,7 +950,18 @@ function renderChecklistUnitList() {
           <td>${action}</td>
         </tr>
       `;
-    }
+          `;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+    <div style="font-size:12px;color:#64748b;margin-top:10px;">
+      Menampilkan ${units.length} unit AC dengan status ${checklistActiveStatus}.
+    </div>
+  `;
+}
+
+async function startChecklistPM(periodUnitId, button) {
 async function startChecklistPM(periodUnitId, button) {
   const companySelect = $("companySelect");
 
