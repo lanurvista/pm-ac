@@ -1054,7 +1054,8 @@ async function openPMChecklistForm(periodUnitId, historyId) {
     const [masterResponse, sessionResponse] = await Promise.all([
       callAPI({
         action: "listMasterChecklist",
-        token: getToken()
+        token: getToken(),
+        companyId: companyId
       }),
       callAPI({
           action: "listPMWorkSessions",
