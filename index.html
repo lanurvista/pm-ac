@@ -881,31 +881,30 @@ function renderChecklistUnitList() {
       margin:0;
     ">
       <thead style="position:sticky;top:0;z-index:2;background:#f8fafc;">
-            <tr>
-              <th>No.</th>
-              <th>Unit AC</th>
-              <th>Gedung / Area</th>
-              <th>Tipe AC</th>
-              <th>Status</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
+        <tr>
+          <th>No.</th>
+          <th>Merek AC</th>
+          <th>Gedung</th>
+          <th>Area / Lokasi</th>
+          <th>Tipe AC</th>
+          <th>Kapasitas</th>
+          <th>Refrigerant</th>
+          <th>Status</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
         <tbody>
           ${units.map((unit, index) => {
             const status = String(
               unit.pm_status || unit.status || "INPUT"
             ).toUpperCase();
 
-            const acName = unit.brand || "-";
-              const acType = [
-                unit.ac_type || "",
-                unit.capacity_pk ? unit.capacity_pk + " PK" : ""
-              ].filter(Boolean).join(" ") || "-";
-
-            const area = [
-              unit.building || unit.building_name || "",
-              unit.area || unit.area_name || ""
-            ].filter(Boolean).join(" / ") || "-";
+            const brand = unit.brand || "-";
+            const building = unit.building || unit.building_name || "-";
+            const area = unit.area || unit.area_name || "-";
+            const acType = unit.ac_type || "-";
+            const capacity = unit.capacity_pk ? unit.capacity_pk + " PK" : "-";
+            const refrigerant = unit.refrigerant_type || "-";
 
             const statusColor = status === "CLOSE"
               ? "#16a34a"
@@ -926,37 +925,31 @@ function renderChecklistUnitList() {
            </button>`
         : `<span style="color:#dc2626;">ID unit PM tidak tersedia</span>`;
 
-            return `
-              <tr>
-                <td>${index + 1}</td>
-                <td>${escapeCompanyText(acName)}</td>
-                <td>${escapeCompanyText(area)}</td>
-                <td>${escapeCompanyText(acType)}</td>
-                <td>
-                  <span style="
-                    display:inline-block;
-                    padding:5px 11px;
-                    border-radius:20px;
-                    background:${statusColor}18;
-                    color:${statusColor};
-                    font-size:12px;
-                    font-weight:600;
-                  ">
-                    ${escapeCompanyText(status)}
-                  </span>
-                </td>
-                <td>${action}</td>
-              </tr>
-            `;
-          }).join("")}
-        </tbody>
-      </table>
-    </div>
-    <div style="font-size:12px;color:#64748b;margin-top:10px;">
-      Menampilkan ${units.length} unit AC dengan status ${checklistActiveStatus}.
-    </div>
-  `;
-}
+      return `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${escapeCompanyText(brand)}</td>
+          <td>${escapeCompanyText(building)}</td>
+          <td>${escapeCompanyText(area)}</td>
+          <td>${escapeCompanyText(acType)}</td>
+          <td>${escapeCompanyText(capacity)}</td>
+          <td>${escapeCompanyText(refrigerant)}</td>
+          <td>
+            <span style="
+              display:inline-block;
+              padding:5px 11px;
+              border-radius:20px;
+              background:${statusColor}18;
+              color:${statusColor};
+              font-size:12px;
+              font-weight:600;
+            ">
+              ${escapeCompanyText(status)}
+            </span>
+          </td>
+          <td>${action}</td>
+        </tr>
+      `;
 async function startChecklistPM(periodUnitId, button) {
   const companySelect = $("companySelect");
 
