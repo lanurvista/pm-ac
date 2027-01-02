@@ -1016,7 +1016,15 @@ window.startChecklistPM = startChecklistPM;
 
 async function openPMChecklistForm(periodUnitId, historyId) {
   const area = $("modulePlaceholder");
-  const companyId = selectedCompanyId || "";
+  const companySelect = $("companySelect");
+
+  const companyId =
+    (companySelect && companySelect.value) ||
+    sessionStorage.getItem("lvpm_selected_company") ||
+    selectedCompanyId ||
+    "";
+
+  selectedCompanyId = companyId;
 
   if (!companyId) {
     alert("Pilih perusahaan terlebih dahulu.");
