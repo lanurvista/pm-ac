@@ -1016,6 +1016,7 @@ window.startChecklistPM = startChecklistPM;
 
 async function openPMChecklistForm(periodUnitId, historyId) {
   const area = $("modulePlaceholder");
+  area.classList.remove("hidden", "empty-state");
   const companySelect = $("companySelect");
 
   const companyId =
