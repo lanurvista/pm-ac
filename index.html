@@ -862,34 +862,45 @@ function renderChecklistUnitList() {
     return;
   }
   container.innerHTML = `
-    <div style="
-  width:100%;
-  box-sizing:border-box;
-  max-height:620px;
-  overflow-y:auto;
-  overflow-x:auto;
-  border:1px solid #e2e8f0;
-  border-radius:10px;">
-      <table class="data-table" style="width:100%;margin:0;">
-        <thead style="position:sticky;top:0;z-index:2;background:#f8fafc;">
-          <tr>
-            <th>No.</th>
-            <th>ID AC</th>
-            <th>Unit AC</th>
-            <th>Gedung / Area</th>
-            <th>Status</th>
-            <th>Aksi</th>
-          </tr>
-        </thead>
+  <div style="
+    display:block;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    box-sizing:border-box;
+    max-height:620px;
+    overflow-y:auto;
+    overflow-x:auto;
+    border:1px solid #e2e8f0;
+    border-radius:10px;
+  ">
+    <table class="data-table" style="
+      width:100%;
+      min-width:0;
+      table-layout:fixed;
+      margin:0;
+    ">
+      <thead style="position:sticky;top:0;z-index:2;background:#f8fafc;">
+            <tr>
+              <th>No.</th>
+              <th>Unit AC</th>
+              <th>Gedung / Area</th>
+              <th>Tipe AC</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
         <tbody>
           ${units.map((unit, index) => {
             const status = String(
               unit.pm_status || unit.status || "INPUT"
             ).toUpperCase();
 
-            const acId = unit.ac_id || unit.acId || "-";
-            const acName = [unit.brand,unit.ac_type,unit.capacity_pk ? unit.capacity_pk + " PK" : ""
-            ].filter(Boolean).join(" ") || "-";
+            const acName = unit.brand || "-";
+              const acType = [
+                unit.ac_type || "",
+                unit.capacity_pk ? unit.capacity_pk + " PK" : ""
+              ].filter(Boolean).join(" ") || "-";
 
             const area = [
               unit.building || unit.building_name || "",
@@ -918,9 +929,9 @@ function renderChecklistUnitList() {
             return `
               <tr>
                 <td>${index + 1}</td>
-                <td>${escapeCompanyText(acId)}</td>
                 <td>${escapeCompanyText(acName)}</td>
                 <td>${escapeCompanyText(area)}</td>
+                <td>${escapeCompanyText(acType)}</td>
                 <td>
                   <span style="
                     display:inline-block;
