@@ -827,6 +827,7 @@ renderChecklistUnitList();
 }
 window.showChecklistStatus = showChecklistStatus;
 
+
 function renderChecklistUnitList() {
   const container = $("checklistUnitList");
   const title = $("checklistListTitle");
@@ -861,38 +862,39 @@ function renderChecklistUnitList() {
     `;
     return;
   }
+
   container.innerHTML = `
-  <div style="
-    display:block;
-    width:100%;
-    max-width:100%;
-    min-width:0;
-    box-sizing:border-box;
-    max-height:620px;
-    overflow-y:auto;
-    overflow-x:auto;
-    border:1px solid #e2e8f0;
-    border-radius:10px;
-  ">
-    <table class="data-table" style="
+    <div style="
+      display:block;
       width:100%;
+      max-width:100%;
       min-width:0;
-      table-layout:fixed;
-      margin:0;
+      box-sizing:border-box;
+      max-height:620px;
+      overflow-y:auto;
+      overflow-x:auto;
+      border:1px solid #e2e8f0;
+      border-radius:10px;
     ">
-      <thead style="position:sticky;top:0;z-index:2;background:#f8fafc;">
-        <tr>
-          <th>No.</th>
-          <th>Merek AC</th>
-          <th>Gedung</th>
-          <th>Area / Lokasi</th>
-          <th>Tipe AC</th>
-          <th>Kapasitas</th>
-          <th>Refrigerant</th>
-          <th>Status</th>
-          <th>Aksi</th>
-        </tr>
-      </thead>
+      <table class="data-table" style="
+        width:100%;
+        min-width:0;
+        table-layout:fixed;
+        margin:0;
+      ">
+        <thead style="position:sticky;top:0;z-index:2;background:#f8fafc;">
+          <tr>
+            <th>No.</th>
+            <th>Merek AC</th>
+            <th>Gedung</th>
+            <th>Area / Lokasi</th>
+            <th>Tipe AC</th>
+            <th>Kapasitas</th>
+            <th>Refrigerant</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
         <tbody>
           ${units.map((unit, index) => {
             const status = String(
@@ -903,7 +905,9 @@ function renderChecklistUnitList() {
             const building = unit.building || unit.building_name || "-";
             const area = unit.area || unit.area_name || "-";
             const acType = unit.ac_type || "-";
-            const capacity = unit.capacity_pk ? unit.capacity_pk + " PK" : "-";
+            const capacity = unit.capacity_pk
+              ? unit.capacity_pk + " PK"
+              : "-";
             const refrigerant = unit.refrigerant_type || "-";
 
             const statusColor = status === "CLOSE"
@@ -912,45 +916,45 @@ function renderChecklistUnitList() {
                 ? "#d97706"
                 : "#64748b";
 
-            const periodUnitId = unit.period_unit_id || unit.periodUnitId || "";
+            const periodUnitId =
+              unit.period_unit_id || unit.periodUnitId || "";
 
-    const action = status === "CLOSE"
-      ? `<span style="color:#16a34a;font-size:12px;font-weight:600;">Selesai</span>`
-      : periodUnitId
-        ? `<button
-             type="button"
-             class="btn btn-primary btn-sm"
-             onclick="startChecklistPM('${periodUnitId}', this)">
-             ${status === "PROGRESS" ? "Lanjutkan" : "Mulai PM"}
-           </button>`
-        : `<span style="color:#dc2626;">ID unit PM tidak tersedia</span>`;
+            const action = status === "CLOSE"
+              ? `<span style="color:#16a34a;font-size:12px;font-weight:600;">Selesai</span>`
+              : periodUnitId
+                ? `<button
+                     type="button"
+                     class="btn btn-primary btn-sm"
+                     onclick="startChecklistPM('${periodUnitId}', this)">
+                     ${status === "PROGRESS" ? "Lanjutkan" : "Mulai PM"}
+                   </button>`
+                : `<span style="color:#dc2626;">ID unit PM tidak tersedia</span>`;
 
-      return `
-        <tr>
-          <td>${index + 1}</td>
-          <td>${escapeCompanyText(brand)}</td>
-          <td>${escapeCompanyText(building)}</td>
-          <td>${escapeCompanyText(area)}</td>
-          <td>${escapeCompanyText(acType)}</td>
-          <td>${escapeCompanyText(capacity)}</td>
-          <td>${escapeCompanyText(refrigerant)}</td>
-          <td>
-            <span style="
-              display:inline-block;
-              padding:5px 11px;
-              border-radius:20px;
-              background:${statusColor}18;
-              color:${statusColor};
-              font-size:12px;
-              font-weight:600;
-            ">
-              ${escapeCompanyText(status)}
-            </span>
-          </td>
-          <td>${action}</td>
-        </tr>
-      `;
-          `;
+            return `
+              <tr>
+                <td>${index + 1}</td>
+                <td>${escapeCompanyText(brand)}</td>
+                <td>${escapeCompanyText(building)}</td>
+                <td>${escapeCompanyText(area)}</td>
+                <td>${escapeCompanyText(acType)}</td>
+                <td>${escapeCompanyText(capacity)}</td>
+                <td>${escapeCompanyText(refrigerant)}</td>
+                <td>
+                  <span style="
+                    display:inline-block;
+                    padding:5px 11px;
+                    border-radius:20px;
+                    background:${statusColor}18;
+                    color:${statusColor};
+                    font-size:12px;
+                    font-weight:600;
+                  ">
+                    ${escapeCompanyText(status)}
+                  </span>
+                </td>
+                <td>${action}</td>
+              </tr>
+            `;
           }).join("")}
         </tbody>
       </table>
